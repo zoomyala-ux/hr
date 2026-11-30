@@ -2190,18 +2190,18 @@ $('#fdbOff').onclick=async()=>{fileH=null;savedH=null;await idbSet('fileH',null)
 async function initFileDB(){if(!fsOK||store.cloud)return;savedH=await idbGet('fileH');updFileUI()}
 
 /* ---------- ใบลา (PDF) + ตัวแก้แบบฟอร์ม ---------- */
-const DEF_FORMS={v:3,writtenAt:'ศาลากลางจังหวัดยะลา',to:'หัวหน้าสำนักงานจังหวัดยะลา',org:'สำนักงานจังหวัดยะลา',fontSize:15,logo:'',
+const DEF_FORMS={v:4,writtenAt:'ศาลากลางจังหวัดยะลา',to:'หัวหน้าสำนักงานจังหวัดยะลา',org:'สำนักงานจังหวัดยะลา',fontSize:15,logo:'',
   sup1Label:'ความเห็นผู้บังคับบัญชา',sup1Name:'',sup1Pos:'',
   sup2Label:'คำสั่ง',sup2Name:'',sup2Pos:'',
   showStats:true,showChecker:true,checkerName:'',checkerPos:'',
   general:{title:'แบบใบลาป่วย ลาคลอดบุตร ลากิจส่วนตัว',body:'ข้าพเจ้า {ชื่อ} ตำแหน่ง {ตำแหน่ง}\nสังกัด {สังกัด}\n{ช่องขอลา}\nตั้งแต่วันที่ {ตั้งแต่} ถึงวันที่ {ถึง} มีกำหนด {จำนวนวัน} วัน ( {วันทำการ} วันทำการ)\nข้าพเจ้าได้ลา {ช่องครั้งสุดท้าย} ครั้งสุดท้าย ตั้งแต่วันที่ {ครั้งสุดท้ายตั้งแต่} ถึงวันที่ {ครั้งสุดท้ายถึง} มีกำหนด {ครั้งสุดท้ายจำนวน} วัน ( {ครั้งสุดท้ายวันทำการ} วันทำการ)\nในระหว่างลาจะติดต่อข้าพเจ้าได้ที่ {ติดต่อ} หมายเลขโทรศัพท์ {โทร}'},
-  vacation:{title:'แบบใบลาพักผ่อน',body:'ข้าพเจ้า {ชื่อ} ตำแหน่ง {ตำแหน่ง}\nสังกัด {สังกัด}\nมีวันลาพักผ่อนสะสม {วันพักผ่อนสะสม} วันทำการ มีสิทธิลาพักผ่อนประจำปีนี้อีก {วันพักผ่อนปีนี้} วันทำการ รวมเป็น {สิทธิ์พักผ่อนรวม} วันทำการ\nขอลาพักผ่อนตั้งแต่วันที่ {ตั้งแต่} ถึงวันที่ {ถึง}\nมีกำหนด {จำนวนวัน} วัน ( {วันทำการ} วันทำการ) ในระหว่างลาจะติดต่อข้าพเจ้าได้ที่ {ติดต่อ}\nโทรศัพท์ {โทร} ทั้งนี้ {เหตุผล}'}};
+  vacation:{title:'แบบใบลาพักผ่อน',body:'ข้าพเจ้า {ชื่อ} ตำแหน่ง {ตำแหน่งหลัก}\nระดับ {ระดับ} สังกัด {สังกัด}\nมีวันลาพักผ่อนสะสม {วันพักผ่อนสะสม} วันทำการ มีสิทธิลาพักผ่อนประจำปีนี้อีก {วันพักผ่อนปีนี้} วันทำการ รวมเป็น {สิทธิ์พักผ่อนรวม} วันทำการ\nขอลาพักผ่อนตั้งแต่วันที่ {ตั้งแต่วัน} เดือน {ตั้งแต่เดือน} พ.ศ. {ตั้งแต่ปี} ถึงวันที่ {ถึงวัน} เดือน {ถึงเดือน} พ.ศ. {ถึงปี}\nมีกำหนด {วันทำการ} วัน ในระหว่างลาจะติดต่อข้าพเจ้าได้ที่ {ติดต่อ} หมายเลขโทรศัพท์ {โทร}'}};
 let FORMS=JSON.parse(JSON.stringify(DEF_FORMS));
 const mergeForms=f=>{const d=JSON.parse(JSON.stringify(DEF_FORMS));if(!f)return d;
   if(f.v!==d.v){f={...f};['general','vacation','to','writtenAt','sup1Label','sup2Label','sup2Name','sup2Pos','v'].forEach(k=>delete f[k])}
   if(f.vacation&&f.vacation.body==='ข้าพเจ้า {ชื่อ} ตำแหน่ง {ตำแหน่ง}\nสังกัด {สังกัด}\nมีวันลาพักผ่อนสะสม {วันพักผ่อนสะสม} วันทำการ มีสิทธิลาพักผ่อนประจำปีนี้อีก {วันพักผ่อนปีนี้} วันทำการ รวมเป็น {สิทธิ์พักผ่อนรวม} วันทำการ ขอลาพักผ่อนตั้งแต่วันที่ {ตั้งแต่} ถึงวันที่ {ถึง} มีกำหนด {จำนวนวัน} วัน ( {วันทำการ} วันทำการ) ในระหว่างลาจะติดต่อข้าพเจ้าได้ที่ {ติดต่อ} โทรศัพท์ {โทร}'){f={...f,vacation:{...f.vacation}};delete f.vacation.body}
   return{...d,...f,general:{...d.general,...(f.general||{})},vacation:{...d.vacation,...(f.vacation||{})}}};
-const PH=['ชื่อ','ตำแหน่ง','สังกัด','ช่องขอลา','ช่องเลือกประเภท','ช่องครั้งสุดท้าย','ประเภท','เหตุผล','ตั้งแต่','ถึง','จำนวนวัน','วันทำการ','ครั้งสุดท้ายตั้งแต่','ครั้งสุดท้ายถึง','ครั้งสุดท้ายจำนวน','ครั้งสุดท้ายวันทำการ','ติดต่อ','โทร','วันพักผ่อนสะสม','วันพักผ่อนปีนี้','สิทธิ์พักผ่อนรวม','ปีงบประมาณ'];
+const PH=['ชื่อ','ตำแหน่ง','ตำแหน่งหลัก','ระดับ','ตั้งแต่วัน','ตั้งแต่เดือน','ตั้งแต่ปี','ถึงวัน','ถึงเดือน','ถึงปี','สังกัด','ช่องขอลา','ช่องเลือกประเภท','ช่องครั้งสุดท้าย','ประเภท','เหตุผล','ตั้งแต่','ถึง','จำนวนวัน','วันทำการ','ครั้งสุดท้ายตั้งแต่','ครั้งสุดท้ายถึง','ครั้งสุดท้ายจำนวน','ครั้งสุดท้ายวันทำการ','ติดต่อ','โทร','วันพักผ่อนสะสม','วันพักผ่อนปีนี้','สิทธิ์พักผ่อนรวม','ปีงบประมาณ'];
 const hasForm=l=>l&&!T[l.type]?.late&&l.type!=='ขาดราชการ';
 const GEN3=['ลาป่วย','ลากิจส่วนตัว','ลาคลอดบุตร'];
 const cbx=on=>`<span class="cb">${on?'<svg viewBox="0 0 12 12" width="100%" height="100%" style="display:block"><path d="M2.2 6.3l2.6 2.9L9.8 2.8" fill="none" stroke="#000" stroke-width="1.8"/></svg>':''}</span>`;
@@ -2210,6 +2210,8 @@ const calDays=(a,b)=>Math.round((pd(b||a)-pd(a))/864e5)+1;
 const workDays=l=>T[l.type]&&T[l.type].cal?calcDays('ลาป่วย',l.start,l.end||l.start,''):(+l.days||0);
 const orgOf=dept=>{const o=FORMS.org||'';if(!dept)return o;if(o&&dept.startsWith(o))return o;return o&&!dept.includes(o)?`${dept} ${o}`:dept};
 function fyLeavesSync(fy){return fy===curFY()||!store.cloud?LV.filter(x=>x.fy===fy):(histCache[fy]||LV.filter(x=>x.fy===fy))}
+const LVLS=['ชำนาญการพิเศษ','ชำนาญการ','ปฏิบัติการ','เชี่ยวชาญ','ทรงคุณวุฒิ','ชำนาญงาน','ปฏิบัติงาน','อาวุโส','ทักษะพิเศษ'];
+const splitLvl=p=>{p=norm(p);for(const v of LVLS)if(p.endsWith(v)&&p.length>v.length)return[norm(p.slice(0,-v.length)),v];return[p,'']};
 function formVars(l){
   const st=staffById(l.staffId)||staffByName(l.nm),k=keyOf(l),Q=quotaOf(st),vac=Q.vacTot;
   const mine=[...LV,...Object.values(histCache).flat()].filter((x,i,a)=>x.status==='approved'&&keyOf(x)===k&&x.id!==l.id&&x.start<l.start&&a.findIndex(y=>y.id===x.id)===i).sort((a,b)=>a.start<b.start?-1:1);
@@ -2217,7 +2219,8 @@ function formVars(l){
   const ab=`<span style="display:inline-grid;grid-template-columns:auto auto;column-gap:14px;align-items:center;vertical-align:middle;text-indent:0">
     <span style="grid-row:1/4">ขอลา</span><span>${cbx(l.type==='ลาป่วย')}ป่วย</span><span>${cbx(l.type==='ลากิจส่วนตัว')}กิจส่วนตัว&nbsp;&nbsp;เนื่องจาก <span class="dl">${esc(l.note||'')||'&nbsp;'.repeat(40)}</span></span><span>${cbx(l.type==='ลาคลอดบุตร')}คลอดบุตร${GEN3.includes(l.type)?'':`&nbsp;&nbsp;&nbsp;${cbx(true)}${esc(l.type.replace(/^ลา/,''))}`}</span></span>`;
   const used=mine.filter(x=>x.type==='ลาพักผ่อน'&&x.fy===l.fy).reduce((a,x)=>a+(+x.days||0),0);
-  return{ชื่อ:staffName(l),ตำแหน่ง:posOf(l),สังกัด:orgOf(l.dept||(st&&st.dept)||''),โทร:l.tel||(st&&st.tel)||'',ประเภท:l.type.replace(/^ลา/,''),เหตุผล:l.note||'',
+  const [pMain,pLvl]=splitLvl(posOf(l)),dP=x=>{const[a,b,c]=String(x||'').split('-').map(Number);return a?[String(c),ML[b-1],String(a+543)]:['','','']},[d1,m1,y1]=dP(l.start),[d2,m2,y2]=dP(l.end||l.start);
+  return{ตำแหน่งหลัก:pMain,ระดับ:pLvl,ตั้งแต่วัน:d1,ตั้งแต่เดือน:m1,ตั้งแต่ปี:y1,ถึงวัน:d2,ถึงเดือน:m2,ถึงปี:y2,ชื่อ:staffName(l),ตำแหน่ง:posOf(l),สังกัด:orgOf(l.dept||(st&&st.dept)||''),โทร:l.tel||(st&&st.tel)||'',ประเภท:l.type.replace(/^ลา/,''),เหตุผล:l.note||'',
     ตั้งแต่:thDL(l.start),ถึง:thDL(l.end||l.start),จำนวนวัน:l.half?'ครึ่ง':fmt(calDays(l.start,l.end)),วันทำการ:fmt(workDays(l))+(l.half?` (${l.half})`:''),
     ครั้งสุดท้ายตั้งแต่:prev?thDL(prev.start):'',ครั้งสุดท้ายถึง:prev?thDL(prev.end||prev.start):'',ครั้งสุดท้ายจำนวน:prev?(prev.half?'ครึ่ง':fmt(calDays(prev.start,prev.end))):'',ครั้งสุดท้ายวันทำการ:prev?fmt(workDays(prev)):'',
     ติดต่อ:l.contact||(st&&st.addr)||'',วันพักผ่อนสะสม:fmt(Q.carry),วันพักผ่อนปีนี้:fmt(Q.vac),สิทธิ์พักผ่อนรวม:fmt(vac),ปีงบประมาณ:String(l.fy||''),
@@ -2267,11 +2270,27 @@ function formHTML(l,F){
   <div style="margin-top:6px">เรื่อง&nbsp;&nbsp;${vacF?'ขอลาพักผ่อนประจำปี':'ขออนุญาตลา&nbsp;&nbsp;'+cbRow(l.type)}</div>
   <div>เรียน&nbsp;&nbsp;${esc(F.to||(TP&&TP.pos)||'')}</div>
   <div style="margin-top:6px">${body}</div>`;
-  if(vacF)return`<div class="lf" style="font-size:${((+F.fontSize||15)*1.4).toFixed(1)}px">${head}
-  <div style="margin-left:30%;margin-right:15%">${me}</div>
-  <div class="cols" style="margin-top:6px"><div>${F.showStats?vacStats(l,V):''}<div style="margin-top:6px">${checker}</div></div>
-   <div><div><b><u>หมายเหตุ</u></b> ในระหว่างลาข้าพเจ้าได้มอบหมายให้<br><span class="nw">${l.sub?`<span class="dl">${esc(l.sub)}</span>`:'<span class="de" style="min-width:220px"></span>'}</span><br>ตำแหน่ง ${subSt&&subSt.pos?`<span class="dl${subSt.pos.length>28?' pos-s':''}"${subSt.pos.length<=44?' style="white-space:nowrap"':''}>${esc(subSt.pos)}</span>`:'<span class="de" style="min-width:200px"></span>'}<br>เป็นผู้ปฏิบัติหน้าที่แทน</div>
-   <div class="sig" style="white-space:nowrap">(ลงชื่อ) ${dots(28)} ผู้ปฏิบัติหน้าที่แทน</div><div style="margin-top:10px">${opinion}${approve}</div></div></div></div>`;
+  if(vacF){const b=V._used,n=+l.days||0,ci=`<span style="display:inline-block;width:.95em;height:.95em;border:1px solid #000;border-radius:50%;vertical-align:-2px;margin-right:6px"></span>`,
+    dd3=`วันที่ ${dots(8)} / ${dots(8)} / ${dots(8)}`,sg=(nm,extra)=>`<div class="sig" style="margin-top:6px">(ลงชื่อ) ${dots(40)}${extra?' '+extra:''}<br>( ${nm?esc(nm):dots(46)} )</div>`;
+    return`<div class="lf" style="font-size:${((+F.fontSize||15)*1.4).toFixed(1)}px">${F.logo?`<div class="c"><img src="${F.logo}" style="height:78px"></div>`:''}
+  <div class="c"><span style="display:inline-block;border:1px solid #000;padding:4px 34px;font-weight:700;font-size:1.3em">${esc(tp.title)}</span></div>
+  <div class="r" style="margin-top:6px">(เขียนที่) <span class="dl">${esc(F.writtenAt)}</span></div>
+  <div class="r">วันที่ <span class="dl">${dd}</span> เดือน <span class="dl">${ML[m-1]}</span> พ.ศ. <span class="dl">${y+543}</span></div>
+  <div style="margin-top:8px">เรื่อง&nbsp;&nbsp;&nbsp;ขอลาพักผ่อน</div>
+  <div style="margin-top:4px">เรียน&nbsp;&nbsp;&nbsp;${esc(F.to||(TP&&TP.pos)||'')}</div>
+  <div style="margin-top:6px">${body}</div>
+  <div style="margin:16px 0 0 50%;text-align:center">(ลงชื่อ) ${dots(46)}<br>( ${esc(V.ชื่อ)} )</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:14px">
+   <div><div class="c" style="text-decoration:underline;font-weight:700">สถิติการลาในปีงบประมาณนี้</div>
+    <table style="margin-top:6px"><tr><th>ลามาแล้ว</th><th>ลาครั้งนี้</th><th>รวมเป็น</th></tr><tr><td>${F.showStats?fmt(b):''}</td><td>${F.showStats?fmt(n):''}</td><td>${F.showStats?fmt(b+n):''}</td></tr></table>
+    ${F.showChecker?`<div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้ตรวจสอบ</div><div style="padding-left:1.2em">( ${F.checkerName?esc(F.checkerName):dots(44)} )</div><div>ตำแหน่ง ${F.checkerPos?esc(F.checkerPos):dots(46)}</div><div style="padding-left:2.6em">${dd3}</div>`:''}</div>
+   <div><div class="c" style="text-decoration:underline;font-weight:700">${esc(F.sup1Label)}</div><div class="ln" style="margin-top:12px"></div>${sg(supName)}<div class="c">${dd3}</div></div>
+   <div style="margin-top:18px"><div style="text-indent:2.4em">ในระหว่างที่ข้าพเจ้าลาพักผ่อน</div><div>ขอมอบหมายงานในหน้าที่ให้แก่</div>
+    <div>${l.sub?`<span class="dl">${esc(l.sub)}</span>`:'<span class="de" style="min-width:240px"></span>'}</div>
+    <div style="white-space:nowrap">ตำแหน่ง ${subSt&&subSt.pos?`<span class="dl"${subSt.pos.length>26?' style="font-size:.86em"':''}>${esc(subSt.pos)}</span>`:'<span class="de" style="min-width:130px"></span>'} ปฏิบัติหน้าที่แทน</div>
+    <div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้มอบ</div><div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(38)} ผู้รับมอบ</div></div>
+   <div style="margin-top:18px"><div>${esc(F.sup2Label)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${ci}อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${ci}ไม่อนุญาต</div><div class="ln" style="margin-top:14px"></div>${sg(topName)}<div class="c">${dd3}</div></div>
+  </div></div>`}
   return`<div class="lf" style="font-size:${((+F.fontSize||15)*1.4).toFixed(1)}px">${head}
   <div style="margin-left:45%">${me}</div>
   <div class="cols"><div>${F.showStats?halfStats(l,V,1)+halfStats(l,V,2):''}<div style="margin-top:6px">${checker}</div></div>
