@@ -994,7 +994,7 @@ html[data-device=mobile] .amt thead{display:none}html[data-device=mobile] .amt t
 <section id="add">
  <p class="muted" id="addSum" style="margin:0 2px 10px"></p>
  <div class="upgrid">
- <div class="panel upcard"><h3><span>📚 ประวัติการลา (หลายคน หลายใบ)</span></h3><div class="bd"><div class="muted">1 แถว = ใบลา 1 ใบ ใส่เลข ID ประเภท วันเริ่ม วันสิ้นสุด ย้อนหลังได้หลายปี ใบลาที่ซ้ำจะข้ามให้</div>
+ <div class="panel upcard"><h3><span>📚 ประวัติการลา (หลายคน หลายใบ)</span></h3><div class="bd"><div class="muted">ไฟล์ต้นแบบมีใบลาเดิม 2 ปีงบล่าสุดใส่ไว้แล้ว แก้ไขในแถวเดิมได้ หรือเพิ่มแถวใหม่ (1 แถว = ใบลา 1 ใบ)</div>
    <div class="stp"><span class="no">1</span><span>ดาวน์โหลดไฟล์ต้นแบบ <span class="muted">(ตารางประวัติการลา.xlsx)</span></span><button class="btn sec" data-tpl="leave">⬇ ดาวน์โหลดไฟล์ต้นแบบ</button></div>
    <div class="stp"><span class="no">2</span><span>กรอกข้อมูลใน Excel แล้วบันทึกไฟล์</span></div>
    <div class="stp"><span class="no">3</span><span>อัปโหลดไฟล์ที่กรอกแล้ว</span><label class="btn" style="display:inline-block">⬆ อัปโหลดไฟล์<input type="file" data-up="leave" accept=".xlsx,.csv" hidden></label></div></div></div>
@@ -2449,17 +2449,19 @@ $('#qDef').addEventListener('click',async e=>{const et=e.target.dataset.qapply;i
 
 /* ---------- ตารางนำเข้าข้อมูล (Excel) ---------- */
 const IMP={staff:['เลข ID','ชื่อ-สกุล','ตำแหน่ง','ประเภทเจ้าหน้าที่','กลุ่มงาน','เบอร์โทร','ที่อยู่ติดต่อ','พักผ่อนปีนี้ (วัน)','พักผ่อนสะสม (วัน)','ลาป่วย (วัน/ปี)','ลากิจ (วัน/ปี)','เลขบัตรประชาชน'],
-  leave:['เลข ID','ชื่อ-สกุล (ไม่บังคับ)','ประเภทการลา','วันเริ่ม','วันสิ้นสุด','ครึ่งวัน (เช้า/บ่าย)','เหตุผล','ผู้ปฏิบัติหน้าที่แทน'],
+  leave:['เลข ID','ชื่อ-สกุล (ไม่บังคับ)','ประเภทการลา','วันเริ่ม','วันสิ้นสุด','ครึ่งวัน (เช้า/บ่าย)','เหตุผล','ผู้ปฏิบัติหน้าที่แทน','สถานะ (ดูอย่างเดียว)','รหัสอ้างอิง (ห้ามแก้)'],
   hol:['วันที่','ชื่อวันหยุด']};
 const thSlash=d=>{const[y,m,dd]=d.split('-').map(Number);return`${dd}/${m}/${y+543}`};
-function importTemplate(kind){
+async function importTemplate(kind){
+  let LVX=[];if(!kind||kind==='leave'){const cy=curFY();for(const fy of [cy-1,cy]){try{LVX.push(...await leavesOfFY(fy))}catch(e){}}LVX=LVX.filter((l,i,a)=>l&&l.id&&a.findIndex(x=>x.id===l.id)===i&&!T[l.type]?.adm&&inScope(l)).sort((a,b)=>{const sa=staffById(a.staffId)||{},sb=staffById(b.staffId)||{};return String(sa.code||'').localeCompare(String(sb.code||''))||(a.start<b.start?-1:1)})}
   const sorted=[...S.staff].sort((a,b)=>String(a.code).localeCompare(String(b.code)));
   const help=[['ตารางกรอกข้อมูล '+APP_NAME],[S.settings.org||''],[],['หัวข้อ','รายละเอียด'],
    ['วิธีใช้','กรอก/แก้ไขในชีต “เจ้าหน้าที่” “ประวัติการลา” “วันหยุด” แล้วบันทึกไฟล์ จากนั้นไปที่เมนู 📁 ไฟล์ Excel → อัปโหลดไฟล์ Excel ระบบจะแสดงสรุปให้ตรวจก่อนบันทึก'],
    ['ห้ามแก้','แถวหัวตาราง (แถวที่ 4 ของแต่ละชีต) และชื่อชีต'],
    ['เลขบัตรประชาชน','13 หลัก มีหรือไม่มีขีดก็ได้ ระบบตรวจหลักสุดท้ายให้ · ไฟล์นี้มีข้อมูลส่วนบุคคล เก็บรักษาให้ดี ไม่ควรส่งต่อทางแชตกลุ่ม'],
    ['ชีตเจ้าหน้าที่','ใส่รายชื่อปัจจุบันไว้ให้แล้ว แก้ไขได้ · เลข ID ตรงกับที่มีอยู่ = อัปเดต · เลข ID ใหม่ = เพิ่มคน · ช่องที่เว้นว่างจะไม่ไปเปลี่ยนค่าเดิม · ไม่มีการลบคนออกจากระบบ'],
-   ['ชีตประวัติการลา','1 แถว = ใบลา 1 ครั้ง · ใช้เลข ID เป็นหลัก · วันที่ใส่ได้ทั้ง 5/1/2568 หรือ 5 ม.ค. 2568 หรือวันที่แบบ Excel · วันสิ้นสุดเว้นได้ (= ลาวันเดียว) · ใบลาที่ซ้ำ (คนเดียวกัน ประเภทเดียวกัน วันเริ่มเดียวกัน) จะข้าม'],
+   ['ชีตประวัติการลา (แก้ไขชุดใหญ่)','มีใบลาเดิมของปีงบนี้และปีก่อนใส่ไว้ให้แล้ว · แก้ประเภท วันที่ ครึ่งวัน เหตุผล หรือผู้ปฏิบัติหน้าที่แทนในแถวเดิมได้เลย (ระบบจับคู่ด้วย “รหัสอ้างอิง” ห้ามแก้ช่องนั้น) · ลบแถวออกจากไฟล์จะไม่ลบใบลาในระบบ (ลบได้ที่เมนูใบลาทั้งหมด) · ช่องสถานะดูอย่างเดียว ใบลาที่แก้จะคงสถานะเดิม'],
+   ['ชีตประวัติการลา (เพิ่มใหม่)','1 แถว = ใบลา 1 ครั้ง · เว้นช่องรหัสอ้างอิงว่าง · ใช้เลข ID เป็นหลัก · วันที่ใส่ได้ทั้ง 5/1/2568 หรือ 5 ม.ค. 2568 หรือวันที่แบบ Excel · วันสิ้นสุดเว้นได้ (= ลาวันเดียว) · ใบลาที่ซ้ำ (คนเดียวกัน ประเภทเดียวกัน วันเริ่มเดียวกัน) จะข้าม'],
    ['ตัวอย่างประวัติการลา','0407 | | ลาป่วย | 5/1/2568 | 6/1/2568 | | ไข้หวัด |'],
    ['','0407 | | ลาพักผ่อน | 14/4/2568 | 18/4/2568 | | พักผ่อน | นายอามีน บินดาวุด'],
    ['','0407 | | ลากิจส่วนตัว | 3/3/2568 | | บ่าย | ติดต่อราชการ |'],
@@ -2468,7 +2470,7 @@ function importTemplate(kind){
   const sh=(name,title,head,rows,widths)=>({name,rows:[[title],[S.settings.org||''],[],head,...rows],titles:2,hdr:3,widths});
   const SH=[
     sh('เจ้าหน้าที่','ข้อมูลเจ้าหน้าที่',IMP.staff,sorted.map(st=>{const q=quotaOf(st);return[st.code||'',st.name,st.pos||'',st.etype||'',st.dept||'',st.tel||'',st.addr||'',q.vac,q.carry,q.sick,q.biz,st.cid?cidFmt(st.cid):'']}),[10,30,40,18,42,14,30,12,12,12,12,20]),
-    sh('ประวัติการลา','ประวัติการลา (กรอกเพิ่มได้หลายปีงบประมาณ)',IMP.leave,[],[10,28,22,14,14,16,30,28]),
+    sh('ประวัติการลา','ประวัติการลา — มีข้อมูลเดิม 2 ปีงบล่าสุดใส่ไว้แล้ว แก้ไขในแถวเดิม หรือเพิ่มแถวใหม่ด้านล่าง',IMP.leave,LVX.map(l=>{const st=staffById(l.staffId)||{};return[st.code||'',staffName(l),l.type,thSlash(l.start),l.end&&l.end!==l.start?thSlash(l.end):'',l.half?l.half.replace('ครึ่งวัน',''):'',l.note||'',l.sub||'',STX[l.status]||l.status||'',l.id]}),[10,28,22,14,14,16,30,28,14,16]),
     sh('วันหยุด','วันหยุดราชการ',IMP.hol,[...S.holidays].sort((a,b)=>a.date<b.date?-1:1).map(h=>[thSlash(h.date),h.name]),[16,44])];
   const pick={staff:0,leave:1,hol:2}[kind],names={staff:'รายชื่อเจ้าหน้าที่',leave:'ประวัติการลา',hol:'วันหยุด'};
   const blob=xlsxBlob([{name:'คำอธิบาย',rows:help,titles:2,hdr:3,widths:[22,120]},...(pick==null?SH:[SH[pick]])]);
@@ -2526,7 +2528,7 @@ async function importFile(file,kind){
     const code4=/^\d+$/.test(code)&&code.length<4?code.padStart(4,'0'):code,st=staffByCode(code4);
     if(st)plan.upd.push([st,f]);else if(f.name)plan.add.push({id:uid(),code:code4,...qDefOf(f.etype),qCarry:0,addr:'',...f});else plan.bad.push(`เจ้าหน้าที่ แถว ${i+5}: เลข ID ${code} ไม่มีในระบบและไม่มีชื่อ`)});
   const newBy=c=>plan.add.find(a=>a.code===c);
-  const exist=new Set();for(const fy of new Set(LR.map(r=>{const d=cellDT(r[3]);return d?fyOf(d):0}).filter(Boolean)))(await leavesOfFY(fy)).forEach(l=>exist.add(keyOf(l)+'|'+l.type+'|'+l.start));
+  const exist=new Set(),byId={};plan.lvUpd=[];plan.lvSame=0;for(const fy of new Set([curFY()-1,curFY(),...LR.map(r=>{const d=cellDT(r[3]);return d?fyOf(d):0}).filter(Boolean)]))(await leavesOfFY(fy)).forEach(l=>{exist.add(keyOf(l)+'|'+l.type+'|'+l.start);byId[l.id]=l});
   LR.forEach((r,i)=>{const code=cellStr(r[0]).replace(/\.0$/,''),nm=cellStr(r[1]),code4=/^\d+$/.test(code)&&code.length<4?code.padStart(4,'0'):code;
     const st=(code4&&(staffByCode(code4)||newBy(code4)))||(nm&&S.staff.find(s=>norm(s.name)===norm(nm)));
     const type=typeOfTxt(r[2]),start=cellDT(r[3]),end=cellDT(r[4])||start,hv=cellStr(r[5]),half=/เช้า/.test(hv)?'ครึ่งวันเช้า':/บ่าย/.test(hv)?'ครึ่งวันบ่าย':'';
@@ -2534,19 +2536,23 @@ async function importFile(file,kind){
     if(why){plan.lvBad.push(`ประวัติการลา แถว ${i+5}: ${why}`);return}
     const sb=cellStr(r[7]),sbs=sb&&S.staff.find(x=>norm(x.name)===norm(sb));
     if(sb&&(!sbs||!subOK(st,sbs))){plan.lvBad.push(`ประวัติการลา แถว ${i+5}: ผู้ปฏิบัติหน้าที่แทน “${sb}” ${!sbs?'ไม่มีในรายชื่อ':!lvlOK(st.etype,sbs.etype)?'ระดับไม่ตรงตามเกณฑ์ ('+(sbs.etype||'-')+')':'ไม่ได้อยู่กลุ่มงานเดียวกัน'}`);return}
+    const ref=cellStr(r[9]),old=ref&&byId[ref];
+    if(ref&&old){const nw={type,start,end:T[type].late?start:end,half:T[type].late||T[type].cal?'':half,note:cellStr(r[6]),sub:cellStr(r[7])};
+      if(['type','start','end','half','note','sub'].every(f=>String(old[f]||'')===String(nw[f]||''))&&old.staffId===st.id){plan.lvSame++;return}plan.lvUpd.push({old,st,...nw});return}
     const k=st.id+'|'+type+'|'+start;if(exist.has(k)){plan.lvDup++;return}exist.add(k);
     plan.lv.push({st,type,start,end:T[type].late?start:end,half:T[type].late||T[type].cal?'':half,note:cellStr(r[6]),sub:cellStr(r[7])})});
   const hs=holSet();HR.forEach(r=>{const d=cellDT(r[0]),n=cellStr(r[1]);if(d&&n&&!hs.has(d)){hs.add(d);plan.hol.push({date:d,name:n})}});
   const bad=[...plan.bad,...plan.lvBad];
-  const ok=await ask(`<b>ตรวจก่อนบันทึก</b><br>เจ้าหน้าที่: อัปเดต ${plan.upd.length} คน · เพิ่มใหม่ ${plan.add.length} คน<br>ประวัติการลา: ${plan.lv.length} รายการ${plan.lvDup?` · ข้ามที่ซ้ำ ${plan.lvDup}`:''}<br>วันหยุด: เพิ่ม ${plan.hol.length} วัน`+
+  const ok=await ask(`<b>ตรวจก่อนบันทึก</b><br>เจ้าหน้าที่: อัปเดต ${plan.upd.length} คน · เพิ่มใหม่ ${plan.add.length} คน<br>ประวัติการลา: เพิ่มใหม่ ${plan.lv.length} · แก้ไข ${plan.lvUpd.length} · ไม่เปลี่ยน ${plan.lvSame}${plan.lvDup?` · ข้ามที่ซ้ำ ${plan.lvDup}`:''}<br>วันหยุด: เพิ่ม ${plan.hol.length} วัน`+
     (bad.length?`<br><span style="color:var(--red)">ข้าม ${bad.length} แถวที่มีปัญหา:</span><div class="muted" style="max-height:140px;overflow:auto;text-align:left">${bad.slice(0,50).map(esc).join('<br>')}${bad.length>50?'<br>…':''}</div>`:''));
   if(!ok)return;
   plan.upd.forEach(([st,f])=>Object.assign(st,f));S.staff.push(...plan.add);if(plan.upd.length||plan.add.length)saveStaff();
   if(plan.hol.length){S.holidays.push(...plan.hol);saveHol();recalcAll()}
   const fys=new Set();plan.lv.forEach(r=>{const st=r.st,e=r.end,fy=fyOf(r.start);fys.add(fy);
     putLeave({id:uid(),staffId:st.id,nm:st.name,pos:st.pos,dept:st.dept,tel:st.tel,type:r.type,start:r.start,end:e,half:r.half,note:r.note,contact:'',sub:r.sub,days:calcDays(r.type,r.start,e,r.half),fy,status:'approved',by:'admin',ts:Date.now(),...(fy<curFY()?{hist:1}:{})});delete histCache[fy]});
+  plan.lvUpd.forEach(u=>{const fy=fyOf(u.start);fys.add(fy);delete histCache[u.old.fy];delete histCache[fy];putLeave({...u.old,staffId:u.st.id,nm:u.st.name,type:u.type,start:u.start,end:u.end,half:u.half,note:u.note,sub:u.sub,days:calcDays(u.type,u.start,u.end,u.half),fy,...(fy<curFY()?{hist:1}:{})})});
   if(store.cloud)LV=LV.filter(l=>l.fy===curFY());
-  renderAll();toast(`บันทึกจากไฟล์แล้ว: เจ้าหน้าที่ ${plan.upd.length+plan.add.length} · ใบลา ${plan.lv.length} · วันหยุด ${plan.hol.length}`);
+  renderAll();toast(`บันทึกจากไฟล์แล้ว: เจ้าหน้าที่ ${plan.upd.length+plan.add.length} · ใบลาใหม่ ${plan.lv.length} · แก้ไขใบลา ${plan.lvUpd.length} · วันหยุด ${plan.hol.length}`);
 }
 /* ---------- ศูนย์เพิ่ม/อัปโหลดข้อมูล ---------- */
 function gotoPanel(tab,sel,act){showTab(tab);setTimeout(()=>{const el=sel&&document.querySelector(sel);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});if(act)act()},80)}
