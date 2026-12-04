@@ -945,12 +945,28 @@ html[data-device=desktop] #home.on{grid-template-rows:auto auto minmax(0,1fr)!im
 
 /* ---- ไอคอนแบบ Android ---- */
 .msr,html .msr{font-family:'Material Symbols Rounded'!important;font-feature-settings:'liga'!important;font-weight:normal;font-style:normal;font-size:1.25em;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;vertical-align:-.22em;width:1em;height:1em;overflow:hidden;color:transparent;font-variation-settings:'FILL' 0,'wght' 450,'GRAD' 0,'opsz' 24;-webkit-font-smoothing:antialiased;flex:none}
-html.msr-ok .msr{color:inherit}
+html.msr-ok .msr{color:inherit}html:not(.msr-ok) .msr{display:none!important}
 #tabs>button .msr,#subnav button .msr{margin-right:3px}
 #tabs>button.on .msr,#tabs>button[aria-selected=true] .msr{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
 html.msr-ok .hcard .ic{color:var(--c,#007aff)}.hcard .ic .msr{font-size:22px;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
 html.msr-ok .panel>h3 .msr{color:#007aff;margin-right:3px}
 html.msr-ok .alert .msr{color:#d97706}html.msr-ok .alert.hot .msr{color:#d92d20}html.msr-ok .alert.ok .msr{color:#16a34a}
+/* ---- ลงนาม / ลำดับขั้นอนุมัติ ---- */
+.wfc{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:4px}
+.wf{font-size:12px;padding:1px 8px;border-radius:99px;background:#f2f2f7;color:#8e8e93;white-space:nowrap;line-height:1.6}
+.wf.ok{background:#e8f8ee;color:#16803c}.wf.no{background:#fdecec;color:#c0262d}.wf.wait{background:#fff6e5;color:#b26a00}
+.wfa{color:#c7c7cc;font-size:12px}
+.sgm{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:400;display:flex;align-items:center;justify-content:center;padding:12px}
+.sgBox{background:#fff;border-radius:18px;padding:18px;width:min(600px,100%);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sgBox h3{margin:0 0 8px;font-size:18px}.sgInfo{font-size:14px;margin-bottom:10px;line-height:1.6}
+.sgActs{display:flex;gap:18px;margin:6px 0}.sgActs label{display:flex;gap:6px;align-items:center;font-weight:600}.sgActs input{width:auto}
+#sgNote{width:100%;margin-bottom:8px}
+.sgSeg{display:flex;gap:4px;background:#f2f2f7;border-radius:10px;padding:3px;margin:6px 0}.sgSeg button{flex:1;border:0;background:none;padding:7px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}.sgSeg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.sgArea canvas{display:block;margin:0 auto;border:1.5px dashed #c7c7cc;border-radius:12px;background:#fcfcfe;touch-action:none;cursor:crosshair}
+.sgSaved{min-height:90px;display:flex;align-items:center;justify-content:center;border:1px solid #e5e5ea;border-radius:12px;padding:8px;background:#fcfcfe}.sgSaved img{max-height:120px;max-width:100%}
+.sgHint{font-size:13px;color:#8e8e93;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
+.sgKeep{display:flex;gap:6px;align-items:center;font-size:14px;margin-top:8px}.sgKeep input{width:auto}
+.sgBox .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 @media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&icon_names=add,alarm,apartment,assignment,auto_awesome,badge,bar_chart,bug_report,calendar_month,cancel,chat,check_circle,cloud,computer,delete,description,donut_large,download,edit,folder,group,help,home,inventory_2,key,lightbulb,link,lock,mail,menu_book,person,person_off,print,save,schedule,search,settings,shield_person,smartphone,sync,track_changes,trending_up,undo,upload,visibility,warning,wifi,work,workspace_premium&display=block">
@@ -961,7 +977,7 @@ html.msr-ok .alert .msr{color:#d97706}html.msr-ok .alert.hot .msr{color:#d92d20}
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="badge" id="demoBadge" style="display:none;background:#f0b400;color:#000">ข้อมูลตัวอย่าง</span><button class="btn sm" id="fileBtn" style="display:none;background:#f0b400;color:#000"></button><span class="badge" id="devBadge" title="แตะเพื่อสลับรูปแบบหน้าจอ" style="cursor:pointer"></span><span class="badge" id="mode">กำลังเชื่อมต่อ…</span>
    <div class="seg" id="roleSeg" role="tablist" aria-label="เลือกส่วนที่ใช้งาน"><button data-r="staff" class="on">👤 ยื่นใบลา</button><button data-r="mgr" id="segMgr">🔐 เข้าสู่ระบบ</button></div></div>
 </header>
-<div id="adminBar"><span id="abText"></span><span><button class="btn sec sm" id="chgPw">🔑 เปลี่ยนรหัสผ่าน</button> <button class="btn sec sm" id="exitAdmin">ออกจากระบบ</button></span></div>
+<div id="adminBar"><span id="abText"></span><span><button class="btn sec sm" id="mySigBtn">✍️ ลายเซ็นของฉัน</button> <button class="btn sec sm" id="chgPw">🔑 เปลี่ยนรหัสผ่าน</button> <button class="btn sec sm" id="exitAdmin">ออกจากระบบ</button></span></div>
 <nav id="tabs">
   <button data-t="home" class="adm">🏠 หน้าหลัก</button>
   <button data-t="att" class="adm">🕘 บันทึกประจำวัน</button>
@@ -1650,7 +1666,7 @@ function reportDoc(title,body){
 function printHTML(html){$('#printArea').innerHTML=html.replace(/^[\s\S]*?<body>/,'').replace(/<\/body>[\s\S]*$/,'');try{window.print()}catch(e){}}
 
 /* ---------- tabs ---------- */
-const ACC={gh:'admin',admins:'admin',fb:'all',home:'mgr',att:'mgr',rec:'all',all:'mgr',back:'admin',pend:'admin',roll:'admin',arep:'mgr',sum:'mgr',rep:'mgr',staff:'mgr',person:'mgr',add:'admin',exp:'mgr',base:'admin',hol:'admin',form:'admin'};
+const ACC={gh:'admin',admins:'admin',fb:'all',home:'mgr',att:'mgr',rec:'all',all:'mgr',back:'admin',pend:'mgr',roll:'admin',arep:'mgr',sum:'mgr',rep:'mgr',staff:'mgr',person:'mgr',add:'admin',exp:'mgr',base:'admin',hol:'admin',form:'admin'};
 const GROUPS={leave:[['pend','✅ รออนุมัติ'],['all','📋 ใบลาทั้งหมด'],['rec','➕ เพิ่มใบลา 1 ใบ'],['back','🧾 เพิ่มใบลาหลายใบ / ย้อนหลัง']],report:[['arep','🕘 การมาปฏิบัติราชการ (รายวัน/รายเดือน)'],['sum','📊 สรุปวันลารายคน (รอบครึ่งปี)'],['rep','📈 กราฟ / รายเดือน / รายบุคคล']],people:[['staff','👥 รายชื่อ / กลุ่มงาน / โควต้า'],['person','🪪 ประวัติรายคน']],set:[['base','🏢 หน่วยงาน / ปีงบ / เกณฑ์'],['hol','🗓️ วันหยุดราชการ'],['form','🖨️ หน้าตาใบลา'],['admins','👤 ผู้ดูแลระบบ'],['gh','☁️ ฐานข้อมูลกลาง'],['add','⬆ นำเข้า Excel'],['exp','⬇ ดาวน์โหลด / สำรองข้อมูล']]};
 const PAGES={home:['หน้าหลัก','',1],att:['บันทึกประจำวัน','บันทึกสถานะการมาปฏิบัติราชการรายบุคคล ระบบจัดเก็บข้อมูลโดยอัตโนมัติ · ผู้ที่มีใบลาในระบบจะแสดงสถานะ “ลา” โดยอัตโนมัติ',1],all:['ใบลาทั้งหมด','ค้นหา แก้ไข ลบ และพิมพ์ใบลา',1],rec:['เพิ่มใบลา 1 ใบ','บันทึกใบลาและพิมพ์เป็น PDF (กรณีมาสาย/ขาดราชการ ให้บันทึกที่เมนูบันทึกประจำวัน)',0],back:['เพิ่มใบลาหลายใบ','บันทึกใบลาหลายรายการพร้อมกัน สำหรับข้อมูลย้อนหลัง',1],
   arep:['รายงานการมาปฏิบัติราชการ','รายวันหรือสรุปรายเดือน · พิมพ์ / PDF / Excel',1],sum:['สรุปวันลารายคน','รอบครึ่งปีปัจจุบัน ผู้ที่ลาเกินเกณฑ์ · มาสาย/ขาด นับจากบันทึกประจำวัน',1],rep:['กราฟและรายงานการลา','ภาพรวม รายเดือน และรายบุคคล',1],
@@ -1660,7 +1676,7 @@ function setPbar(t){const P=PAGES[t]||['','',0],b=$('#pbar');$('#pTitle').textCo
 const canTab=t=>{const a=ACC[t]||'mgr';return a==='all'||(a==='mgr'&&isMgr())||(a==='admin'&&role==='admin')};
 const grpOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===t));
 let curT='rec';const lastInG={};
-function showTab(t){if(t==='pend'&&role!=='admin')t='all';if(!canTab(t))t=isMgr()?(canTab('home')?'home':'all'):'rec';curT=t;
+function showTab(t){if(t==='pend'&&!isMgr())t='all';if(!canTab(t))t=isMgr()?(canTab('home')?'home':'all'):'rec';curT=t;
   const g=grpOf(t);if(g&&isMgr())lastInG[g]=t;
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t||(!!g&&x.dataset.g===g)));
   const sub=g?GROUPS[g].filter(x=>canTab(x[0])):[];const sn=$('#subnav');sn.className=sub.length>1?'show':'';sn.innerHTML=sub.length>1?sub.map(([k,l])=>`<button data-t="${k}" class="${k===t?'on':''}">${l}${k==='pend'?`<span class="pcnt">${pendCount()||''}</span>`:''}</button>`).join(''):'';
@@ -1674,14 +1690,14 @@ let liveWait=false;
 const typing=()=>{const ae=document.activeElement;return !!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.closest('main')&&!ae.readOnly&&ae.type!=='checkbox'&&ae.type!=='radio'&&ae.type!=='button')};
 document.addEventListener('focusout',()=>setTimeout(()=>{if(liveWait&&!typing()){liveWait=false;try{renderLive()}catch(e){}}},150));
 function renderLive(){if(typing()){liveWait=true;return}renderHeader();const t=curTab();if(t==='base'&&document.activeElement&&document.activeElement.closest('#base'))return;if(t==='rec'){renderPerson();updForm()}else renderTab(t)}
-function pendBadge(){const n=role==='admin'?pendCount():0;document.querySelectorAll('.pcnt').forEach(x=>x.textContent=n||'');const g=document.querySelector('#tabs button[data-g="leave"]');if(g){let b=g.querySelector('.pcntg');if(!b){b=document.createElement('span');b.className='pcntg';g.appendChild(b)}b.textContent=n||''}}
+function pendBadge(){const n=role==='admin'?pendCount():role==='head'?LV.filter(l=>myStep(l)).length:0;document.querySelectorAll('.pcnt').forEach(x=>x.textContent=n||'');const g=document.querySelector('#tabs button[data-g="leave"]');if(g){let b=g.querySelector('.pcntg');if(!b){b=document.createElement('span');b.className='pcntg';g.appendChild(b)}b.textContent=n||''}}
 function renderHeader(){setTimeout(pendBadge,0);const st=S.settings,[a,b]=curPeriod();$('#hSub').textContent=`${st.org||'-'} · รอบ${+st.round===1?'ครึ่งปีแรก':'ครึ่งปีหลัง'} ปีงบประมาณ ${st.year} (${thD(a)} – ${thD(b)})`;const n=pendCount();$('#pendN').textContent=n||'';$('#demoBadge').style.display=hasDemo()?'':'none'}
 
 /* ---------- รอตรวจสอบ (ผู้ดูแล) ---------- */
 function renderPend(){
   const q=norm($('#pSearch').value).toLowerCase(),P=LV.filter(l=>l.status==='pending'&&inScope(l)&&(!q||staffName(l).toLowerCase().includes(q)));
-  $('#pTable').innerHTML=P.length?`<table><thead><tr><th>ที่</th><th>ชื่อ-สกุล</th><th>ประเภท</th><th>ตั้งแต่</th><th>ถึง</th><th>รวม</th><th>เหตุผล/หมายเหตุ</th><th>ส่งเมื่อ</th><th>สรุปรอบนี้ (อนุมัติแล้ว)</th><th></th></tr></thead><tbody>${P.map((l,i)=>{const s=stats(keyOf(l),roundLeaves());return`<tr><td class="c">${i+1}</td><td>${esc(staffName(l))}<div class="muted">${esc(posOf(l))}${l.dept?' · '+esc(l.dept):''}${l.tel?' · โทร '+esc(l.tel):''}${staffByName(l.nm)||staffById(l.staffId)?'':' · <b style="color:var(--amber)">ชื่อใหม่</b>'}</div></td><td>${esc(l.type)}${l.half?' ('+esc(l.half)+')':''}</td><td class="c">${thD(l.start)}</td><td class="c">${thD(l.end)}</td><td class="c">${fmt(l.days)} วัน</td><td>${esc(l.note)}</td><td class="c muted">${thTime(l.ts)}</td><td class="muted">ป่วย+กิจ ${s.qc} ครั้ง ${fmt(s.qd)} วัน${s.over.length?' <span class="st bad">เกินเกณฑ์</span>':''}</td><td class="c" style="white-space:nowrap"><button class="btn sm" data-ok="${l.id}">อนุมัติ</button> <button class="btn red sm" data-no="${l.id}">ไม่อนุมัติ</button> <button class="btn sec sm" data-edit="${l.id}">แก้ไข</button> ${pdfBtn(l)}</td></tr>`}).join('')}</tbody></table>
-  <div class="btns"><button class="btn" id="okAll">อนุมัติทั้งหมด (${P.length})</button></div>`:'<div class="empty">ไม่มีใบลารอตรวจสอบ</div>';
+  $('#pTable').innerHTML=P.length?`<table><thead><tr><th>ที่</th><th>ชื่อ-สกุล</th><th>ประเภท</th><th>ตั้งแต่</th><th>ถึง</th><th>รวม</th><th>เหตุผล/หมายเหตุ</th><th>ส่งเมื่อ</th><th>สรุปรอบนี้ (อนุมัติแล้ว)</th><th></th></tr></thead><tbody>${P.map((l,i)=>{const s=stats(keyOf(l),roundLeaves());return`<tr><td class="c">${i+1}</td><td>${esc(staffName(l))}<div class="muted">${esc(posOf(l))}${l.dept?' · '+esc(l.dept):''}${l.tel?' · โทร '+esc(l.tel):''}${staffByName(l.nm)||staffById(l.staffId)?'':' · <b style="color:var(--amber)">ชื่อใหม่</b>'}</div></td><td>${esc(l.type)}${l.half?' ('+esc(l.half)+')':''}${wfChips(l)}</td><td class="c">${thD(l.start)}</td><td class="c">${thD(l.end)}</td><td class="c">${fmt(l.days)} วัน</td><td>${esc(l.note)}</td><td class="c muted">${thTime(l.ts)}</td><td class="muted">ป่วย+กิจ ${s.qc} ครั้ง ${fmt(s.qd)} วัน${s.over.length?' <span class="st bad">เกินเกณฑ์</span>':''}</td><td class="c" style="white-space:nowrap">${sgBtn(l)}${role==='admin'?`<button class="btn sm" data-ok="${l.id}" title="อนุมัติทุกขั้นที่เหลือ (ตามกระดาษ)">อนุมัติ</button> <button class="btn red sm" data-no="${l.id}">ไม่อนุมัติ</button> <button class="btn sec sm" data-edit="${l.id}">แก้ไข</button> `:''}${pdfBtn(l)}</td></tr>`}).join('')}</tbody></table>
+  ${role==='admin'?`<div class="btns"><button class="btn" id="okAll">อนุมัติทั้งหมด (${P.length})</button></div>`:''}`:'<div class="empty">ไม่มีใบลารอตรวจสอบ</div>';
   {const C=LV.filter(l=>l.status==='approved'&&l.cancelReq&&inScope(l)&&(!q||staffName(l).toLowerCase().includes(q)));
    if(C.length)$('#pTable').insertAdjacentHTML('beforeend',`<h3 style="margin:18px 0 6px">↩️ คำขอยกเลิกวันลา <span class="pcnt">${C.length}</span></h3><table><thead><tr><th>ชื่อ-สกุล</th><th>ใบลาที่อนุมัติแล้ว</th><th>ขอยกเลิก</th><th>เหตุผล</th><th>ขอเมื่อ</th><th></th></tr></thead><tbody>${C.map(l=>{const c=l.cancelReq;return`<tr><td>${esc(staffName(l))}<div class="muted">${esc(l.dept||'')}</div></td><td>${esc(l.type)} ${thD(l.start)}${l.end!==l.start?' – '+thD(l.end):''} (${fmt(l.days)} วัน)</td><td><b>${c.mode==='all'?'ยกเลิกทั้งหมด':`ใช้ลาจริงถึง ${thD(c.until)} (${fmt(c.days)} วัน) · ยกเลิก ${fmt((+l.days||0)-(+c.days||0))} วัน`}</b></td><td>${esc(c.reason||'')}</td><td class="c muted">${thTime(c.at)}</td><td class="c" style="white-space:nowrap"><button class="btn sm" data-cxok="${l.id}">อนุมัติการยกเลิก</button> <button class="btn red sm" data-cxno="${l.id}">ไม่อนุมัติ</button></td></tr>`}).join('')}</tbody></table>`);
    if(!P.length&&C.length)$('#pTable').querySelector('.empty')?.remove()}
@@ -1714,7 +1730,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-cxre
     if(c.mode==='all')x.status='cancelled';else{x.end=c.until;x.days=c.days;x.half=''}
     putLeave(x);toast('อนุมัติการยกเลิกวันลาแล้ว');return renderAll()}
   if(b.dataset.cxno){const r=await ask('ไม่อนุมัติการยกเลิกวันลา · เหตุผล:','text');if(r===false)return;const x={...l,cancelRej:{reason:r||'',at:Date.now()}};delete x.cancelReq;putLeave(x);toast('บันทึกแล้ว');renderAll()}});
-function approve(l){const st=linkStaff(l);putLeave({...l,staffId:st.id,status:'approved'})}
+function approve(l){const st=linkStaff(l),w={...(l.wf||{})},n=wfNeedC(l),r={at:Date.now(),by:'ผู้ดูแลระบบ',ok:true,paper:1};if(store.sheet){if(n.grp&&!w.grp)w.grp=r;if(!w.ofc)w.ofc=r}putLeave({...l,staffId:st.id,status:'approved',...(store.sheet?{wf:w}:{})})}
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-ok],[data-no],[data-edit],[data-del]');if(!b)return;
   const id=b.dataset.ok||b.dataset.no||b.dataset.edit||b.dataset.del,l=findLeave(id);if(!l)return;
@@ -1883,6 +1899,7 @@ $('#bSave').onclick=()=>{
   putLeave(rec);
   const msg=rec.status==='pending'?'ส่งใบลาแล้ว — สถานะ: รออนุมัติ (จะนับวันลาเมื่อผู้ดูแลระบบอนุมัติ)':(editId?'แก้ไขรายการแล้ว':'บันทึกการลาแล้ว (อนุมัติแล้ว)');
   clearForm(true);renderHeader();
+  if(!isMgr()&&store.sheet&&rec.status==='pending'){setTimeout(()=>signLeave(rec,'req'),300);pvPrint=false;return}
   if(isMgr()&&hasForm(rec)&&!pvPrint&&!pvBtn){const p=ask(`<b>${msg}</b><br>ต้องการพิมพ์ใบลา (PDF) หรือไม่?`);$('#mYes').textContent='🖨 พิมพ์ใบลา';$('#mNo').textContent='ไม่พิมพ์';p.then(y=>{$('#mNo').textContent='ยกเลิก';if(y)leavePDF(rec)})}
   else if(pvPrint&&hasForm(rec)){toast(msg+' กำลังสร้างใบลา PDF…');leavePDF(rec)}else toast(msg);pvPrint=false;
 };
@@ -1931,7 +1948,7 @@ async function renderHist(v,mineAll){
   $('#pHistSum').innerHTML=L.length?`<div class="chips">${Object.entries(tot).map(([t,x])=>`<span class="chip">${esc(T[t]?T[t].s:t)}: <b>${x.c}</b> ครั้ง${T[t]?.late?'':` / <b>${fmt(x.d)}</b> วัน`}</span>`).join('')||'<span class="muted">ยังไม่มีรายการ</span>'}</div><div class="muted" style="margin:4px 0">${L.length} รายการ</div>`:'';
   const cnt={};
   $('#pHist').innerHTML=L.length?`<table><thead><tr><th>ปีงบ/รอบ</th><th>ครั้ง</th><th>ลา</th><th>ตั้งแต่</th><th>ถึง</th><th>รวม</th><th></th></tr></thead><tbody>${L.map(l=>{const ok=l.status==='approved',k=l.fy+'|'+halfOf(l)+'|'+l.type;if(ok)cnt[k]=(cnt[k]||0)+1;const can=isMgr()||l.status==='pending';
-    return`<tr class="${l.id===editId?'edit':''}"><td class="c" style="white-space:nowrap">${roundName(l)}</td><td class="c">${ok?cnt[k]:'-'}</td><td>${esc(l.type)}${l.half?` <span class="muted">(${esc(l.half)})</span>`:''} ${sx(l.status)}${l.note?`<div class="muted">${esc(l.note)}</div>`:''}${l.reason?`<div class="muted" style="color:var(--red)">เหตุผล: ${esc(l.reason)}</div>`:''}${cxNote(l)}</td><td class="c">${thD(l.start)}</td><td class="c">${T[l.type]?.late?'-':thD(l.end)}</td><td class="c">${fmt(l.days)}</td><td class="c" style="white-space:nowrap">${pdfBtn(l)} ${can?`<button class="btn sec sm" data-edit="${l.id}">แก้ไข</button>`:''}${!isMgr()&&l.status==='pending'?` <button class="btn red sm" data-del="${l.id}">ลบ</button>`:''}${l.status==='approved'&&!T[l.type]?.adm?(l.cancelReq?` <span class="sx pending">รอยกเลิก</span> <button class="btn sec sm" data-cxwd="${l.id}">ถอนคำขอ</button>`:` <button class="btn sec sm" data-cxreq="${l.id}">ขอยกเลิก</button>`):''}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty">ไม่มีประวัติการลาในช่วงนี้</div>`;
+    return`<tr class="${l.id===editId?'edit':''}"><td class="c" style="white-space:nowrap">${roundName(l)}</td><td class="c">${ok?cnt[k]:'-'}</td><td>${esc(l.type)}${l.half?` <span class="muted">(${esc(l.half)})</span>`:''} ${sx(l.status)}${l.note?`<div class="muted">${esc(l.note)}</div>`:''}${l.reason?`<div class="muted" style="color:var(--red)">เหตุผล: ${esc(l.reason)}</div>`:''}${cxNote(l)}${wfChips(l)}</td><td class="c">${thD(l.start)}</td><td class="c">${T[l.type]?.late?'-':thD(l.end)}</td><td class="c">${fmt(l.days)}</td><td class="c" style="white-space:nowrap">${sgBtn(l)}${pdfBtn(l)} ${can?`<button class="btn sec sm" data-edit="${l.id}">แก้ไข</button>`:''}${!isMgr()&&l.status==='pending'?` <button class="btn red sm" data-del="${l.id}">ลบ</button>`:''}${l.status==='approved'&&!T[l.type]?.adm?(l.cancelReq?` <span class="sx pending">รอยกเลิก</span> <button class="btn sec sm" data-cxwd="${l.id}">ถอนคำขอ</button>`:` <button class="btn sec sm" data-cxreq="${l.id}">ขอยกเลิก</button>`):''}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty">ไม่มีประวัติการลาในช่วงนี้</div>`;
 }
 $('#pRange').addEventListener('change',()=>renderPerson());
 
@@ -1952,7 +1969,7 @@ async function renderAllList(){
   const seq=++allSeq,L=await filtered();if(seq!==allSeq)return;
   if(!L.length){$('#aTable').innerHTML='<div class="empty">ไม่มีรายการ</div>';return}
   let td=0;
-  $('#aTable').innerHTML=`<table><thead><tr><th>ที่</th><th>ปีงบ/รอบ</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>ประเภท</th><th>ตั้งแต่</th><th>ถึง</th><th>รวม</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>${L.map((l,i)=>{if(isLeave(l)&&l.status==='approved')td+=+l.days||0;return`<tr><td class="c">${i+1}</td><td class="c" style="white-space:nowrap">${roundName(l)}</td><td style="white-space:nowrap">${esc(staffName(l))}</td><td class="ell" title="${esc(posOf(l))}">${esc(posOf(l))}</td><td style="white-space:nowrap">${esc(l.type)}${l.half?` (${esc(l.half.replace('ครึ่งวัน',''))})`:''} ${sx(l.status)}</td><td class="c">${thD(l.start)}</td><td class="c">${T[l.type]?.late?'-':thD(l.end)}</td><td class="c">${fmt(l.days)} ${T[l.type]?.late?'ครั้ง':'วัน'}</td><td class="ell" title="${esc(l.note||'')}">${esc(l.note)}${l.reason?` <span style="color:var(--red)">(${esc(l.reason)})</span>`:''}</td><td class="c ico" style="white-space:nowrap">${l.status==='pending'?`<button class="btn sm" data-ok="${l.id}" title="อนุมัติ">✓</button>`:''}${hasForm(l)?`<button class="btn sec sm" data-pdf="${l.id}" title="พิมพ์ใบลา PDF">🖨</button>`:''}<button class="btn sec sm" data-edit="${l.id}" title="แก้ไข">✏️</button><button class="btn red sm" data-del="${l.id}" title="ลบ">🗑</button></td></tr>`}).join('')}</tbody><tfoot><tr><td colspan="7" class="n">รวม ${L.length} รายการ · วันลา (ไม่รวมมาสาย/ขาด)</td><td class="c">${fmt(td)}</td><td colspan="3"></td></tr></tfoot></table>`;
+  $('#aTable').innerHTML=`<table><thead><tr><th>ที่</th><th>ปีงบ/รอบ</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>ประเภท</th><th>ตั้งแต่</th><th>ถึง</th><th>รวม</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>${L.map((l,i)=>{if(isLeave(l)&&l.status==='approved')td+=+l.days||0;return`<tr><td class="c">${i+1}</td><td class="c" style="white-space:nowrap">${roundName(l)}</td><td style="white-space:nowrap">${esc(staffName(l))}</td><td class="ell" title="${esc(posOf(l))}">${esc(posOf(l))}</td><td style="white-space:nowrap">${esc(l.type)}${l.half?` (${esc(l.half.replace('ครึ่งวัน',''))})`:''} ${sx(l.status)}${l.status==='pending'?wfChips(l):''}</td><td class="c">${thD(l.start)}</td><td class="c">${T[l.type]?.late?'-':thD(l.end)}</td><td class="c">${fmt(l.days)} ${T[l.type]?.late?'ครั้ง':'วัน'}</td><td class="ell" title="${esc(l.note||'')}">${esc(l.note)}${l.reason?` <span style="color:var(--red)">(${esc(l.reason)})</span>`:''}</td><td class="c ico" style="white-space:nowrap">${l.status==='pending'?`<button class="btn sm" data-ok="${l.id}" title="อนุมัติ">✓</button>`:''}${hasForm(l)?`<button class="btn sec sm" data-pdf="${l.id}" title="พิมพ์ใบลา PDF">🖨</button>`:''}<button class="btn sec sm" data-edit="${l.id}" title="แก้ไข">✏️</button><button class="btn red sm" data-del="${l.id}" title="ลบ">🗑</button></td></tr>`}).join('')}</tbody><tfoot><tr><td colspan="7" class="n">รวม ${L.length} รายการ · วันลา (ไม่รวมมาสาย/ขาด)</td><td class="c">${fmt(td)}</td><td colspan="3"></td></tr></tfoot></table>`;
 }
 ['aYear','aType','aMonth','aRound','aStat'].forEach(i=>$('#'+i).addEventListener('change',renderAllList));$('#aStaff').addEventListener('input',renderAllList);$('#pSearch').addEventListener('input',renderPend);$('#sSearch').addEventListener('input',renderSum);
 $('#aCsv').onclick=async()=>{const L=await filtered();saveFile(`ข้อมูลการลา_${S.settings.year}.csv`,toCSV([['ที่','ชื่อ-สกุล','ตำแหน่ง','ประเภท','ครึ่งวัน','ตั้งแต่','ถึง','รวม','หน่วย','สถานะ','หมายเหตุ'],...L.map((l,i)=>{return[i+1,staffName(l),posOf(l),l.type,l.half||'',thD(l.start),thD(l.end),l.days,T[l.type]?.late?'ครั้ง':'วัน',STX[l.status],l.note||'']})]),'text/csv')};
@@ -2355,16 +2372,17 @@ function vacStats(l,V){const b=V._used,n=+l.days||0,tot=V._vac;
   <tr><td style="text-align:left">ลาครั้งนี้</td><td>${fmt(n)} วันทำการ</td></tr>
   <tr><td style="text-align:left">รวม</td><td>${fmt(b+n)} วันทำการ</td></tr>
   <tr><td style="text-align:left">คงเหลือ</td><td>${fmt(Math.max(0,tot-b-n))} วันทำการ</td></tr></table>`}
-const sigFull=(name,pos,role)=>`<div class="sig"><span style="white-space:nowrap">(ลงชื่อ) ${dots(role?32:46)}${role?' '+role:''}</span><br>( ${name?esc(name):dots(46)} )<br>ตำแหน่ง ${pos?(pos.length>28?`<span class="pos-s"${pos.length<=44?' style="white-space:nowrap"':''}>${esc(pos)}</span>`:esc(pos)):dots(46)}<br>วันที่ ${dots(8)} เดือน ${dots(18)} พ.ศ. ${dots(8)}</div>`;
+const sigFull=(name,pos,role,w)=>{const d=sgDate(w);return`<div class="sig"><span style="white-space:nowrap">(ลงชื่อ) ${sgSpot(w,role?32:46)}${role?' '+role:''}</span><br>( ${name?esc(name):dots(46)} )<br>ตำแหน่ง ${pos?(pos.length>28?`<span class="pos-s"${pos.length<=44?' style="white-space:nowrap"':''}>${esc(pos)}</span>`:esc(pos)):dots(46)}<br>วันที่ ${d?`<span class="dl">${d[2]}</span>`:dots(8)} เดือน ${d?`<span class="dl">${ML[d[1]-1]}</span>`:dots(18)} พ.ศ. ${d?`<span class="dl">${d[0]+543}</span>`:dots(8)}</div>`};
 function formHTML(l,F){
   F=F||FORMS;const vacF=l.type==='ลาพักผ่อน',tp=vacF?F.vacation:F.general,V=formVars(l),SP=staffById(l.staffId)||staffByName(l.nm),TP=topOf(SP),SUP=supOf(SP);
   const d=new Date(l.ts||Date.now()),ds=iso(new Date(d.getTime()+7*36e5)),[y,m,dd]=ds.split('-').map(Number);
   const body=tp.body.split('\n').filter(x=>x.trim()).map((x,i)=>`<p${i?' style="text-indent:0"':''}>${fillT(x,V)}</p>`).join('');
   const subSt=l.sub&&staffByName(l.sub);
   const supName=SUP.name||F.sup1Name,supPos=SUP.name?SUP.pos:F.sup1Pos,topName=F.sup2Name||(TP&&TP.name)||'',topPos=F.sup2Pos||(TP&&TP.pos)||'';
-  const approve=`<div class="h" style="margin-top:12px">${esc(F.sup2Label)}</div><div>${cbx(false)} อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cbx(false)} ไม่อนุญาต</div>${sigFull(topName,topPos)}`;
-  const opinion=`<div class="h">${esc(F.sup1Label)}</div><div class="ln"></div><div class="ln"></div>${sigFull(supName,supPos)}`;
-  const me=`<div class="sig">ขอแสดงความนับถือ<br><br>(ลงชื่อ) ${dots(46)}<br>( ${esc(V.ชื่อ)} )<br>ตำแหน่ง ${esc(V.ตำแหน่ง||dots(40))}${vacF?'':`<br>วันที่ <span class="dl">${dd}</span> เดือน <span class="dl">${ML[m-1]}</span> พ.ศ. <span class="dl">${y+543}</span>`}</div>`;
+  const W=l.wf||{},wG=W.grp,wO=W.ofc,opTxt=wG?(wG.ok?'เห็นควรอนุญาต':'ไม่เห็นควรอนุญาต')+(wG.note?' '+wG.note:''):'';
+  const approve=`<div class="h" style="margin-top:12px">${esc(F.sup2Label)}</div><div>${cbx(!!(wO&&wO.ok))} อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cbx(!!(wO&&!wO.ok))} ไม่อนุญาต${wO&&wO.note?' '+esc(wO.note):''}</div>${sigFull(topName,topPos,'',wO)}`;
+  const opinion=`<div class="h">${esc(F.sup1Label)}</div><div class="ln">${esc(opTxt)}</div><div class="ln"></div>${sigFull(supName,supPos,'',wG)}`;
+  const me=`<div class="sig">ขอแสดงความนับถือ<br><br>(ลงชื่อ) ${sgSpot(W.req,46)}<br>( ${esc(V.ชื่อ)} )<br>ตำแหน่ง ${esc(V.ตำแหน่ง||dots(40))}${vacF?'':`<br>วันที่ <span class="dl">${dd}</span> เดือน <span class="dl">${ML[m-1]}</span> พ.ศ. <span class="dl">${y+543}</span>`}</div>`;
   const checker=F.showChecker?sigFull(F.checkerName,F.checkerPos,'ผู้ตรวจสอบ'):'';
   const head=`${F.logo?`<div class="c"><img src="${F.logo}" style="height:78px"></div>`:''}
   <div class="t"><u>${esc(tp.title)}</u></div>
@@ -2374,7 +2392,7 @@ function formHTML(l,F){
   <div>เรียน&nbsp;&nbsp;${esc(F.to||(TP&&TP.pos)||'')}</div>
   <div style="margin-top:6px">${body}</div>`;
   if(vacF){const b=V._used,n=+l.days||0,ci=`<span style="display:inline-block;width:.95em;height:.95em;border:1px solid #000;border-radius:50%;vertical-align:-2px;margin-right:6px"></span>`,
-    dd3=`วันที่ ${dots(8)} / ${dots(8)} / ${dots(8)}`,sg=(nm,extra)=>`<div class="sig" style="margin-top:6px">(ลงชื่อ) ${dots(40)}${extra?' '+extra:''}<br>( ${nm?esc(nm):dots(46)} )</div>`;
+    W=l.wf||{},wG=W.grp,wO=W.ofc,dd3=w=>{const d=sgDate(w);return d?`วันที่ <span class="dl">${d[2]}</span> / <span class="dl">${d[1]}</span> / <span class="dl">${d[0]+543}</span>`:`วันที่ ${dots(8)} / ${dots(8)} / ${dots(8)}`},sg=(nm,extra,w)=>`<div class="sig" style="margin-top:6px">(ลงชื่อ) ${sgSpot(w,40)}${extra?' '+extra:''}<br>( ${nm?esc(nm):dots(46)} )</div>`,cf=on=>on?`<span style="display:inline-block;width:.95em;height:.95em;border:1px solid #000;border-radius:50%;vertical-align:-2px;margin-right:6px;background:radial-gradient(#000 38%,transparent 42%)"></span>`:ci;
     return`<div class="lf" style="font-size:${((+F.fontSize||15)*1.4).toFixed(1)}px">${F.logo?`<div class="c"><img src="${F.logo}" style="height:78px"></div>`:''}
   <div class="c"><span style="display:inline-block;border:1px solid #000;padding:4px 34px;font-weight:700;font-size:1.3em">${esc(tp.title)}</span></div>
   <div class="r" style="margin-top:6px">(เขียนที่) <span class="dl">${esc(F.writtenAt)}</span></div>
@@ -2382,17 +2400,17 @@ function formHTML(l,F){
   <div style="margin-top:8px">เรื่อง&nbsp;&nbsp;&nbsp;ขอลาพักผ่อน</div>
   <div style="margin-top:4px">เรียน&nbsp;&nbsp;&nbsp;${esc(F.to||(TP&&TP.pos)||'')}</div>
   <div style="margin-top:6px">${body}</div>
-  <div style="margin:16px 0 0 50%;text-align:center">(ลงชื่อ) ${dots(46)}<br>( ${esc(V.ชื่อ)} )</div>
+  <div style="margin:16px 0 0 50%;text-align:center">(ลงชื่อ) ${sgSpot(W.req,46)}<br>( ${esc(V.ชื่อ)} )</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:14px">
    <div><div class="c" style="text-decoration:underline;font-weight:700">สถิติการลาในปีงบประมาณนี้</div>
     <table style="margin-top:6px"><tr><th>ลามาแล้ว</th><th>ลาครั้งนี้</th><th>รวมเป็น</th></tr><tr><td>${F.showStats?fmt(b):''}</td><td>${F.showStats?fmt(n):''}</td><td>${F.showStats?fmt(b+n):''}</td></tr></table>
-    ${F.showChecker?`<div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้ตรวจสอบ</div><div style="padding-left:1.2em">( ${F.checkerName?esc(F.checkerName):dots(44)} )</div><div>ตำแหน่ง ${F.checkerPos?esc(F.checkerPos):dots(46)}</div><div style="padding-left:2.6em">${dd3}</div>`:''}</div>
-   <div><div class="c" style="text-decoration:underline;font-weight:700">${esc(F.sup1Label)}</div><div class="ln" style="margin-top:12px"></div>${sg(supName)}<div class="c">${dd3}</div></div>
+    ${F.showChecker?`<div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้ตรวจสอบ</div><div style="padding-left:1.2em">( ${F.checkerName?esc(F.checkerName):dots(44)} )</div><div>ตำแหน่ง ${F.checkerPos?esc(F.checkerPos):dots(46)}</div><div style="padding-left:2.6em">${dd3()}</div>`:''}</div>
+   <div><div class="c" style="text-decoration:underline;font-weight:700">${esc(F.sup1Label)}</div><div class="ln" style="margin-top:12px">${wG?esc((wG.ok?'เห็นควรอนุญาต':'ไม่เห็นควรอนุญาต')+(wG.note?' '+wG.note:'')):''}</div>${sg(supName,'',wG)}<div class="c">${dd3(wG)}</div></div>
    <div style="margin-top:18px"><div style="text-indent:2.4em">ในระหว่างที่ข้าพเจ้าลาพักผ่อน</div><div>ขอมอบหมายงานในหน้าที่ให้แก่</div>
     <div>${l.sub?`<span class="dl">${esc(l.sub)}</span>`:'<span class="de" style="min-width:240px"></span>'}</div>
     <div style="white-space:nowrap">ตำแหน่ง ${subSt&&subSt.pos?`<span class="dl"${subSt.pos.length>26?' style="font-size:.86em"':''}>${esc(subSt.pos)}</span>`:'<span class="de" style="min-width:130px"></span>'} ปฏิบัติหน้าที่แทน</div>
     <div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้มอบ</div><div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(38)} ผู้รับมอบ</div></div>
-   <div style="margin-top:18px"><div>${esc(F.sup2Label)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${ci}อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${ci}ไม่อนุญาต</div><div class="ln" style="margin-top:14px"></div>${sg(topName)}<div class="c">${dd3}</div></div>
+   <div style="margin-top:18px"><div>${esc(F.sup2Label)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cf(wO&&wO.ok)}อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cf(wO&&!wO.ok)}ไม่อนุญาต</div><div class="ln" style="margin-top:14px">${wO&&wO.note?esc(wO.note):''}</div>${sg(topName,'',wO)}<div class="c">${dd3(wO)}</div></div>
   </div></div>`}
   return`<div class="lf" style="font-size:${((+F.fontSize||15)*1.4).toFixed(1)}px">${head}
   <div style="margin-left:45%">${me}</div>
@@ -2406,7 +2424,7 @@ async function pdfLibs(){
 }
 let pdfBusy=false;
 async function leavePDF(l){
-  if(!hasForm(l)||pdfBusy)return;pdfBusy=true;toast('กำลังสร้างใบลา PDF…');
+  if(!hasForm(l)||pdfBusy)return;pdfBusy=true;toast('กำลังสร้างใบลา PDF…');try{await loadSigs(l)}catch(e){}
   const box=document.createElement('div');box.style.cssText='position:fixed;left:-12000px;top:0;background:#fff';box.innerHTML=formHTML(l);document.body.appendChild(box);
   try{
     await pdfLibs();try{await document.fonts.load("21px THSarabunIT9","ใบลา");await document.fonts.load("bold 21px THSarabunIT9","ใบลา");await document.fonts.ready}catch(e){}
@@ -2995,6 +3013,7 @@ function makeSheetDB(url){
     collection:col=>({...q(col,null),where:(k,op,v)=>col==='leaves'&&k==='fy'&&D._fy0&&+v<D._fy0?oldQ(v):q(col,x=>x&&x[k]===v)}),
     pull:async()=>{if(saving)await saving;try{if(await pull())notify()}catch(e){}},
     flush:()=>{clearTimeout(timer);return save()},
+    call:async body=>{clearTimeout(timer);await save();const r=await fetch(url,{method:'POST',body:JSON.stringify({...body,ver,a:shAuth()})});if(!r.ok)throw new Error('HTTP '+r.status);const R=await r.json();if(R.err==='auth')shAuthLost();if(R.data){take(R);notify();if(typeof ghOnRemote==='function')ghOnRemote()}return R},
     info:()=>({state,err,lastSync,size,pending:ops.length,counts:Object.fromEntries(['leaves','attendance','feedback'].map(k=>[k,Object.keys(D[k]||{}).length]))})}}
 function ghErrText(e){const s=e&&e.status;return s===401?'token ไม่ถูกต้องหรือหมดอายุ':s===403?'token ไม่มีสิทธิ์เขียน หรือเรียกใช้งานถี่เกินไป':s===404?'ไม่พบ repository (ตรวจชื่อ หรือสิทธิ์ของ token)':s===-1?String(e.message):(navigator.onLine===false?'ไม่มีการเชื่อมต่ออินเทอร์เน็ต':'เชื่อมต่อ GitHub ไม่ได้ ('+(e&&e.message||'')+')')}
 function ghBadge(){const m=document.getElementById('mode');if(!m||!store.gh)return;const I=store.db.info();
@@ -3175,6 +3194,73 @@ $('#lgPdpa').onclick=e=>{e.preventDefault();const p=ask(`<b>การคุ้�
  $('#mYes').textContent='รับทราบ';$('#mNo').style.display='none';p.then(()=>{$('#mNo').style.display=''})};
 
 
+/* ---------- อนุมัติเป็นลำดับขั้น + ลายเซ็น (เซ็นสด / ใช้ลายเซ็นที่บันทึกไว้) ---------- */
+const SIGC={},WFN={req:'ผู้ยื่น',grp:'หัวหน้ากลุ่ม',ofc:'หัวหน้าสำนักงาน'};
+function wfNeedC(l){const st=staffById(l.staffId)||staffByName(l.nm),d=st?deptOf(st):null,nm=norm(st?st.name:l.nm);return{grp:d&&!deptAll(d)&&d.supName&&norm(d.supName)!==nm?d.id:'',nm}}
+function myStep(l){if(!l||l.status!=='pending'||!store.sheet)return'';const w=l.wf||{},n=wfNeedC(l);
+  if(role==='staff')return sess&&sess.sid===l.staffId&&!w.req?'req':'';
+  if(role==='head'){const md=myDept();if(!md||norm(md.supName)===n.nm)return'';if(!deptAll(md))return n.grp===md.id&&!w.grp?'grp':'';return(!n.grp||w.grp)&&!w.ofc?'ofc':''}
+  if(role==='admin')return n.grp&&!w.grp?'grp':!w.ofc?'ofc':'';return''}
+function wfChips(l){if(!store.sheet||!l||(l.status!=='pending'&&!l.wf))return'';const w=l.wf||{},n=wfNeedC(l),S2=['req',...(n.grp||w.grp?['grp']:[]),'ofc'];
+  return`<div class="wfc">${S2.map(k=>{const r=w[k],c=!r?(l.status==='pending'?'wait':'skip'):r.ok?'ok':'no';return`<span class="wf ${c}" title="${r?esc((r.paper?'บันทึกแทนตามกระดาษ โดย ':'')+(r.by||'')+' · '+new Date(r.at).toLocaleString('th-TH')+(r.note?' · '+r.note:'')):'ยังไม่ลงนาม'}">${r?(r.ok?'✓':'✕'):'○'} ${WFN[k]}${r&&r.paper?' (กระดาษ)':''}</span>`}).join('<span class="wfa">›</span>')}</div>`}
+const sgBtn=l=>{const s=myStep(l);if(!s)return'';const t=role==='admin'?'บันทึกแทน':s==='req'?'ลงนามใบลา':s==='grp'?'ลงนามความเห็น':'ลงนามอนุญาต';return`<button class="btn sm${role==='admin'?' sec':''}" data-sg="${l.id}" data-st="${s}">✍️ ${t}</button> `};
+async function sigFetch(keys){keys=[...new Set(keys.filter(k=>k&&!(k in SIGC)))];if(!keys.length||!store.sheet)return;try{const R=await store.db.call({sigs:keys});Object.assign(SIGC,R.sigs||{});keys.forEach(k=>{if(!(k in SIGC))SIGC[k]=''})}catch(e){}}
+async function loadSigs(l){const w=(l&&l.wf)||{};await sigFetch(['req','grp','ofc'].map(k=>w[k]&&w[k].s))}
+function sgSpot(w,n){const im=w&&w.s&&SIGC[w.s];return im?`<span style="position:relative;display:inline-block">${dots(n)}<img src="${im}" style="position:absolute;left:50%;bottom:.05em;transform:translateX(-50%);height:2.3em;max-width:125%"></span>`:dots(n)}
+const sgDate=w=>{if(!w)return null;const d=iso(new Date(w.at+7*36e5)).split('-').map(Number);return d};
+/* แผ่นเซ็นชื่อ */
+function sigPad(o){return new Promise(res=>{const m=document.createElement('div');m.className='sgm';
+  m.innerHTML=`<div class="sgBox"><h3>${o.title}</h3>${o.info?`<div class="sgInfo">${o.info}</div>`:''}
+   ${o.acts?`<div class="sgActs"><label><input type="radio" name="sgA" value="ok" checked> ${o.acts[0]}</label><label><input type="radio" name="sgA" value="no"> ${o.acts[1]}</label></div><input id="sgNote" placeholder="${o.notePh||'ความเห็นเพิ่มเติม (ถ้ามี)'}" maxlength="300">`:''}
+   ${o.paper?'':`<div class="seg sgSeg"><button data-m="saved">ลายเซ็นที่บันทึกไว้</button><button data-m="draw">เซ็นใหม่</button>${o.upload?'<button data-m="up">อัปโหลดรูป</button>':''}</div>
+   <div class="sgArea"><div class="sgSaved"></div><canvas></canvas><div class="sgHint">เซ็นชื่อในกรอบด้วยนิ้วหรือเมาส์ <button class="btn sec sm sgClr">ล้าง</button></div>
+   <input type="file" accept="image/*" class="sgFile" style="display:none"></div>
+   ${o.keepOpt?'<label class="sgKeep"><input type="checkbox" checked> บันทึกเป็นลายเซ็นประจำตัว (ใช้ครั้งต่อไปได้ทันที)</label>':''}`}
+   <div class="btns"><button class="btn sec sgNo">ยกเลิก</button>${o.del?'<button class="btn red sgDel">ลบลายเซ็น</button>':''}<button class="btn sgYes">${o.okText||'ลงนาม'}</button></div></div>`;
+  document.body.appendChild(m);const q=s=>m.querySelector(s),cv=q('canvas');let mode='',ink=false,upImg='';
+  const done=v=>{m.remove();res(v)};q('.sgNo').onclick=()=>done(null);if(q('.sgDel'))q('.sgDel').onclick=()=>done({del:1});
+  if(cv){const dpr=window.devicePixelRatio||1,W=Math.min(560,m.querySelector('.sgBox').clientWidth-36),H=Math.round(Math.min(220,W*.42));cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+    const c=cv.getContext('2d');c.scale(dpr,dpr);c.lineCap=c.lineJoin='round';c.strokeStyle='#0b1f6b';let dn=false,pts=[];
+    const P=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,e.pressure||.5]};
+    cv.addEventListener('pointerdown',e=>{dn=true;cv.setPointerCapture(e.pointerId);pts=[P(e)];ink=true;e.preventDefault()});
+    cv.addEventListener('pointermove',e=>{if(!dn)return;const p=P(e);pts.push(p);if(pts.length<3)return;const[a,b,d]=pts.slice(-3);c.lineWidth=1.6+(e.pointerType==='pen'?p[2]*2.2:1.4);c.beginPath();c.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);c.quadraticCurveTo(b[0],b[1],(b[0]+d[0])/2,(b[1]+d[1])/2);c.stroke();e.preventDefault()});
+    const up=()=>{if(dn&&pts.length<3&&pts.length){const[a]=pts;c.beginPath();c.arc(a[0],a[1],1.6,0,7);c.fillStyle='#0b1f6b';c.fill()}dn=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    q('.sgClr').onclick=()=>{c.clearRect(0,0,W,H);ink=false;upImg=''};
+    q('.sgFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{upImg=await sigFromPhoto(f);setMode('up')}catch(er){toast('อ่านรูปไม่ได้',true)}};
+    const setMode=k=>{mode=k;m.querySelectorAll('.sgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===k));q('.sgSaved').style.display=k==='draw'?'none':'';if(q('.sgKeep'))q('.sgKeep').style.display=k==='saved'?'none':'';cv.style.display=k==='draw'?'':'none';q('.sgHint').style.display=k==='draw'?'':'none';
+      q('.sgSaved').innerHTML=k==='saved'?(o.saved?`<img src="${o.saved}">`:'<div class="muted">ยังไม่มีลายเซ็นที่บันทึกไว้ — เลือก “เซ็นใหม่”</div>'):k==='up'?(upImg?`<img src="${upImg}">`:'<div class="muted">เลือกรูปลายเซ็น (เซ็นบนกระดาษขาวแล้วถ่ายรูป) — ระบบจะลบพื้นหลังให้</div>'):'';if(k==='up'&&!upImg)q('.sgFile').click()};
+    m.querySelectorAll('.sgSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));setMode(o.saved&&!o.forceDraw?'saved':'draw');}
+  q('.sgYes').onclick=()=>{const r={act:(m.querySelector('input[name=sgA]:checked')||{}).value||'ok',note:q('#sgNote')?norm(q('#sgNote').value):''};
+    if(o.paper)return done(r);
+    if(mode==='saved'){if(!o.saved)return toast('ยังไม่มีลายเซ็นที่บันทึกไว้',true);r.saved=1}
+    else if(mode==='up'){if(!upImg)return toast('ยังไม่ได้เลือกรูปลายเซ็น',true);r.img=upImg;r.keep=!!(q('.sgKeep input')||{}).checked}
+    else{if(!ink)return toast('กรุณาเซ็นชื่อในกรอบก่อน',true);r.img=trimSig(cv);r.keep=!!(q('.sgKeep input')||{}).checked}
+    if(r.img&&r.img.length>45000)return toast('ลายเซ็นมีรายละเอียดมากเกินไป กรุณาเซ็นใหม่',true);done(r)};})}
+function trimSig(src,maxH){const w=src.width,h=src.height,d=src.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return'';const p=6,bw=x1-x0+1+p*2,bh=y1-y0+1+p*2,sc=Math.min(1,(maxH||140)/bh,520/bw),o=document.createElement('canvas');o.width=Math.max(1,Math.round(bw*sc));o.height=Math.max(1,Math.round(bh*sc));
+  const c=o.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(src,x0-p,y0-p,bw,bh,0,0,o.width,o.height);return o.toDataURL('image/png')}
+async function sigFromPhoto(f){const url=URL.createObjectURL(f);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const sc=Math.min(1,900/im.width),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const c=cv.getContext('2d');c.drawImage(im,0,0,cv.width,cv.height);
+  const D=c.getImageData(0,0,cv.width,cv.height),a=D.data;let sum=0;for(let i=0;i<a.length;i+=4)sum+=(a[i]+a[i+1]+a[i+2])/3;const bg=sum/(a.length/4),th=Math.min(bg-40,170);
+  for(let i=0;i<a.length;i+=4){const v=(a[i]+a[i+1]+a[i+2])/3;if(v>th){a[i+3]=0}else{const k=Math.min(1,(th-v)/60);a[i]=11;a[i+1]=31;a[i+2]=107;a[i+3]=Math.round(255*Math.max(.35,k))}}
+  c.putImageData(D,0,0);return trimSig(cv)}finally{URL.revokeObjectURL(url)}}
+async function mySig(){await sigFetch(['me']);return SIGC.me||''}
+async function manageSig(){if(!store.sheet)return toast('ใช้ได้เมื่อเชื่อมต่อฐานข้อมูลกลาง',true);const cur=await mySig();
+  const r=await sigPad({title:'ลายเซ็นของฉัน',info:'ลายเซ็นนี้ใช้ลงนามใบลา/อนุมัติได้ทันทีโดยไม่ต้องเซ็นใหม่ทุกครั้ง',saved:cur,upload:1,forceDraw:!cur,okText:'บันทึกลายเซ็น',del:!!cur});if(!r)return;
+  if(r.del){if(!await ask('ลบลายเซ็นที่บันทึกไว้?'))return;await store.db.call({mysig:{del:1}});SIGC.me='';return toast('ลบลายเซ็นแล้ว')}
+  if(r.saved)return toast('ใช้ลายเซ็นเดิม');const R=await store.db.call({mysig:{img:r.img}});if(R.err)return toast('บันทึกลายเซ็นไม่สำเร็จ',true);SIGC.me=r.img;toast('บันทึกลายเซ็นแล้ว')}
+const SGERR={deny:'ไม่มีสิทธิ์ลงนามขั้นนี้',order:'ต้องรอหัวหน้ากลุ่มให้ความเห็นก่อน',done:'ขั้นนี้ลงนามไปแล้ว',state:'ใบลานี้ไม่อยู่ในสถานะรออนุมัติแล้ว',nosig:'ยังไม่มีลายเซ็นที่บันทึกไว้',img:'รูปลายเซ็นไม่ถูกต้องหรือใหญ่เกินไป',notfound:'ไม่พบใบลา (อาจยังบันทึกไม่เสร็จ ลองใหม่อีกครั้ง)',skip:'ใบลานี้ไม่ต้องผ่านหัวหน้ากลุ่ม'};
+async function signLeave(l,step){if(!store.sheet)return;l=findLeave(l.id)||l;const info=`<b>${esc(staffName(l))}</b> · ${esc(l.type)} ${thD(l.start)}${l.end&&l.end!==l.start?' – '+thD(l.end):''} (${fmt(l.days)} วัน)${l.note?`<br><span class="muted">${esc(l.note)}</span>`:''}${wfChips(l)}`;
+  const paper=role==='admin',acts=step==='grp'?['เห็นควรอนุญาต','ไม่เห็นควรอนุญาต']:step==='ofc'?['อนุญาต','ไม่อนุญาต']:null;
+  const r=await sigPad({title:paper?`บันทึกแทน: ${WFN[step]} (ลงนามในกระดาษแล้ว)`:step==='req'?'ลงนามผู้ยื่นใบลา':`ลงนาม${step==='grp'?'ความเห็น':'อนุญาต'} — ${WFN[step]}`,info,acts,paper,saved:paper?'':await mySig(),keepOpt:!paper,upload:!paper,notePh:step==='grp'?'ความเห็น (ถ้ามี)':'หมายเหตุ (ถ้ามี)'});
+  if(!r)return step==='req'?toast('ยังไม่ได้ลงนาม — ลงนามภายหลังได้ที่ปุ่ม “ลงนามใบลา”'):0;
+  if(r.act==='no'&&!r.note&&step!=='req'){const x=await ask('เหตุผลที่ไม่อนุญาต:','text');if(x===false)return;r.note=x||''}
+  toast('กำลังบันทึกการลงนาม…');await store.db.flush();
+  const R=await store.db.call({sign:{id:l.id,step,...r}});if(R.err)return toast(SGERR[R.err]||('ลงนามไม่สำเร็จ: '+R.err),true);
+  if(r.img&&r.keep)SIGC.me=r.img;toast(step==='ofc'&&r.act!=='no'?'ลงนามอนุญาตแล้ว — ใบลาอนุมัติเรียบร้อย':r.act==='no'?'บันทึกว่าไม่อนุญาตแล้ว':'ลงนามแล้ว');renderAll()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(!b)return;const l=findLeave(b.dataset.sg);if(l)signLeave(l,b.dataset.st)});
+
 /* ---- ไอคอนแบบ Android (Material Symbols Rounded) แทนอีโมจิ ---- */
 (function(){const M={'🏠':'home','🕘':'schedule','📋':'assignment','📊':'bar_chart','📈':'trending_up','👥':'group','👤':'person','⚙':'settings','🔧':'settings','✅':'check_circle','✔':'check_circle','⚠':'warning','🔍':'search','⬇':'download','📥':'download','⬆':'upload','📤':'upload','🖨':'print','🏢':'apartment','✏':'edit','✍':'edit','📝':'description','📄':'description','🧾':'description','☁':'cloud','💾':'save','🔐':'lock','🔒':'lock','🗓':'calendar_month','📅':'calendar_month','🛡':'shield_person','➕':'add','↩':'undo','👁':'visibility','❔':'help','❓':'help','⏰':'alarm','🗑':'delete','🎯':'track_changes','📦':'inventory_2','🐞':'bug_report','💡':'lightbulb','💬':'chat','📨':'mail','📮':'mail','👑':'workspace_premium','🪪':'badge','🔗':'link','📁':'folder','🚗':'work','❌':'cancel','🆕':'auto_awesome','📱':'smartphone','📲':'smartphone','💻':'computer','🔑':'key','🍩':'donut_large','🙋':'person_off','📡':'wifi','📚':'menu_book','♻':'sync'},
 K=Object.keys(M).sort((a,b)=>b.length-a.length),RX=new RegExp('('+K.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?\\s?','gu'),
@@ -3188,6 +3274,8 @@ function walk(n){if(n.nodeType===3)return fixText(n);if(n.nodeType!==1||SKIP.tes
 let q=new Set,busy=0;const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')q.add(m.target);else m.addedNodes.forEach(x=>q.add(x))}if(!busy){busy=1;requestAnimationFrame(()=>{const a=[...q];q.clear();busy=0;a.forEach(x=>x.isConnected&&walk(x))})}});
 function start(){walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
+
+try{document.getElementById('mySigBtn').onclick=()=>manageSig()}catch(e){}
 </script>
 </body>
 </html>
