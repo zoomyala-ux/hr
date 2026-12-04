@@ -883,6 +883,42 @@ html[data-device=mobile] .amt thead{display:none}html[data-device=mobile] .amt t
 @media (max-width:820px){#login.gate{align-items:flex-start;padding:14px}#login.gate .box{grid-template-columns:1fr;border-radius:20px}
  #login.gate .lgBrand{padding:26px 24px 22px;gap:6px}.lgLogo{width:52px;height:52px;font-size:28px;border-radius:15px}.lgName{font-size:22px}.lgName span{white-space:normal}
  .lgFeat,.lgFoot{display:none!important}#login.gate .lgForm{padding:24px 22px 26px}}
+
+/* ---- โหมดกระชับ: แสดงข้อมูลได้มากขึ้น ---- */
+header{padding:6px 14px!important;min-height:0}
+header h1{font-size:17px!important;display:inline;line-height:1.2}
+header .sub{display:inline;margin-left:10px;font-size:12px!important;opacity:.85}
+header::after{display:none}
+header .btn,header .badge,header .seg button{padding:3px 9px!important;font-size:12.5px!important}
+#tabs{padding-top:4px!important;padding-bottom:4px!important;min-height:0!important}
+#tabs>button{padding:6px 12px!important;font-size:14px!important}
+#subnav,#subnav.show{margin-bottom:4px!important}
+#subnav button{padding:3px 11px!important;font-size:13px!important}
+#pbar{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 2px 6px!important;margin:0!important;min-height:0!important}
+#pbar.off{display:none!important}
+#pbar .pt{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0}
+#pbar h2{font-size:19px!important;margin:0!important;white-space:nowrap}
+#pbar p#pDesc{margin:0!important;font-size:14px;color:#8e8e93;cursor:help}
+#pbar .pf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 0 auto!important}
+#pbar .pf select{height:32px;padding:2px 8px;font-size:13.5px}
+#pbar .etF button{padding:4px 10px!important;font-size:13px!important}
+.filters{gap:6px!important;padding:6px 8px!important;margin-bottom:8px!important}
+.filters input,.filters select{height:32px!important;padding:2px 8px!important;font-size:14px!important}
+.filters .btn{padding:5px 11px!important;font-size:13.5px!important}
+.panel{margin-bottom:10px}
+td,th{padding-top:4px!important;padding-bottom:4px!important}
+td.ell{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.ico .btn{padding:3px 7px!important;margin:0 1px;min-width:0}
+#att td{padding-top:2px!important;padding-bottom:2px!important}
+#atSum{margin:4px 0!important}#atSum>*{padding:3px 10px!important;font-size:13.5px!important}
+#atInfo{margin:2px 0!important;font-size:13.5px}
+details.fold{margin-bottom:10px}details.fold>summary{padding:9px 14px;cursor:pointer;font-weight:600;list-style:none}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:"▾";float:right;color:#8e8e93}
+details.sysAl{margin:0 0 8px;background:#FFF8E6;border:1px solid #FFE1A6;border-radius:12px;padding:0}details.sysAl>summary{padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;list-style:none}details.sysAl>summary::-webkit-details-marker{display:none}details.sysAl>summary::after{content:"▾";float:right}
+details.sysAl .alert{margin:0 8px 6px!important;padding:6px 10px!important;font-size:13.5px}
+.arp{padding:14px 18px!important;max-width:none!important;box-shadow:none!important}
+.ps-card{padding:10px 14px!important}.ps-kpi>div{padding:6px 10px!important}.ps-kpi b{font-size:20px!important}
+html[data-device=desktop] #bStaff{max-height:calc(100vh - 330px)!important}html[data-device=desktop] #aTable{max-height:calc(100vh - 250px)!important}html[data-device=desktop] #sTable{max-height:calc(100vh - 300px)!important}#pbar{padding-left:6px!important}
+@media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
 </style>
 </head>
 <body class="staff">
@@ -1125,9 +1161,9 @@ html[data-device=mobile] .amt thead{display:none}html[data-device=mobile] .amt t
 <!-- เจ้าหน้าที่ -->
 <section id="staff">
  <div class="filters stick"><select id="dCat" style="min-width:260px" title="เลือกกลุ่มงาน"></select><input id="stSearch" placeholder="🔍 ค้นหาชื่อ เลข ID หรือตำแหน่ง" style="min-width:220px"><button class="btn" id="bAdd">+ เพิ่มเจ้าหน้าที่</button><span class="muted" id="dInfo"></span></div>
- <div class="panel adminonly" id="topPanel"><div class="bd" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 14px"><b style="white-space:nowrap">👑 ผู้บังคับบัญชาสูงสุด</b><span class="muted" style="white-space:nowrap">(ผู้อนุญาต · ทุกกลุ่ม)</span>
+ <details class="panel adminonly fold" id="foldTop"><summary>👑 ผู้บังคับบัญชาสูงสุด และ 🏢 กลุ่มงาน <span class="muted" style="font-weight:400">(กดเพื่อเปิด/ปิด)</span></summary><div class="panel adminonly" id="topPanel" style="box-shadow:none;border:0;margin:0"><div class="bd" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 14px"><b style="white-space:nowrap">👑 ผู้บังคับบัญชาสูงสุด</b><span class="muted" style="white-space:nowrap">(ผู้อนุญาต · ทุกกลุ่ม)</span>
   <input id="topName" list="topList" placeholder="ชื่อ-สกุล" style="flex:1 1 200px"><input id="topPos" placeholder="ตำแหน่ง" style="flex:1 1 200px"><datalist id="topList"></datalist><span class="muted" id="topNote"></span></div></div>
- <div class="panel adminonly" id="grpPanel"><h3><span id="grpTitle">กลุ่มงาน</span><span id="grpBtns"></span></h3><div id="dTable"></div></div>
+ <div class="panel adminonly" id="grpPanel" style="box-shadow:none;border:0;margin:0"><h3><span id="grpTitle">กลุ่มงาน</span><span id="grpBtns"></span></h3><div id="dTable"></div></div></details>
  <div class="panel"><h3><span id="stTitle">เจ้าหน้าที่</span><span class="muted" style="font-weight:400">แก้ไขในตารางได้ ระบบบันทึกโดยอัตโนมัติ</span></h3><div class="tw" id="bStaff" data-cardify></div></div>
  <details class="panel adminonly" id="qDefPanel"><summary style="padding:10px 12px;cursor:pointer;font-weight:600">⚙️ โควต้าวันลาเริ่มต้นตามประเภทเจ้าหน้าที่</summary><div class="tw" id="qDef" data-cardify></div></details>
 </section>
@@ -1587,7 +1623,7 @@ const PAGES={home:['หน้าหลัก','',1],att:['บันทึกป�
   arep:['รายงานการมาปฏิบัติราชการ','รายวันหรือสรุปรายเดือน · พิมพ์ / PDF / Excel',1],sum:['สรุปวันลารายคน','รอบครึ่งปีปัจจุบัน ผู้ที่ลาเกินเกณฑ์ · มาสาย/ขาด นับจากบันทึกประจำวัน',1],rep:['กราฟและรายงานการลา','ภาพรวม รายเดือน และรายบุคคล',1],
   staff:['รายชื่อบุคลากร','กลุ่มงาน ประเภทบุคลากร เลข ID และโควต้าวันลา',0],person:['ประวัติรายคน','ข้อมูลใบลา สิทธิ์วันลา และการมาปฏิบัติราชการรายบุคคล',1],
   base:['หน่วยงาน / ปีงบ / เกณฑ์','ชื่อหน่วยงาน รอบครึ่งปี เกณฑ์การลา และรหัสผ่าน',0],hol:['วันหยุดราชการ','ใช้นับวันทำการทั้งในใบลาและบันทึกประจำวัน',0],form:['หน้าตาใบลา','ข้อความและผู้ลงนามในใบลาที่พิมพ์',0],add:['นำเข้าข้อมูลจาก Excel','ดาวน์โหลดแบบฟอร์ม กรอกข้อมูล แล้วนำเข้าระบบ',0],exp:['ดาวน์โหลดรายงาน / สำรองข้อมูล','ไฟล์ Excel และไฟล์สำรองข้อมูลทั้งระบบ',1],gh:['ฐานข้อมูลกลาง','ทุกเครื่องใช้ข้อมูลชุดเดียวกัน',0],admins:['จัดการผู้ดูแลระบบ','เพิ่ม แก้ไข ระงับ หรือลบบัญชีผู้ดูแลระบบ · ผู้ดูแลระบบทุกคนใช้งานได้ทุกเมนู',0],fb:['แจ้งปัญหา / ข้อเสนอแนะ','แจ้งปัญหาการใช้งานหรือข้อเสนอแนะเพื่อการปรับปรุงระบบ',0],roll:['ปิดปีงบประมาณ / ยกวันลาพักผ่อนสะสม','ตรวจวันลาพักผ่อนคงเหลือ กำหนดวันที่ยกไปปีถัดไป แล้วเริ่มปีงบประมาณใหม่',0],pend:['ใบลารออนุมัติ','ตรวจกับใบลาที่ได้รับอนุญาตทางกระดาษแล้ว จึงกดอนุมัติ · ใบลาที่ยังไม่อนุมัติจะไม่นับวันลา',0]};
-function setPbar(t){const P=PAGES[t]||['','',0],b=$('#pbar');$('#pTitle').textContent=P[0];$('#pDesc').textContent=P[1];b.className=(t==='home'?'home ':'')+(P[2]&&isMgr()?'':'nof')+(!P[0]?' off':'');if(P[2]&&isMgr())etBar()}
+function setPbar(t){const P=PAGES[t]||['','',0],b=$('#pbar');$('#pTitle').textContent=P[0];$('#pDesc').textContent=P[1]?'ⓘ':'';$('#pDesc').title=P[1]||'';b.className=(t==='home'?'home ':'')+(P[2]&&isMgr()?'':'nof')+(!P[0]?' off':'');if(P[2]&&isMgr())etBar()}
 const canTab=t=>{const a=ACC[t]||'mgr';return a==='all'||(a==='mgr'&&isMgr())||(a==='admin'&&role==='admin')};
 const grpOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===t));
 let curT='rec';const lastInG={};
@@ -1883,7 +1919,7 @@ async function renderAllList(){
   const seq=++allSeq,L=await filtered();if(seq!==allSeq)return;
   if(!L.length){$('#aTable').innerHTML='<div class="empty">ไม่มีรายการ</div>';return}
   let td=0;
-  $('#aTable').innerHTML=`<table><thead><tr><th>ที่</th><th>ปีงบ/รอบ</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>ประเภท</th><th>ตั้งแต่</th><th>ถึง</th><th>รวม</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>${L.map((l,i)=>{if(isLeave(l)&&l.status==='approved')td+=+l.days||0;return`<tr><td class="c">${i+1}</td><td class="c" style="white-space:nowrap">${roundName(l)}</td><td>${esc(staffName(l))}</td><td>${esc(posOf(l))}</td><td>${esc(l.type)}${l.half?` (${esc(l.half)})`:''}</td><td class="c">${thD(l.start)}</td><td class="c">${T[l.type]?.late?'-':thD(l.end)}</td><td class="c">${fmt(l.days)} ${T[l.type]?.late?'ครั้ง':'วัน'}</td><td>${esc(l.note)}${l.reason?` <span style="color:var(--red)">(${esc(l.reason)})</span>`:''}</td><td class="c" style="white-space:nowrap">${l.status==='pending'?`<button class="btn sm" data-ok="${l.id}">อนุมัติ</button> `:''}${pdfBtn(l)} <button class="btn sec sm" data-edit="${l.id}">แก้ไข</button> <button class="btn red sm" data-del="${l.id}">ลบ</button></td></tr>`}).join('')}</tbody><tfoot><tr><td colspan="7" class="n">รวม ${L.length} รายการ · วันลา (ไม่รวมมาสาย/ขาด)</td><td class="c">${fmt(td)}</td><td colspan="3"></td></tr></tfoot></table>`;
+  $('#aTable').innerHTML=`<table><thead><tr><th>ที่</th><th>ปีงบ/รอบ</th><th>ชื่อ-สกุล</th><th>ตำแหน่ง</th><th>ประเภท</th><th>ตั้งแต่</th><th>ถึง</th><th>รวม</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>${L.map((l,i)=>{if(isLeave(l)&&l.status==='approved')td+=+l.days||0;return`<tr><td class="c">${i+1}</td><td class="c" style="white-space:nowrap">${roundName(l)}</td><td style="white-space:nowrap">${esc(staffName(l))}</td><td class="ell" title="${esc(posOf(l))}">${esc(posOf(l))}</td><td style="white-space:nowrap">${esc(l.type)}${l.half?` (${esc(l.half.replace('ครึ่งวัน',''))})`:''} ${sx(l.status)}</td><td class="c">${thD(l.start)}</td><td class="c">${T[l.type]?.late?'-':thD(l.end)}</td><td class="c">${fmt(l.days)} ${T[l.type]?.late?'ครั้ง':'วัน'}</td><td class="ell" title="${esc(l.note||'')}">${esc(l.note)}${l.reason?` <span style="color:var(--red)">(${esc(l.reason)})</span>`:''}</td><td class="c ico" style="white-space:nowrap">${l.status==='pending'?`<button class="btn sm" data-ok="${l.id}" title="อนุมัติ">✓</button>`:''}${hasForm(l)?`<button class="btn sec sm" data-pdf="${l.id}" title="พิมพ์ใบลา PDF">🖨</button>`:''}<button class="btn sec sm" data-edit="${l.id}" title="แก้ไข">✏️</button><button class="btn red sm" data-del="${l.id}" title="ลบ">🗑</button></td></tr>`}).join('')}</tbody><tfoot><tr><td colspan="7" class="n">รวม ${L.length} รายการ · วันลา (ไม่รวมมาสาย/ขาด)</td><td class="c">${fmt(td)}</td><td colspan="3"></td></tr></tfoot></table>`;
 }
 ['aYear','aType','aMonth','aRound','aStat'].forEach(i=>$('#'+i).addEventListener('change',renderAllList));$('#aStaff').addEventListener('input',renderAllList);$('#pSearch').addEventListener('input',renderPend);$('#sSearch').addEventListener('input',renderSum);
 $('#aCsv').onclick=async()=>{const L=await filtered();saveFile(`ข้อมูลการลา_${S.settings.year}.csv`,toCSV([['ที่','ชื่อ-สกุล','ตำแหน่ง','ประเภท','ครึ่งวัน','ตั้งแต่','ถึง','รวม','หน่วย','สถานะ','หมายเหตุ'],...L.map((l,i)=>{return[i+1,staffName(l),posOf(l),l.type,l.half||'',thD(l.start),thD(l.end),l.days,T[l.type]?.late?'ครั้ง':'วัน',STX[l.status],l.note||'']})]),'text/csv')};
@@ -3049,7 +3085,7 @@ function sysAlerts(){if(role!=='admin')return'';const A=[],n=nowFR(),cy=+S.setti
   const g=+todayISO().slice(0,4),need=[g].concat(+todayISO().slice(5,7)>=11?[g+1]:[]).filter(y=>!S.holidays.some(h=>String(h.date).slice(0,4)===String(y)));
   if(need.length)b(`🗓️ ยังไม่มีวันหยุดราชการของปี ${need.map(y=>y+543).join(', ')} — วันทำการและวันลาจะคำนวณผิด`,'hol','เพิ่มวันหยุดราชการ');
   if(!(S.settings.admins||[]).some(a=>!a.off))b('👥 มีผู้ดูแลระบบคนเดียว — หากไม่อยู่ ใบลาจะค้างรออนุมัติ ควรเพิ่มผู้ดูแลสำรองอย่างน้อย 1 คน','admins','เพิ่มผู้ดูแลระบบ');
-  return A.join('')}
+  if(!A.length)return'';const pcN=pcnt=>pcnt;return`<details class="sysAl"${pc?' open':''}><summary>⚠️ มี ${A.length} เรื่องที่ต้องดำเนินการ${pc?` · ใบลารออนุมัติ ${pc}`:''}</summary>${A.join('')}</details>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sya]');if(!b)return;const a=b.dataset.sya;
   if(a==='round'){S.settings.round=nowFR().round;saveSet();renderHeader();toast('เปลี่ยนเป็นรอบปัจจุบันแล้ว');return renderTab(curTab())}showTab(a)});
 function renderRoll(){const cy=+S.settings.year,ny=cy+1,V=S.staff.filter(s=>!s.off);
