@@ -966,6 +966,7 @@ html.msr-ok .alert .msr{color:#d97706}html.msr-ok .alert.hot .msr{color:#d92d20}
 .sgSaved{min-height:90px;display:flex;align-items:center;justify-content:center;border:1px solid #e5e5ea;border-radius:12px;padding:8px;background:#fcfcfe}.sgSaved img{max-height:120px;max-width:100%}
 .sgHint{font-size:13px;color:#8e8e93;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
 .sgKeep{display:flex;gap:6px;align-items:center;font-size:14px;margin-top:8px}.sgKeep input{width:auto}
+.sgOwn{border:1px solid #e5e5ea;border-radius:12px;padding:10px;margin-top:8px;background:#fcfcfe;text-align:center}.sgOwn img{max-height:90px;max-width:100%;margin-top:6px}
 .sgBox .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 
 /* ---- หน้าหลักผู้บังคับบัญชา ---- */
@@ -1717,7 +1718,7 @@ const typing=()=>{const ae=document.activeElement;return !!(ae&&/INPUT|TEXTAREA|
 document.addEventListener('focusout',()=>setTimeout(()=>{if(liveWait&&!typing()){liveWait=false;try{renderLive()}catch(e){}}},150));
 function renderLive(){if(typing()){liveWait=true;return}renderHeader();const t=curTab();if(t==='base'&&document.activeElement&&document.activeElement.closest('#base'))return;if(t==='rec'){renderPerson();updForm()}else renderTab(t)}
 function pendBadge(){const n=role==='admin'?pendCount():role==='head'?LV.filter(l=>myStep(l)).length:0;document.querySelectorAll('.pcnt').forEach(x=>x.textContent=n||'');const g=document.querySelector('#tabs button[data-g="leave"]');if(g){let b=g.querySelector('.pcntg');if(!b){b=document.createElement('span');b.className='pcntg';g.appendChild(b)}b.textContent=n||''}}
-function renderHeader(){setTimeout(pendBadge,0);const st=S.settings,[a,b]=curPeriod();$('#hSub').textContent=`${st.org||'-'} · รอบ${+st.round===1?'ครึ่งปีแรก':'ครึ่งปีหลัง'} ปีงบประมาณ ${st.year} (${thD(a)} – ${thD(b)})`;const n=pendCount();$('#pendN').textContent=n||'';$('#demoBadge').style.display=hasDemo()?'':'none'}
+function renderHeader(){setTimeout(pendBadge,0);{const b=document.getElementById('mySigBtn');if(b)b.style.display=role==='admin'?'none':''}const st=S.settings,[a,b]=curPeriod();$('#hSub').textContent=`${st.org||'-'} · รอบ${+st.round===1?'ครึ่งปีแรก':'ครึ่งปีหลัง'} ปีงบประมาณ ${st.year} (${thD(a)} – ${thD(b)})`;const n=pendCount();$('#pendN').textContent=n||'';$('#demoBadge').style.display=hasDemo()?'':'none'}
 
 /* ---------- รอตรวจสอบ (ผู้ดูแล) ---------- */
 function renderPend(){
@@ -1727,7 +1728,7 @@ function renderPend(){
   {const C=LV.filter(l=>l.status==='approved'&&l.cancelReq&&inScope(l)&&(!q||staffName(l).toLowerCase().includes(q)));
    if(C.length)$('#pTable').insertAdjacentHTML('beforeend',`<h3 style="margin:18px 0 6px">↩️ คำขอยกเลิกวันลา <span class="pcnt">${C.length}</span></h3><table><thead><tr><th>ชื่อ-สกุล</th><th>ใบลาที่อนุมัติแล้ว</th><th>ขอยกเลิก</th><th>เหตุผล</th><th>ขอเมื่อ</th><th></th></tr></thead><tbody>${C.map(l=>{const c=l.cancelReq;return`<tr><td>${esc(staffName(l))}<div class="muted">${esc(l.dept||'')}</div></td><td>${esc(l.type)} ${thD(l.start)}${l.end!==l.start?' – '+thD(l.end):''} (${fmt(l.days)} วัน)</td><td><b>${c.mode==='all'?'ยกเลิกทั้งหมด':`ใช้ลาจริงถึง ${thD(c.until)} (${fmt(c.days)} วัน) · ยกเลิก ${fmt((+l.days||0)-(+c.days||0))} วัน`}</b></td><td>${esc(c.reason||'')}</td><td class="c muted">${thTime(c.at)}</td><td class="c" style="white-space:nowrap"><button class="btn sm" data-cxok="${l.id}">อนุมัติการยกเลิก</button> <button class="btn red sm" data-cxno="${l.id}">ไม่อนุมัติ</button></td></tr>`}).join('')}</tbody></table>`);
    if(!P.length&&C.length)$('#pTable').querySelector('.empty')?.remove()}
-  const b=$('#okAll');if(b)b.onclick=async()=>{if(!await ask(`อนุมัติใบลาทั้งหมด ${P.length} รายการ?`))return;P.forEach(approve);toast('อนุมัติแล้ว');renderAll()};
+  const b=$('#okAll');if(b)b.onclick=async()=>{if(!await ask(`อนุมัติใบลาทั้งหมด ${P.length} รายการ?`))return;for(const l of P)await approve(l);toast('อนุมัติแล้ว');renderAll()};
 }
 function linkStaff(info){
   let st=staffByName(info.nm);
@@ -1756,11 +1757,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-cxre
     if(c.mode==='all')x.status='cancelled';else{x.end=c.until;x.days=c.days;x.half=''}
     putLeave(x);toast('อนุมัติการยกเลิกวันลาแล้ว');return renderAll()}
   if(b.dataset.cxno){const r=await ask('ไม่อนุมัติการยกเลิกวันลา · เหตุผล:','text');if(r===false)return;const x={...l,cancelRej:{reason:r||'',at:Date.now()}};delete x.cancelReq;putLeave(x);toast('บันทึกแล้ว');renderAll()}});
-function approve(l){const st=linkStaff(l),w={...(l.wf||{})},n=wfNeedC(l),r={at:Date.now(),by:'ผู้ดูแลระบบ',ok:true,paper:1};if(store.sheet){if(n.grp&&!w.grp)w.grp=r;if(!w.ofc)w.ofc=r}putLeave({...l,staffId:st.id,status:'approved',...(store.sheet?{wf:w}:{})})}
+async function approve(l){const st=linkStaff(l);if(!store.sheet)return putLeave({...l,staffId:st.id,status:'approved'});if(st.id!==l.staffId)putLeave({...l,staffId:st.id});
+  const n=wfNeedC(l);for(const k of[...(n.grp?['grp']:[]),'ofc']){const c=findLeave(l.id)||l;if(c.status!=='pending'||(c.wf||{})[k])continue;const R=await store.db.call({sign:{id:l.id,step:k,act:'ok',paper:1}});if(R.err)return toast(SGERR[R.err]||R.err,true)}}
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-ok],[data-no],[data-edit],[data-del]');if(!b)return;
   const id=b.dataset.ok||b.dataset.no||b.dataset.edit||b.dataset.del,l=findLeave(id);if(!l)return;
-  if(b.dataset.ok){approve(l);toast('อนุมัติแล้ว');renderAll()}
+  if(b.dataset.ok){if(store.sheet&&!await ask(`อนุมัติใบลาของ <b>${esc(staffName(l))}</b> ตามกระดาษที่ผู้มีอำนาจลงนามแล้ว?<div class="muted" style="margin-top:6px">ระบบจะใช้ลายเซ็นที่หัวหน้าบันทึกไว้ (ถ้ามี) และบันทึกว่าแอดมินอนุมัติแทน</div>`))return;await approve(l);toast('อนุมัติแล้ว');renderAll()}
   else if(b.dataset.no){const r=await ask(`ไม่อนุมัติ <b>${esc(l.type)}</b> ของ ${esc(staffName(l))} ${thD(l.start)}?<br>เหตุผล:`,'text');if(r===false)return;putLeave({...l,status:'rejected',reason:r||''});toast('บันทึกว่าไม่อนุมัติแล้ว');renderAll()}
   else if(b.dataset.edit)editLeave(id);
   else delLeave(id);
@@ -3228,7 +3230,7 @@ function myStep(l){if(!l||l.status!=='pending'||!store.sheet)return'';const w=l.
   if(role==='head'){const md=myDept();if(!md||norm(md.supName)===n.nm)return'';if(!deptAll(md))return n.grp===md.id&&!w.grp?'grp':'';return(!n.grp||w.grp)&&!w.ofc?'ofc':''}
   if(role==='admin')return n.grp&&!w.grp?'grp':!w.ofc?'ofc':'';return''}
 function wfChips(l){if(!store.sheet||!l||(l.status!=='pending'&&!l.wf))return'';const w=l.wf||{},n=wfNeedC(l),S2=['req',...(n.grp||w.grp?['grp']:[]),'ofc'];
-  return`<div class="wfc">${S2.map(k=>{const r=w[k],c=!r?(l.status==='pending'?'wait':'skip'):r.ok?'ok':'no';return`<span class="wf ${c}" title="${r?esc((r.paper?'บันทึกแทนตามกระดาษ โดย ':'')+(r.by||'')+' · '+new Date(r.at).toLocaleString('th-TH')+(r.note?' · '+r.note:'')):'ยังไม่ลงนาม'}">${r?(r.ok?'✓':'✕'):'○'} ${WFN[k]}${r&&r.paper?' (กระดาษ)':''}</span>`}).join('<span class="wfa">›</span>')}</div>`}
+  return`<div class="wfc">${S2.map(k=>{const r=w[k],c=!r?(l.status==='pending'?'wait':'skip'):r.ok?'ok':'no';return`<span class="wf ${c}" title="${r?esc((r.paper?'อนุมัติตามกระดาษที่ลงนามแล้ว · บันทึกโดย ':'ลงนามเองในระบบ · ')+(r.by||'')+' · '+new Date(r.at).toLocaleString('th-TH')+(r.note?' · '+r.note:'')):'ยังไม่ลงนาม'}">${r?(r.ok?'✓':'✕'):'○'} ${WFN[k]}${r&&r.paper?' · แอดมินบันทึกแทน':''}</span>`}).join('<span class="wfa">›</span>')}</div>`}
 const sgBtn=l=>{const s=myStep(l);if(!s)return'';const t=role==='admin'?'บันทึกแทน':s==='req'?'ลงนามใบลา':s==='grp'?'ลงนามความเห็น':'ลงนามอนุญาต';return`<button class="btn sm${role==='admin'?' sec':''}" data-sg="${l.id}" data-st="${s}">✍️ ${t}</button> `};
 async function sigFetch(keys){keys=[...new Set(keys.filter(k=>k&&!(k in SIGC)))];if(!keys.length||!store.sheet)return;try{const R=await store.db.call({sigs:keys});Object.assign(SIGC,R.sigs||{});keys.forEach(k=>{if(!(k in SIGC))SIGC[k]=''})}catch(e){}}
 async function loadSigs(l){const w=(l&&l.wf)||{};await sigFetch(['req','grp','ofc'].map(k=>w[k]&&w[k].s))}
@@ -3277,9 +3279,11 @@ async function manageSig(){if(!store.sheet)return toast('ใช้ได้เ�
   if(r.del){if(!await ask('ลบลายเซ็นที่บันทึกไว้?'))return;await store.db.call({mysig:{del:1}});SIGC.me='';return toast('ลบลายเซ็นแล้ว')}
   if(r.saved)return toast('ใช้ลายเซ็นเดิม');const R=await store.db.call({mysig:{img:r.img}});if(R.err)return toast('บันทึกลายเซ็นไม่สำเร็จ',true);SIGC.me=r.img;toast('บันทึกลายเซ็นแล้ว')}
 const SGERR={deny:'ไม่มีสิทธิ์ลงนามขั้นนี้',order:'ต้องรอหัวหน้ากลุ่มให้ความเห็นก่อน',done:'ขั้นนี้ลงนามไปแล้ว',state:'ใบลานี้ไม่อยู่ในสถานะรออนุมัติแล้ว',nosig:'ยังไม่มีลายเซ็นที่บันทึกไว้',img:'รูปลายเซ็นไม่ถูกต้องหรือใหญ่เกินไป',notfound:'ไม่พบใบลา (อาจยังบันทึกไม่เสร็จ ลองใหม่อีกครั้ง)',skip:'ใบลานี้ไม่ต้องผ่านหัวหน้ากลุ่ม'};
+const ownKey=(l,step)=>step==='req'?'u:staff:'+l.staffId:step==='grp'?'u:head:'+wfNeedC(l).grp:'u:head:'+((S.depts.find(deptAll)||{}).id||'');
 async function signLeave(l,step){if(!store.sheet)return;l=findLeave(l.id)||l;const info=`<b>${esc(staffName(l))}</b> · ${esc(l.type)} ${thD(l.start)}${l.end&&l.end!==l.start?' – '+thD(l.end):''} (${fmt(l.days)} วัน)${l.note?`<br><span class="muted">${esc(l.note)}</span>`:''}${wfChips(l)}`;
   const paper=role==='admin',acts=step==='grp'?['เห็นควรอนุญาต','ไม่เห็นควรอนุญาต']:step==='ofc'?['อนุญาต','ไม่อนุญาต']:null;
-  const r=await sigPad({title:paper?`บันทึกแทน: ${WFN[step]} (ลงนามในกระดาษแล้ว)`:step==='req'?'ลงนามผู้ยื่นใบลา':`ลงนาม${step==='grp'?'ความเห็น':'อนุญาต'} — ${WFN[step]}`,info,acts,paper,saved:paper?'':await mySig(),keepOpt:!paper,upload:!paper,notePh:step==='grp'?'ความเห็น (ถ้ามี)':'หมายเหตุ (ถ้ามี)'});
+  let own='';if(paper){const k=ownKey(l,step);await sigFetch([k]);own=SIGC[k]||''}
+  const r=await sigPad({title:paper?`แอดมินบันทึกแทน: ${WFN[step]}`:step==='req'?'ลงนามผู้ยื่นใบลา':`ลงนาม${step==='grp'?'ความเห็น':'อนุญาต'} — ${WFN[step]}`,info:paper?info+`<div class="sgOwn">${own?`<div class="muted">ใช้ลายเซ็นที่${WFN[step]}บันทึกไว้ในระบบ (แอดมินเซ็นแทนไม่ได้)</div><img src="${own}">`:`<div class="muted">⚠️ ${WFN[step]}ยังไม่ได้บันทึกลายเซ็นไว้ — ใบลาจะไม่มีภาพลายเซ็นในขั้นนี้ ระบบจะบันทึกว่า “แอดมินอนุมัติตามกระดาษ”</div>`}<div class="muted" style="margin-top:6px">ยืนยันเฉพาะกรณีที่ผู้มีอำนาจลงนามในกระดาษแล้วเท่านั้น</div></div>`:info,okText:paper?'บันทึก':undefined,acts,paper,saved:paper?'':await mySig(),keepOpt:!paper,upload:!paper,notePh:step==='grp'?'ความเห็น (ถ้ามี)':'หมายเหตุ (ถ้ามี)'});
   if(!r)return step==='req'?toast('ยังไม่ได้ลงนาม — ลงนามภายหลังได้ที่ปุ่ม “ลงนามใบลา”'):0;
   if(r.act==='no'&&!r.note&&step!=='req'){const x=await ask('เหตุผลที่ไม่อนุญาต:','text');if(x===false)return;r.note=x||''}
   toast('กำลังบันทึกการลงนาม…');await store.db.flush();
