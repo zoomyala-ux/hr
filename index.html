@@ -967,6 +967,7 @@ html.msr-ok .alert .msr{color:#d97706}html.msr-ok .alert.hot .msr{color:#d92d20}
 .sgHint{font-size:13px;color:#8e8e93;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
 .sgKeep{display:flex;gap:6px;align-items:center;font-size:14px;margin-top:8px}.sgKeep input{width:auto}
 .sgOwn{border:1px solid #e5e5ea;border-radius:12px;padding:10px;margin-top:8px;background:#fcfcfe;text-align:center}.sgOwn img{max-height:90px;max-width:100%;margin-top:6px}
+.lgPick{display:flex;flex-direction:column;gap:6px;margin-top:4px;color:#1c1c1e;font-weight:600}.lgPick .btn{width:100%}
 .sgBox .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 
 /* ---- หน้าหลักผู้บังคับบัญชา ---- */
@@ -1538,14 +1539,15 @@ function setRole(r,quiet){if(r==='admin'&&!fbLoaded)setTimeout(()=>loadFb().then
 async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('leaveapp|'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'leaveapp|'+s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
 function saveSess(){try{sess?sessionStorage.setItem('leaveapp:sess',JSON.stringify(sess)):sessionStorage.removeItem('leaveapp:sess')}catch(e){}}
 function loadSess(){try{const v=JSON.parse(sessionStorage.getItem('leaveapp:sess')||'null');if(v&&((v.role==='admin'&&(!v.aid||(S.settings.admins||[]).some(a=>a.id===v.aid&&!a.off)))||(v.role==='head'&&S.depts.some(d=>d.id===v.deptId))||(v.role==='staff'&&staffById(v.sid))))sess=v}catch(e){}}
-let lgM='s';
-function openLogin(gate){$('#lgCode').checked=true;lgMode();$('#lgUser').value='';$('#lgPass').value='';$('#lgErr').textContent='';$('#login').className=gate?'show gate':'show';setTimeout(()=>$('#lgUser').focus(),50)}
+let lgM='s',lgPick='';
+function openLogin(gate){$('#lgCode').checked=true;lgPick='';lgMode();$('#lgUser').value='';$('#lgPass').value='';$('#lgErr').textContent='';$('#login').className=gate?'show gate':'show';setTimeout(()=>$('#lgUser').focus(),50)}
 $('#lgCancel').onclick=()=>$('#login').className='';
 async function doLogin(){
   if(store.sheet){const u=norm($('#lgUser').value),p=$('#lgPass').value;if(!u||!p){$('#lgErr').textContent='กรอกชื่อผู้ใช้และรหัสผ่าน';return}
-    const a=lgM==='s'?{u,p,m:'s'}:{u,p};$('#lgOk').disabled=true;$('#lgErr').textContent='กำลังตรวจสอบ…';
+    const a={u,p,...(lgPick?{pick:lgPick}:{})};lgPick='';$('#lgOk').disabled=true;$('#lgErr').textContent='กำลังตรวจสอบ…';
     try{const R=await shLogin(a);if(R.err==='locked'){$('#lgErr').textContent='กรอกรหัสผ่านผิดหลายครั้ง ระบบระงับการเข้าสู่ระบบของบัญชีนี้ชั่วคราว 15 นาที';return}
-      if(!R.who){$('#lgErr').textContent=(lgM==='s'?'เลข ID / เลขบัตรประชาชน หรือรหัสผ่านไม่ถูกต้อง (ถ้ายังไม่มีเลขบัตรประชาชนในระบบ กรุณาติดต่อผู้ดูแลระบบ)':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง')+(R.left!=null&&R.left<3?` · เหลืออีก ${R.left} ครั้งก่อนถูกระงับชั่วคราว`:'');return}
+      if(R.pick){$('#lgErr').innerHTML=`<div class="lgPick"><div>บัญชีนี้มีมากกว่าหนึ่งบทบาท เลือกเข้าใช้งานในฐานะ</div>${R.pick.map(x=>`<button class="btn sec" data-lgpick="${esc(x.r)}">${esc(x.label)}</button>`).join('')}</div>`;return}
+      if(!R.who){$('#lgErr').textContent='เลข ID / เลขบัตรประชาชน / ชื่อผู้ใช้ หรือรหัสผ่านไม่ถูกต้อง (ถ้ายังไม่มีเลขบัตรประชาชนในระบบ กรุณาติดต่อผู้ดูแลระบบ)'+(R.left!=null&&R.left<3?` · เหลืออีก ${R.left} ครั้งก่อนถูกระงับชั่วคราว`:'');return}
       shSetAuth({t:R.t});sess={...R.who,must:!!R.must};saveSess();$('#lgErr').textContent='เข้าสู่ระบบแล้ว กำลังโหลดข้อมูล…';location.reload()}
     catch(e){$('#lgErr').textContent='เชื่อมต่อฐานข้อมูลกลางไม่ได้ กรุณาลองใหม่'}finally{$('#lgOk').disabled=false}return}
   if(store.gh){try{await store.db.pull();const st=await cfgGet('settings');if(st)S.settings={...DEF_SET,...st};const dp=await cfgGet('depts');if(dp&&Array.isArray(dp.items))S.depts=dp.items}catch(e){}}
@@ -1580,7 +1582,9 @@ function saveMine(){const st=sess&&sess.role==='staff'&&staffById(sess.sid);if(!
   myEdit=false;contactAuto=true;fillFromStaff(st);renderRec();toast('บันทึกข้อมูลของท่านแล้ว')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-myedit]')){myEdit=true;renderRec();setTimeout(()=>$('#myTel')&&$('#myTel').focus(),50)}
   else if(e.target.closest('[data-mycancel]')){myEdit=false;renderRec()}else if(e.target.closest('[data-mysave]'))saveMine()});
-function lgMode(){document.querySelectorAll('#lgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===lgM));$('#lgByRow').style.display=lgM==='s'?'none':'flex';
+function lgMode(){if(store.sheet){const sg=$('#lgSeg');if(sg)sg.style.display='none';$('#lgByRow').style.display='none';$('#lgSub').textContent='สำหรับเจ้าหน้าที่ หัวหน้ากลุ่มงาน และผู้ดูแลระบบ — ระบบจะรู้บทบาทของท่านเอง';
+    $('#lgLbl').textContent='เลข ID หรือเลขบัตรประชาชน';$('#lgUser').placeholder='เช่น 0405 หรือเลข 13 หลัก';$('#lgUser').inputMode='text';$('#lgPwHint').textContent='รหัสผ่านเริ่มต้น: เลขบัตรประชาชน 13 หลักของท่าน';return}
+  document.querySelectorAll('#lgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===lgM));$('#lgByRow').style.display=lgM==='s'?'none':'flex';
   $('#lgSub').textContent=lgM==='s'?'สำหรับเจ้าหน้าที่ที่ต้องการยื่นใบลาและดูประวัติการลา':'สำหรับผู้ดูแลระบบ และหัวหน้ากลุ่มงาน';
   if(lgM==='s'){$('#lgLbl').textContent='เลข ID หรือเลขบัตรประชาชน';$('#lgUser').placeholder='เช่น 0405 หรือเลข 13 หลัก';$('#lgUser').inputMode='numeric';$('#lgPwHint').textContent='รหัสผ่านเริ่มต้น: เลขบัตรประชาชน 13 หลักของท่าน';return}
   const c=$('#lgCid').checked;$('#lgLbl').textContent=c?'เลขบัตรประชาชน (หัวหน้ากลุ่มงาน)':'ชื่อผู้ใช้ / รหัสเข้าระบบ';$('#lgUser').placeholder=c?'เลข 13 หลัก':'เช่น admin หรือ 0400';$('#lgUser').inputMode=c?'numeric':'text';$('#lgPwHint').textContent=c?'รหัสผ่านเริ่มต้น: รหัสเข้าระบบของกลุ่มงาน หรือเลขบัตรประชาชน':'รหัสผ่านเริ่มต้นของหัวหน้ากลุ่มงาน = รหัสเข้าระบบ'}
@@ -3344,6 +3348,8 @@ function start(){walk(document.body);mo.observe(document.body,{childList:true,su
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 
 try{document.getElementById('mySigBtn').onclick=()=>manageSig()}catch(e){}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lgpick]');if(!b)return;lgPick=b.dataset.lgpick;doLogin()});
 </script>
 </body>
 </html>
