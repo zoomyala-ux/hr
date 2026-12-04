@@ -967,6 +967,32 @@ html.msr-ok .alert .msr{color:#d97706}html.msr-ok .alert.hot .msr{color:#d92d20}
 .sgHint{font-size:13px;color:#8e8e93;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
 .sgKeep{display:flex;gap:6px;align-items:center;font-size:14px;margin-top:8px}.sgKeep input{width:auto}
 .sgBox .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+
+/* ---- หน้าหลักผู้บังคับบัญชา ---- */
+#hdHome{display:none}#home.hdm>*:not(#hdHome){display:none!important}#home.hdm #hdHome{display:block}
+html[data-device=desktop] #home.on.hdm{display:block!important;height:auto!important;overflow:visible!important}
+.hdHero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:20px;color:#fff;margin-bottom:12px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);box-shadow:0 10px 30px rgba(79,70,229,.25)}
+.hdHero h2{margin:2px 0 4px;font-size:22px;color:#fff}.hdRole{font-size:13px;opacity:.9;font-weight:600;letter-spacing:.3px}.hdSub{font-size:13.5px;opacity:.9}
+.hdHero .msr{color:#fff!important}
+.hdBig{border:0;border-radius:16px;padding:10px 18px;background:rgba(255,255,255,.16);color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:120px}
+.hdBig b{font-size:30px;line-height:1.1}.hdBig span{font-size:13px}.hdBig.on{background:#fff;color:#4f46e5;animation:hdPulse 2s infinite}
+@keyframes hdPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+.hdKpi{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.hdKpi button{border:0;background:#fff;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hdKpi .i{color:var(--c);font-size:18px}.hdKpi b{font-size:22px;color:var(--c);line-height:1.15}.hdKpi span:last-child{font-size:12.5px;color:#6e6e73}
+.hdGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start}.hdGrid .panel{margin-bottom:12px}
+.hdGrid .panel>h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hdCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.hdCard{border:1px solid #e5e5ea;border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:3px}
+.hdCh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
+.hdT{background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700;border-radius:99px;padding:1px 10px;font-size:12.5px}
+.hdN{font-weight:700;font-size:16px;margin-top:4px}.hdP{font-size:13px}.hdNote{font-size:14px;color:#3a3a3c;background:#f7f7f9;border-radius:10px;padding:5px 9px;margin-top:4px}
+.hdOp{font-size:13px;color:#16803c}.hdS{font-size:12.5px}.hdB{display:flex;gap:6px;margin-top:8px}.hdB .btn{flex:1}
+.hdList{display:flex;flex-direction:column}.hdRow{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid #f2f2f7;font-size:14px}.hdRow:last-child{border-bottom:0}
+.hdDot{width:9px;height:9px;border-radius:50%;flex:none}.hdTag{font-size:12px;border-radius:99px;padding:1px 9px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);font-weight:600}
+.hdBar{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;align-items:center;gap:8px;font-size:13.5px;margin:5px 0}.hdBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdBar i{height:10px;border-radius:99px;background:linear-gradient(90deg,#818cf8,#4f46e5);display:block}.hdBar b{font-size:13px}
+@media (max-width:900px){.hdGrid{grid-template-columns:1fr}.hdKpi{grid-template-columns:repeat(3,1fr)}.hdHero{padding:14px}.hdBig{min-width:0;flex:1}}
 @media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&icon_names=add,alarm,apartment,assignment,auto_awesome,badge,bar_chart,bug_report,calendar_month,cancel,chat,check_circle,cloud,computer,delete,description,donut_large,download,edit,folder,group,help,home,inventory_2,key,lightbulb,link,lock,mail,menu_book,person,person_off,print,save,schedule,search,settings,shield_person,smartphone,sync,track_changes,trending_up,undo,upload,visibility,warning,wifi,work,workspace_premium&display=block">
@@ -1045,7 +1071,7 @@ html.msr-ok .alert .msr{color:#d97706}html.msr-ok .alert.hot .msr{color:#d92d20}
  </div>
 </section>
 <!-- หน้าหลัก -->
-<section id="home"><div id="sysAl"></div>
+<section id="home"><div id="hdHome"></div><div id="sysAl"></div>
  <div class="hero att slim"><div class="blob b1"></div><div class="blob b2"></div>
   <div class="hrow"><div><h2 id="hmHello">ภาพรวมการปฏิบัติราชการ</h2><p id="adSub"></p></div><div class="hfil"><select class="grpF adminonly" title="กรองตามกลุ่มงาน"></select><div class="etF"></div></div><div class="dnav"><button id="adPrev" title="วันก่อนหน้า">◀</button><input type="date" id="adDate"><button id="adNext" title="วันถัดไป">▶</button><button id="adToday">วันนี้</button></div></div></div>
  <div class="kpi" id="adKpi"></div>
@@ -2693,7 +2719,7 @@ const AVC=['#007AFF','#5AC8FA','#AF52DE','#FF2D55','#FF9500','#34C759','#30B0C7'
 const avOf=n=>{const t=String(n||'?').replace(/^(นาย|นางสาว|นาง|ว่าที่ร้อยตรี|ดร\.)\s*/,'');let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return`<span class="av" style="background:${AVC[h%AVC.length]}">${esc(t.slice(0,1))}</span>`};
 function countUp(root){root.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now(),d=900;
   const f=now=>{const p=Math.min(1,(now-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e*10)/10)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-function fitHome(){const el=$('#home');if(!el||!el.classList.contains('on'))return;const top=el.getBoundingClientRect().top+window.scrollY;document.documentElement.style.setProperty('--homeh',Math.max(600,window.innerHeight-top-14)+'px')}
+function fitHome(){const el=$('#home');if(!el||!el.classList.contains('on')||role==='head')return;const top=el.getBoundingClientRect().top+window.scrollY;document.documentElement.style.setProperty('--homeh',Math.max(600,window.innerHeight-top-14)+'px')}
 window.addEventListener('resize',()=>{clearTimeout(window._fh);window._fh=setTimeout(fitHome,80)});
 
 /* ---------- มา ลา ขาด ---------- */
@@ -2767,7 +2793,7 @@ $('#atClear').onclick=async()=>{const VS=attStaff(),n=VS.filter(st=>((AT[ATD+'_'
   if(!await ask(`ล้างข้อมูลที่บันทึกของ ${thDL(ATD)} (${n} คน)? (ข้อมูลจากใบลาจะยังอยู่)`))return;VS.forEach(st=>setAtt(st,{s:''}));toast('ล้างแล้ว');renderAtt()};
 
 /* ----- หน้าหลัก (Dashboard รวม) ----- */
-function renderHome(){if(!attReady(renderHome))return;setTimeout(fitHome,0);{const al=$('#sysAl');if(al)al.innerHTML=sysAlerts()}
+function renderHome(){if(!attReady(renderHome))return;{const hm=$('#home');if(hm)hm.classList.toggle('hdm',role==='head');if(role==='head'){renderHeadHome();return}}setTimeout(fitHome,0);{const al=$('#sysAl');if(al)al.innerHTML=sysAlerts()}
   const hr=new Date(Date.now()+7*36e5).getUTCHours();$('#hmHello').textContent=`ภาพรวมการปฏิบัติราชการ · ${role==='admin'?'ผู้ดูแลระบบ':'หัวหน้ากลุ่มงาน'}`;
   homeAtt();
   const g=gDept(),VS=visStaff(),RL=roundLeaves().filter(inScope),FL=fyLeaves().filter(inScope),td=todayISO();
@@ -3260,6 +3286,44 @@ async function signLeave(l,step){if(!store.sheet)return;l=findLeave(l.id)||l;con
   const R=await store.db.call({sign:{id:l.id,step,...r}});if(R.err)return toast(SGERR[R.err]||('ลงนามไม่สำเร็จ: '+R.err),true);
   if(r.img&&r.keep)SIGC.me=r.img;toast(step==='ofc'&&r.act!=='no'?'ลงนามอนุญาตแล้ว — ใบลาอนุมัติเรียบร้อย':r.act==='no'?'บันทึกว่าไม่อนุญาตแล้ว':'ลงนามแล้ว');renderAll()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(!b)return;const l=findLeave(b.dataset.sg);if(l)signLeave(l,b.dataset.st)});
+
+/* ---------- หน้าหลักของผู้บังคับบัญชา (หัวหน้ากลุ่ม / หัวหน้าสำนักงาน) ---------- */
+function renderHeadHome(){const el=$('#hdHome');if(!el)return;const md=myDept(),all=headAll(),td=todayISO(),VS=visStaff(),LM=lvOn(td);
+  const A=VS.map(st=>({st,a:attOf(st,td,LM)})),c={'':0};AST.forEach(x=>c[x.k]=0);A.forEach(x=>c[x.a.s]=(c[x.a.s]||0)+1);
+  const me=md?'หัวหน้า'+md.name:'',mine=LV.filter(l=>myStep(l)).sort((a,b)=>(a.start||'').localeCompare(b.start||'')),
+    flow=LV.filter(l=>l.status==='pending'&&inScope(l)&&!myStep(l)),
+    d14=addD(td,14),up=LV.filter(l=>inScope(l)&&isLeave(l)&&(l.status==='approved'||l.status==='pending')&&l.start>td&&l.start<=d14).sort((a,b)=>a.start.localeCompare(b.start)),
+    hist=LV.filter(l=>inScope(l)&&l.wf&&['grp','ofc'].some(k=>l.wf[k]&&l.wf[k].by===me)).map(l=>{const k=l.wf.ofc&&l.wf.ofc.by===me?'ofc':'grp';return{l,r:l.wf[k]}}).sort((a,b)=>b.r.at-a.r.at).slice(0,6),
+    RL=roundLeaves().filter(inScope).filter(isLeave),by={};RL.forEach(l=>{if(l.status!=='approved')return;const k=staffName(l);by[k]=(by[k]||0)+(+l.days||0)});
+  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top.length?top[0][1]:1,over=sumRows().filter(x=>x.r.over.length);
+  const away=A.filter(x=>x.a.s&&x.a.s!=='มา');
+  const tcol=l=>(T[l.type]&&T[l.type].c)||'#8e8e93',rng=l=>`${thD(l.start)}${l.end&&l.end!==l.start?' – '+thD(l.end):''}`;
+  const card=l=>{const s=stats(keyOf(l),roundLeaves()),w=l.wf||{};return`<div class="hdCard"><div class="hdCh"><span class="hdT" style="--c:${tcol(l)}">${esc(l.type)}</span><span class="muted">${fmt(l.days)} วัน · ${rng(l)}</span></div>
+    <div class="hdN">${esc(staffName(l))}</div><div class="muted hdP">${esc(posOf(l))}${all&&l.dept?' · '+esc(l.dept):''}</div>
+    ${l.note?`<div class="hdNote">“${esc(l.note)}”</div>`:''}
+    ${w.grp&&w.grp.ok?`<div class="hdOp">💬 หัวหน้ากลุ่ม: เห็นควรอนุญาต${w.grp.note?' — '+esc(w.grp.note):''}</div>`:''}
+    <div class="muted hdS">รอบนี้ลาป่วย+กิจแล้ว ${s.qc} ครั้ง ${fmt(s.qd)} วัน${s.over.length?' · <b style="color:#d92d20">เกินเกณฑ์</b>':''}</div>${wfChips(l)}
+    <div class="hdB"><button class="btn" data-sg="${l.id}" data-st="${myStep(l)}">✍️ ${myStep(l)==='grp'?'ลงนามความเห็น':'ลงนามอนุญาต'}</button>${pdfBtn(l)}</div></div>`};
+  el.innerHTML=`<div class="hdHero"><div><div class="hdRole">${all?'👑 หัวหน้าสำนักงาน':'🏢 หัวหน้ากลุ่ม'}</div><h2>${esc((md&&md.supName)||me)}</h2>
+     <div class="hdSub">${esc(all?'ดูแลทุกกลุ่มงาน':(md?md.name:''))} · เจ้าหน้าที่ ${VS.length} คน · ${WD[pd(td).getUTCDay()]} ${thDL(td)}</div></div>
+     <button class="hdBig${mine.length?' on':''}" data-hdgo="${mine.length?'sign':'pend'}"><b>${mine.length}</b><span>${mine.length?'รอท่านลงนาม':'ไม่มีงานค้างลงนาม'}</span></button></div>
+   <div class="hdKpi">${[['มา','มาปฏิบัติงาน'],['สาย','มาสาย'],['ไปราชการ','ไปราชการ'],['ลา','ลา'],['ขาด','ขาด'],['','ยังไม่บันทึก']].map(([k,t])=>{const x=AST.find(a=>a.k===k);return`<button data-go2="att" style="--c:${x?x.c:'#8e8e93'}"><span class="i">${x?x.i:'❔'}</span><b>${c[k]||0}</b><span>${t}</span></button>`}).join('')}</div>
+   <div class="hdGrid"><div>
+     <div class="panel hdP0" id="hdSign"><h3>✍️ รอท่านลงนาม <span class="muted" style="font-weight:400">${mine.length} ใบ</span>${mine.length>1?'<button class="btn sm" id="hdAll" style="margin-left:auto" title="ใช้ลายเซ็นประจำตัว">✍️ ลงนามทั้งหมด</button>':''}</h3>
+      <div class="bd">${mine.length?`<div class="hdCards">${mine.map(card).join('')}</div>`:'<div class="empty">✅ ไม่มีใบลารอการลงนามของท่าน</div>'}</div></div>
+     ${flow.length?`<div class="panel"><h3>⏳ ใบลาที่อยู่ระหว่างดำเนินการ <span class="muted" style="font-weight:400">${flow.length} ใบ</span></h3><div class="bd hdList">${flow.map(l=>`<div class="hdRow"><div><b>${esc(staffName(l))}</b> <span class="muted">${esc(l.type)} · ${rng(l)} (${fmt(l.days)} วัน)</span>${wfChips(l)}</div></div>`).join('')}</div></div>`:''}
+     <div class="panel"><h3>🗓️ ใครจะไม่อยู่ใน 14 วันข้างหน้า</h3><div class="bd hdList">${up.length?up.map(l=>`<div class="hdRow"><span class="hdDot" style="background:${tcol(l)}"></span><div style="flex:1"><b>${esc(staffName(l))}</b> <span class="muted">${esc(l.type)}</span></div><div class="muted" style="text-align:right">${rng(l)}<br>${fmt(l.days)} วัน${l.status==='pending'?' · <span class="sx pending">รออนุมัติ</span>':''}</div></div>`).join(''):'<div class="empty">ไม่มีใครลาในช่วงนี้</div>'}</div></div>
+   </div><div>
+     <div class="panel"><h3>📍 วันนี้ไม่ได้อยู่ปฏิบัติงาน <span class="muted" style="font-weight:400">${away.length} คน</span></h3><div class="bd hdList">${away.length?away.map(x=>{const a=AST.find(z=>z.k===x.a.s);return`<div class="hdRow"><span class="hdDot" style="background:${a?a.c:'#8e8e93'}"></span><div style="flex:1">${esc(x.st.name)}</div><span class="hdTag" style="--c:${a?a.c:'#8e8e93'}">${esc(x.a.s)}</span></div>`}).join(''):`<div class="empty">${c['']===VS.length?'ยังไม่มีการบันทึกการมาวันนี้':'ทุกคนอยู่ปฏิบัติงาน'}</div>`}${c['']&&c['']<VS.length?`<div class="muted" style="margin-top:6px;font-size:13px">ยังไม่บันทึก ${c['']} คน</div>`:''}</div></div>
+     <div class="panel"><h3>📊 วันลามากที่สุดในรอบนี้</h3><div class="bd">${top.length?top.map(([n,v])=>`<div class="hdBar"><span>${esc(n)}</span><i style="width:${Math.max(6,v/mx*100)}%"></i><b>${fmt(v)}</b></div>`).join(''):'<div class="empty">ยังไม่มีการลาในรอบนี้</div>'}
+       ${over.length?`<div class="alert hot" style="margin-top:10px;cursor:pointer" data-go2="sum"><span>⚠️ ลาเกินเกณฑ์ ${over.length} คน</span><span class="btn sm">ดู →</span></div>`:''}</div></div>
+     <div class="panel"><h3>🧾 ลงนามล่าสุดของท่าน</h3><div class="bd hdList">${hist.length?hist.map(({l,r})=>`<div class="hdRow"><span class="hdDot" style="background:${r.ok?'#34C759':'#FF3B30'}"></span><div style="flex:1">${esc(staffName(l))} <span class="muted">${esc(l.type)} ${thD(l.start)}</span></div><span class="muted" style="font-size:12.5px">${r.ok?'อนุญาต':'ไม่อนุญาต'} · ${new Date(r.at).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</span></div>`).join(''):'<div class="empty">ยังไม่มีประวัติการลงนาม</div>'}</div></div>
+   </div></div>`;
+  const ab=$('#hdAll');if(ab)ab.onclick=async()=>{const sig=await mySig();if(!sig)return toast('ยังไม่มีลายเซ็นประจำตัว — ตั้งที่ปุ่ม “ลายเซ็นของฉัน” ก่อน',true);
+    if(!await ask(`ลงนาม${mine.some(l=>myStep(l)==='grp')?'เห็นควรอนุญาต':'อนุญาต'}ใบลาทั้งหมด ${mine.length} ใบ ด้วยลายเซ็นประจำตัว?<div style="margin-top:8px"><img src="${sig}" style="max-height:60px"></div>`))return;
+    let ok=0;for(const l of mine.slice()){const R=await store.db.call({sign:{id:l.id,step:myStep(findLeave(l.id)||l),act:'ok',saved:1}});if(!R.err)ok++}toast(`ลงนามแล้ว ${ok} ใบ`);renderAll()};
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hdgo]');if(!b)return;if(b.dataset.hdgo==='sign'){const p=$('#hdSign');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}else showTab('pend')});
 
 /* ---- ไอคอนแบบ Android (Material Symbols Rounded) แทนอีโมจิ ---- */
 (function(){const M={'🏠':'home','🕘':'schedule','📋':'assignment','📊':'bar_chart','📈':'trending_up','👥':'group','👤':'person','⚙':'settings','🔧':'settings','✅':'check_circle','✔':'check_circle','⚠':'warning','🔍':'search','⬇':'download','📥':'download','⬆':'upload','📤':'upload','🖨':'print','🏢':'apartment','✏':'edit','✍':'edit','📝':'description','📄':'description','🧾':'description','☁':'cloud','💾':'save','🔐':'lock','🔒':'lock','🗓':'calendar_month','📅':'calendar_month','🛡':'shield_person','➕':'add','↩':'undo','👁':'visibility','❔':'help','❓':'help','⏰':'alarm','🗑':'delete','🎯':'track_changes','📦':'inventory_2','🐞':'bug_report','💡':'lightbulb','💬':'chat','📨':'mail','📮':'mail','👑':'workspace_premium','🪪':'badge','🔗':'link','📁':'folder','🚗':'work','❌':'cancel','🆕':'auto_awesome','📱':'smartphone','📲':'smartphone','💻':'computer','🔑':'key','🍩':'donut_large','🙋':'person_off','📡':'wifi','📚':'menu_book','♻':'sync'},
