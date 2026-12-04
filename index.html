@@ -942,8 +942,18 @@ html[data-device=desktop] #home.on{grid-template-rows:auto auto minmax(0,1fr)!im
 #home .todoL .alert{padding:6px 10px!important;font-size:14px!important;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
 #home .todoL .alert.hot{background:#FFF1F0!important;border-color:#FFC9C5!important;color:#B42318}
 #home .todoL .alert .btn{flex:none}
+
+/* ---- ไอคอนแบบ Android ---- */
+.msr{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:1.25em;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;vertical-align:-.22em;width:1em;height:1em;overflow:hidden;color:transparent;font-variation-settings:'FILL' 0,'wght' 450,'GRAD' 0,'opsz' 24;-webkit-font-smoothing:antialiased;flex:none}
+html.msr-ok .msr{color:inherit}
+#tabs>button .msr,#subnav button .msr{margin-right:3px}
+#tabs>button.on .msr,#tabs>button[aria-selected=true] .msr{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+html.msr-ok .hcard .ic{color:var(--c,#007aff)}.hcard .ic .msr{font-size:22px;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+html.msr-ok .panel>h3 .msr{color:#007aff;margin-right:3px}
+html.msr-ok .alert .msr{color:#d97706}html.msr-ok .alert.hot .msr{color:#d92d20}html.msr-ok .alert.ok .msr{color:#16a34a}
 @media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&icon_names=add,alarm,apartment,assignment,auto_awesome,badge,bar_chart,bug_report,calendar_month,cancel,chat,check_circle,cloud,computer,delete,description,donut_large,download,edit,folder,group,help,home,inventory_2,key,lightbulb,link,lock,mail,menu_book,person,person_off,print,save,schedule,search,settings,shield_person,smartphone,sync,track_changes,trending_up,undo,upload,visibility,warning,wifi,work,workspace_premium&display=block">
 </head>
 <body class="staff">
 <header>
@@ -3164,6 +3174,20 @@ $('#lgPdpa').onclick=e=>{e.preventDefault();const p=ask(`<b>การคุ้�
  <b>สิทธิของท่าน</b> ตรวจดูข้อมูลของตนเองได้ในระบบ แก้ไขโทรศัพท์/ที่อยู่ได้เอง และขอแก้ไขข้อมูลอื่นได้ที่ผู้ดูแลระบบ</div>`);
  $('#mYes').textContent='รับทราบ';$('#mNo').style.display='none';p.then(()=>{$('#mNo').style.display=''})};
 
+
+/* ---- ไอคอนแบบ Android (Material Symbols Rounded) แทนอีโมจิ ---- */
+(function(){const M={'🏠':'home','🕘':'schedule','📋':'assignment','📊':'bar_chart','📈':'trending_up','👥':'group','👤':'person','⚙':'settings','🔧':'settings','✅':'check_circle','✔':'check_circle','⚠':'warning','🔍':'search','⬇':'download','📥':'download','⬆':'upload','📤':'upload','🖨':'print','🏢':'apartment','✏':'edit','✍':'edit','📝':'description','📄':'description','🧾':'description','☁':'cloud','💾':'save','🔐':'lock','🔒':'lock','🗓':'calendar_month','📅':'calendar_month','🛡':'shield_person','➕':'add','↩':'undo','👁':'visibility','❔':'help','❓':'help','⏰':'alarm','🗑':'delete','🎯':'track_changes','📦':'inventory_2','🐞':'bug_report','💡':'lightbulb','💬':'chat','📨':'mail','📮':'mail','👑':'workspace_premium','🪪':'badge','🔗':'link','📁':'folder','🚗':'work','❌':'cancel','🆕':'auto_awesome','📱':'smartphone','📲':'smartphone','💻':'computer','🔑':'key','🍩':'donut_large','🙋':'person_off','📡':'wifi','📚':'menu_book','♻':'sync'},
+K=Object.keys(M).sort((a,b)=>b.length-a.length),RX=new RegExp('('+K.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?\\s?','gu'),
+ic=n=>`<span class="msr" aria-hidden="true">${M[n]}</span>`,SKIP=/^(SCRIPT|STYLE|TEXTAREA|TITLE|svg|SVG|path|INPUT)$/;
+try{document.fonts&&document.fonts.load('20px "Material Symbols Rounded"','home').then(()=>{if(document.fonts.check('20px "Material Symbols Rounded"','home'))document.documentElement.classList.add('msr-ok')})}catch(e){}
+function fixText(t){RX.lastIndex=0;if(!RX.test(t.nodeValue))return;const p=t.parentNode;if(!p||SKIP.test(p.nodeName)||p.classList&&p.classList.contains('msr')||(p.closest&&p.closest('#pvModal,.noico,.fpage')))return;
+  if(p.nodeName==='OPTION'||p.nodeName==='OPTGROUP'){t.nodeValue=t.nodeValue.replace(RX,'');return}
+  const s=document.createElement('span');s.innerHTML=t.nodeValue.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]).replace(RX,(m,e)=>ic(e)+(m.endsWith(' ')?' ':''));
+  const f=document.createDocumentFragment();while(s.firstChild)f.appendChild(s.firstChild);p.replaceChild(f,t)}
+function walk(n){if(n.nodeType===3)return fixText(n);if(n.nodeType!==1||SKIP.test(n.nodeName))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(fixText)}
+let q=new Set,busy=0;const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')q.add(m.target);else m.addedNodes.forEach(x=>q.add(x))}if(!busy){busy=1;requestAnimationFrame(()=>{const a=[...q];q.clear();busy=0;a.forEach(x=>x.isConnected&&walk(x))})}});
+function start(){walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
 </body>
 </html>
