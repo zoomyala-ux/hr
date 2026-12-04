@@ -918,6 +918,30 @@ details.sysAl .alert{margin:0 8px 6px!important;padding:6px 10px!important;font-
 .arp{padding:14px 18px!important;max-width:none!important;box-shadow:none!important}
 .ps-card{padding:10px 14px!important}.ps-kpi>div{padding:6px 10px!important}.ps-kpi b{font-size:20px!important}
 html[data-device=desktop] #bStaff{max-height:calc(100vh - 330px)!important}html[data-device=desktop] #aTable{max-height:calc(100vh - 250px)!important}html[data-device=desktop] #sTable{max-height:calc(100vh - 300px)!important}#pbar{padding-left:6px!important}
+
+/* ---- หน้าหลัก: จัดใหม่ ---- */
+#pbar.home{display:none!important}
+#home #sysAl{display:none!important}
+html[data-device=desktop] #home.on{grid-template-rows:auto auto minmax(0,1fr)!important;gap:10px!important}
+#home .hero.slim{padding:10px 16px!important;margin:0!important}
+#home .hero.slim .hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#home .hero.slim .hrow>div:first-child{flex:0 1 auto;min-width:0}
+#home .hero.slim h2{font-size:18px!important;margin:0!important;white-space:nowrap}
+#home .hero.slim p{margin:2px 0 0!important;font-size:13px!important}
+#home .hero.slim .hfil{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 0 auto!important;flex:0 1 auto}
+#home .hero.slim .hfil select{height:32px;font-size:13.5px;max-width:200px}
+#home .hero.slim .hfil .etF button{padding:4px 10px!important;font-size:12.5px!important}
+#home .hero.slim .dnav{flex:none;gap:4px}
+#home .hero.slim .dnav input{height:32px;font-size:14px}
+#home .hero.slim .dnav button{height:32px;padding:0 10px}
+#home .kpi{margin:0!important;gap:10px!important}
+#home .kpi .hcard{padding:8px 12px!important;min-height:0!important}
+#home .kpi .hcard .n{font-size:22px!important;line-height:1.15}
+#home .kpi .hcard .ic{width:34px!important;height:34px!important;font-size:17px!important}
+#home .todoL{display:flex;flex-direction:column;gap:6px}
+#home .todoL .alert{padding:6px 10px!important;font-size:14px!important;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+#home .todoL .alert.hot{background:#FFF1F0!important;border-color:#FFC9C5!important;color:#B42318}
+#home .todoL .alert .btn{flex:none}
 @media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
 </style>
 </head>
@@ -997,8 +1021,7 @@ html[data-device=desktop] #bStaff{max-height:calc(100vh - 330px)!important}html[
 <!-- หน้าหลัก -->
 <section id="home"><div id="sysAl"></div>
  <div class="hero att slim"><div class="blob b1"></div><div class="blob b2"></div>
-  <div class="hrow"><div><h2 id="hmHello">ภาพรวมการปฏิบัติราชการ</h2><p id="adSub"></p></div><div class="dnav"><button id="adPrev" title="วันก่อนหน้า">◀</button><input type="date" id="adDate"><button id="adNext" title="วันถัดไป">▶</button><button id="adToday">วันนี้</button></div></div>
-  <div class="hfil"><select class="grpF adminonly" title="กรองตามกลุ่มงาน"></select><div class="etF"></div></div></div>
+  <div class="hrow"><div><h2 id="hmHello">ภาพรวมการปฏิบัติราชการ</h2><p id="adSub"></p></div><div class="hfil"><select class="grpF adminonly" title="กรองตามกลุ่มงาน"></select><div class="etF"></div></div><div class="dnav"><button id="adPrev" title="วันก่อนหน้า">◀</button><input type="date" id="adDate"><button id="adNext" title="วันถัดไป">▶</button><button id="adToday">วันนี้</button></div></div></div>
  <div class="kpi" id="adKpi"></div>
  <div class="hmain v4">
   <div class="panel p-att"><h3><span>🍩 การมาปฏิบัติงาน</span><span class="muted" id="adDonutT"></span></h3><div class="bd" id="adDonut"></div></div>
@@ -2743,13 +2766,13 @@ function renderHome(){if(!attReady(renderHome))return;setTimeout(fitHome,0);{con
     if(noCid)T2.push([`เจ้าหน้าที่ ${noCid} คน ยังไม่มีเลขบัตรประชาชน`,'add','อัปโหลดไฟล์']);
     if(badCid)T2.push([`เลขบัตรประชาชนไม่ถูกต้อง ${badCid} คน`,'staff','ตรวจ']);
     if(noTel)T2.push([`เจ้าหน้าที่ ${noTel} คน ยังไม่มีเบอร์โทร`,'staff','แก้ไข']);
-    if(!fyHol)T2.push([`ยังไม่มีวันหยุดราชการของปีงบ ${curFY()}`,'hol','เพิ่มวันหยุด']);
+    if(!fyHol&&!sysItems().some(x=>x[1]==='hol'))T2.push([`ยังไม่มีวันหยุดราชการของปีงบ ${curFY()}`,'hol','เพิ่มวันหยุด']);
     if(!all.some(s=>+s.qCarry))T2.push(['ยังไม่มีข้อมูลวันลาพักผ่อนสะสม','add','อัปโหลดไฟล์']);
   }
   if(role==='admin'&&fbNew())T2.unshift([`มีเรื่องแจ้งปัญหา/ข้อเสนอแนะใหม่ ${fbNew()} เรื่อง`,'fb','ดูเรื่อง']);
   if(over)T2.push([`มีเจ้าหน้าที่ ${over} คน ลาเกินเกณฑ์ในรอบนี้`,'sum','ดูตารางสรุป']);
-  $('#hmTodoN').textContent=T2.length?`${T2.length} เรื่อง`:'';
-  $('#hmTodo').innerHTML=T2.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:8px">${T2.map(([t,go,b])=>`<div class="alert" data-go2="${go}" style="margin:0"><span>⚠️ ${esc(t)}</span><span class="btn sec sm">${b} →</span></div>`).join('')}</div>`:'<div class="alert ok">✅ ข้อมูลครบถ้วน ไม่มีรายการที่ต้องดำเนินการ</div>';
+  const SY=sysItems(),NT=T2.length+SY.length;$('#hmTodoN').textContent=NT?`${NT} เรื่อง`:'';
+  $('#hmTodo').innerHTML=NT?`<div class="todoL">${SY.map(([t,a,b])=>`<div class="alert hot" data-sya="${a}" style="margin:0" title="${esc(String(t).replace(/<[^>]+>/g,''))}"><span>${t}</span><span class="btn sm">${b} →</span></div>`).join('')}${T2.map(([t,go,b])=>`<div class="alert" data-go2="${go}" style="margin:0"><span>⚠️ ${esc(t)}</span><span class="btn sec sm">${b} →</span></div>`).join('')}</div>`:'<div class="alert ok">✅ ข้อมูลครบถ้วน ไม่มีรายการที่ต้องดำเนินการ</div>';
 }
 
 function homeAtt(){ATD=ATD||todayISO();$('#adDate').value=ATD;
@@ -3078,14 +3101,15 @@ boot();
 {const _rp=renderPsn;renderPsn=function(){const r=_rp.apply(this,arguments);if(role==='admin')psPwFill();return r}}
 /* ---------- รอบ/ปีงบประมาณ และการแจ้งเตือนระบบ ---------- */
 const nowFR=()=>{const t=todayISO(),y=+t.slice(0,4)+543,m=+t.slice(5,7);return{fy:m>=10?y+1:y,round:(m>=10||m<=3)?1:2}};
-function sysAlerts(){if(role!=='admin')return'';const A=[],n=nowFR(),cy=+S.settings.year,cr=+S.settings.round,b=(t,act,lbl)=>A.push(`<div class="alert" style="cursor:default;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span>${t}</span>${act?`<button class="btn sm" data-sya="${act}">${lbl}</button>`:''}</div>`);
+function sysItems(){if(role!=='admin')return[];const A=[],n=nowFR(),cy=+S.settings.year,cr=+S.settings.round,b=(t,act,lbl)=>A.push([t,act,lbl]);
   const pc=pendCount();if(pc)b(`📝 มีใบลา/คำขอยกเลิกรออนุมัติ <b>${pc}</b> รายการ`,'pend','ไปที่รออนุมัติ');
   if(n.fy>cy)b(`📅 เข้าสู่ปีงบประมาณ <b>${n.fy}</b> แล้ว แต่ระบบยังตั้งเป็นปีงบ ${cy}`,'roll','ปิดปีงบและยกวันลาสะสม');
   else if(n.fy===cy&&n.round!==cr)b(`📅 เข้าสู่<b>รอบ${n.round===1?'ครึ่งปีแรก':'ครึ่งปีหลัง'}</b>แล้ว แต่ระบบยังตั้งเป็นรอบ${cr===1?'ครึ่งปีแรก':'ครึ่งปีหลัง'}`,'round','เปลี่ยนเป็นรอบปัจจุบัน');
   const g=+todayISO().slice(0,4),need=[g].concat(+todayISO().slice(5,7)>=11?[g+1]:[]).filter(y=>!S.holidays.some(h=>String(h.date).slice(0,4)===String(y)));
   if(need.length)b(`🗓️ ยังไม่มีวันหยุดราชการของปี ${need.map(y=>y+543).join(', ')} — วันทำการและวันลาจะคำนวณผิด`,'hol','เพิ่มวันหยุดราชการ');
   if(!(S.settings.admins||[]).some(a=>!a.off))b('👥 มีผู้ดูแลระบบคนเดียว — หากไม่อยู่ ใบลาจะค้างรออนุมัติ ควรเพิ่มผู้ดูแลสำรองอย่างน้อย 1 คน','admins','เพิ่มผู้ดูแลระบบ');
-  if(!A.length)return'';const pcN=pcnt=>pcnt;return`<details class="sysAl"${pc?' open':''}><summary>⚠️ มี ${A.length} เรื่องที่ต้องดำเนินการ${pc?` · ใบลารออนุมัติ ${pc}`:''}</summary>${A.join('')}</details>`}
+  return A}
+function sysAlerts(){return''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sya]');if(!b)return;const a=b.dataset.sya;
   if(a==='round'){S.settings.round=nowFR().round;saveSet();renderHeader();toast('เปลี่ยนเป็นรอบปัจจุบันแล้ว');return renderTab(curTab())}showTab(a)});
 function renderRoll(){const cy=+S.settings.year,ny=cy+1,V=S.staff.filter(s=>!s.off);
