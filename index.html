@@ -1000,6 +1000,17 @@ html[data-device=desktop] #home.on.hdm{display:block!important;height:auto!impor
 html.ro #atList [data-s],html.ro #atList [data-secall],html.ro #atAllIn,html.ro #atClear,html.ro [data-edit],html.ro [data-del],html.ro [data-ok],html.ro [data-no],html.ro #okAll,html.ro [data-cxok],html.ro [data-cxno],html.ro [data-cxreq],html.ro [data-rm],html.ro [data-drm],html.ro [data-bdel],html.ro [data-pwreset],html.ro [data-dreset],html.ro [data-qapply],html.ro [data-soff],html.ro #bAdd,html.ro #grpBtns button,html.ro #topPanel button,html.ro [data-t="rec"],html.ro #tabs [data-g="add"]{display:none!important}
 html.ro #roleSeg,html.ro .noro{display:none!important}.onlyro{display:none}html.ro .onlyro{display:inline}
 html.ro #atList input,html.ro #staff [data-f],html.ro #staff textarea,html.ro #topPanel input,html.ro #dTable input,html.ro #dTable select{pointer-events:none;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+
+/* ---- คู่มือ ---- */
+.manM{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:450;display:flex;align-items:center;justify-content:center;padding:12px}
+.manBox{background:#fff;border-radius:18px;width:min(1000px,100%);height:min(88vh,900px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.manHd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #e5e5ea;font-size:16px}
+.manBd{flex:1;display:grid;grid-template-columns:250px 1fr;min-height:0}
+.manToc{border-right:1px solid #f2f2f7;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:2px}.manToc a{display:block;padding:6px 10px;border-radius:10px;cursor:pointer;font-size:14px;color:#1c1c1e}.manToc a:hover{background:#f2f2f7}
+.manTx{overflow:auto;padding:4px 22px 24px;font-size:15px;line-height:1.65}.manTx h3{margin:20px 0 8px;font-size:18px;color:#3730a3;border-bottom:2px solid #e0e7ff;padding-bottom:4px}.manTx h4{margin:12px 0 4px}
+.manTx table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}.manTx td,.manTx th{border:1px solid #e5e5ea;padding:5px 8px;text-align:left;vertical-align:top}.manTx th{background:#f7f7f9}
+.manTx ol,.manTx ul{padding-left:22px;margin:6px 0}
+@media (max-width:760px){.manBd{grid-template-columns:1fr;grid-template-rows:auto 1fr}.manToc{border-right:0;border-bottom:1px solid #f2f2f7;flex-direction:row;overflow-x:auto;white-space:nowrap}.manToc a{flex:none}.manBox{height:94vh}}
 @media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&icon_names=add,alarm,apartment,assignment,auto_awesome,badge,bar_chart,bug_report,calendar_month,cancel,chat,check_circle,cloud,computer,delete,description,donut_large,download,edit,folder,group,help,home,inventory_2,key,lightbulb,link,lock,mail,menu_book,person,person_off,print,save,schedule,search,settings,shield_person,smartphone,sync,track_changes,trending_up,undo,upload,visibility,warning,wifi,work,workspace_premium&display=block">
@@ -1010,7 +1021,7 @@ html.ro #atList input,html.ro #staff [data-f],html.ro #staff textarea,html.ro #t
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="badge" id="demoBadge" style="display:none;background:#f0b400;color:#000">ข้อมูลตัวอย่าง</span><button class="btn sm" id="fileBtn" style="display:none;background:#f0b400;color:#000"></button><span class="badge" id="devBadge" title="แตะเพื่อสลับรูปแบบหน้าจอ" style="cursor:pointer"></span><span class="badge" id="mode">กำลังเชื่อมต่อ…</span>
    <div class="seg" id="roleSeg" role="tablist" aria-label="เลือกส่วนที่ใช้งาน"><button data-r="staff" class="on">👤 ยื่นใบลา</button><button data-r="mgr" id="segMgr">🔐 เข้าสู่ระบบ</button></div></div>
 </header>
-<div id="adminBar"><span id="abText"></span><span><button class="btn sec sm" id="mySigBtn">✍️ ลายเซ็นของฉัน</button> <button class="btn sec sm" id="chgPw">🔑 เปลี่ยนรหัสผ่าน</button> <button class="btn sec sm" id="exitAdmin">ออกจากระบบ</button></span></div>
+<div id="adminBar"><span id="abText"></span><span><button class="btn sec sm adminonly" id="manBtn">📖 คู่มือ</button> <button class="btn sec sm" id="mySigBtn">✍️ ลายเซ็นของฉัน</button> <button class="btn sec sm" id="chgPw">🔑 เปลี่ยนรหัสผ่าน</button> <button class="btn sec sm" id="exitAdmin">ออกจากระบบ</button></span></div>
 <nav id="tabs">
   <button data-t="home" class="adm">🏠 หน้าหลัก</button>
   <button data-t="att" class="adm">🕘 บันทึกประจำวัน</button>
@@ -3338,6 +3349,91 @@ function renderHeadHome(){const el=$('#hdHome');if(!el)return;const md=myDept(),
     let ok=0;for(const l of mine.slice()){const R=await store.db.call({sign:{id:l.id,step:myStep(findLeave(l.id)||l),act:'ok',saved:1}});if(!R.err)ok++}toast(`ลงนามแล้ว ${ok} ใบ`);renderAll()};
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hdgo]');if(!b)return;if(b.dataset.hdgo==='sign'){const p=$('#hdSign');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}else showTab('pend')});
+
+/* ---------- คู่มือการใช้งาน (ผู้ดูแลระบบ) ---------- */
+const MAN_ADMIN=[
+['start','เริ่มต้นใช้งานครั้งแรก',`<p>ทำตามลำดับนี้ครั้งเดียวตอนเริ่มใช้ระบบ (ส่วนใหญ่ระบบจะเตือนที่หน้าหลักในกล่อง “รายการที่ควรดำเนินการ”)</p>
+<ol><li><b>ตั้งค่า / ข้อมูล → หน่วยงาน / ปีงบ / เกณฑ์</b> — ชื่อหน่วยงาน ปีงบประมาณ รอบครึ่งปี เวลาเข้างาน (ใช้ตัดสินว่า “สาย”) และเกณฑ์จำนวนครั้ง/วันลา</li>
+<li><b>บุคลากร → รายชื่อ / กลุ่มงาน / โควต้า</b> — สร้างกลุ่มงาน กำหนด <b>“ผู้บังคับบัญชา”</b> ของแต่ละกลุ่มให้ครบ (สำคัญมาก: ระบบใช้ช่องนี้หาว่าใครเป็นหัวหน้ากลุ่มที่ต้องลงนามความเห็น) และตั้งกลุ่ม “หัวหน้าสำนักงาน”</li>
+<li>เพิ่มรายชื่อเจ้าหน้าที่ พร้อม <b>เลขบัตรประชาชน 13 หลัก</b> (ใช้เป็นรหัสผ่านเริ่มต้น) ประเภทบุคลากร เบอร์โทร และวันลาพักผ่อนสะสม — กรอกในตารางได้เลย หรือใช้ <b>ตั้งค่า / ข้อมูล → นำเข้า Excel</b></li>
+<li><b>ตั้งค่า / ข้อมูล → วันหยุดราชการ</b> — ใส่วันหยุดของปีงบปัจจุบัน (ใช้คำนวณวันทำการ)</li>
+<li><b>ตั้งค่า / ข้อมูล → ผู้ดูแลระบบ</b> — เพิ่มผู้ดูแลระบบสำรองอย่างน้อย 1 คน และเปลี่ยนรหัสผ่าน admin เริ่มต้น</li>
+<li>แจ้งหัวหน้าทุกคนให้เข้าระบบ เปลี่ยนรหัสผ่าน และตั้ง <b>“ลายเซ็นของฉัน”</b></li></ol>`],
+['login','การเข้าสู่ระบบและบทบาท',`<p>หน้าเข้าสู่ระบบมี <b>ช่องเดียว</b> ระบบรู้บทบาทเอง</p>
+<table><tr><th>ผู้ใช้</th><th>ช่องแรก</th><th>รหัสผ่านเริ่มต้น</th></tr>
+<tr><td>ผู้ยื่นใบลา</td><td>เลข ID (เช่น 0405) หรือเลขบัตรประชาชน</td><td>เลขบัตรประชาชน 13 หลัก</td></tr>
+<tr><td>หัวหน้ากลุ่ม / หัวหน้าสำนักงาน</td><td>รหัสกลุ่มงาน (เช่น 0100) หรือเลขบัตรประชาชน</td><td>รหัสกลุ่มงาน หรือเลขบัตรประชาชน</td></tr>
+<tr><td>ผู้ดูแลระบบ</td><td>ชื่อผู้ใช้ (เช่น admin)</td><td>ตามที่ตั้งไว้</td></tr></table>
+<ul><li>เข้าครั้งแรกระบบบังคับให้เปลี่ยนรหัสผ่าน</li>
+<li>คนที่มีหลายบทบาท (เช่น หัวหน้ากลุ่มเข้าด้วยเลขบัตร) ระบบให้เลือก “เข้าในฐานะ” หัวหน้า หรือ ผู้ยื่นใบลา</li>
+<li>กรอกรหัสผ่านผิด 5 ครั้ง ระบบระงับบัญชีนั้น 15 นาที · ไม่ใช้งาน 30 นาทีระบบออกจากระบบให้อัตโนมัติ</li></ul>
+<h4>สิทธิ์ของแต่ละบทบาท</h4>
+<table><tr><th>บทบาท</th><th>ดูข้อมูล</th><th>แก้ไขข้อมูล</th></tr>
+<tr><td>ผู้ดูแลระบบ</td><td>ทั้งหมด</td><td>ทั้งหมด รวมบันทึกแทนตามกระดาษ</td></tr>
+<tr><td>หัวหน้าสำนักงาน</td><td>ทุกกลุ่มงาน</td><td>ไม่ได้ — ลงนามอนุญาตใบลา และแก้ข้อมูลส่วนตัว (รหัสผ่าน/ลายเซ็น) เท่านั้น</td></tr>
+<tr><td>หัวหน้ากลุ่ม</td><td>เฉพาะกลุ่มตนเอง</td><td>ไม่ได้ — ลงนามความเห็นใบลา และแก้ข้อมูลส่วนตัวเท่านั้น</td></tr>
+<tr><td>ผู้ยื่นใบลา</td><td>เฉพาะของตนเอง</td><td>ยื่นใบลา แก้/ลบใบลาที่ยังรออนุมัติ ขอยกเลิกวันลา แก้เบอร์โทร/ที่อยู่/ผู้รับมอบหมายงาน</td></tr></table>`],
+['att','บันทึกประจำวัน (มา/สาย/ไปราชการ/ลา/ขาด)',`<ul><li>เมนู <b>บันทึกประจำวัน</b> เลือกวันที่ แล้วกดสถานะของแต่ละคน ระบบบันทึกทันที</li>
+<li>คนที่มีใบลา (อนุมัติแล้ว) วันนั้น ระบบแสดง “ลา” ให้อัตโนมัติ</li>
+<li><b>ทุกคนมา</b> — บันทึก “มา” ให้ทุกคนที่ยังไม่บันทึก · <b>ล้าง</b> — ล้างข้อมูลที่บันทึกเองของวันนั้น</li>
+<li><b>📥 นำเข้าจากเครื่องสแกน</b> — เลือกไฟล์ .xlsx / .csv / .txt จากเครื่องสแกน ระบบใช้เวลาสแกนแรกของวันเทียบกับเวลาเข้างานเพื่อตัดสินว่ามาหรือสาย</li>
+<li>ตัวกรองด้านบนเลือกประเภทบุคลากร/กลุ่มงานได้</li></ul>`],
+['flow','ขั้นตอนอนุมัติใบลา',`<p>ใบลาทุกใบผ่าน 3 ขั้น และ <b>นับเป็นวันลาเมื่อผ่านขั้นสุดท้ายแล้วเท่านั้น</b></p>
+<ol><li><b>ผู้ยื่นลงนาม</b> — หลังกดส่งใบลา หน้าลงนามขึ้นทันที (ลงนามภายหลังได้ที่ปุ่ม “ลงนามใบลา”)</li>
+<li><b>หัวหน้ากลุ่มให้ความเห็น</b> — เห็นควร/ไม่เห็นควรอนุญาต (ข้ามขั้นนี้อัตโนมัติถ้าผู้ยื่นเป็นหัวหน้ากลุ่มเอง หรืออยู่กลุ่มที่ขึ้นตรงกับหัวหน้าสำนักงาน)</li>
+<li><b>หัวหน้าสำนักงานลงนามอนุญาต</b> — ใบลาเป็น “อนุมัติแล้ว”</li></ol>
+<ul><li>ทุกใบลามีป้ายความคืบหน้า เช่น ✓ ผู้ยื่น › ○ หัวหน้ากลุ่ม › ○ หัวหน้าสำนักงาน</li>
+<li>ขั้นใด “ไม่อนุญาต” ใบลาเป็น “ไม่อนุมัติ” พร้อมเหตุผลทันที</li>
+<li>ถ้าผู้ยื่นแก้วันลาหลังลงนาม ลายเซ็นเดิมถูกล้าง ต้องลงนามใหม่</li>
+<li>ผู้ยื่นเลือกวันย้อนหลังได้เฉพาะ “ลาป่วย” (ผู้ดูแลระบบลงย้อนหลังได้ทุกประเภท)</li>
+<li>ลายเซ็นทุกขั้นไปปรากฏในใบลา PDF พร้อมความเห็นและวันที่ลงนาม</li></ul>`],
+['paper','ผู้ดูแลระบบ: อนุมัติ / บันทึกแทนตามกระดาษ',`<p>ใช้เมื่อผู้มีอำนาจ <b>ลงนามในกระดาษแล้ว</b> แต่ไม่ได้ลงนามในระบบ (เมนู <b>ใบลา → รออนุมัติ</b>)</p>
+<ul><li><b>✍️ บันทึกแทน</b> — บันทึกทีละขั้น (ความเห็นหัวหน้ากลุ่ม / อนุญาตของหัวหน้าสำนักงาน)</li>
+<li><b>อนุมัติ</b> — ปิดทุกขั้นที่เหลือในครั้งเดียว · <b>อนุมัติทั้งหมด</b> — ทำทุกใบในหน้า</li>
+<li>ผู้ดูแลระบบ <b>เซ็นแทนไม่ได้</b> — ระบบใช้ลายเซ็นที่หัวหน้าคนนั้นบันทึกไว้เท่านั้น ถ้าหัวหน้ายังไม่มีลายเซ็นในระบบ ใบลาจะไม่มีภาพลายเซ็นในขั้นนั้น</li>
+<li>ทุกขั้นที่บันทึกแทนจะมีป้าย “แอดมินบันทึกแทน” และบันทึกว่าใครเป็นผู้บันทึก (ชี้ค้างที่ป้ายเพื่อดู) แยกจากขั้นที่หัวหน้าลงนามเองในระบบ</li>
+<li><b>ไม่อนุมัติ</b> — ใส่เหตุผล ระบบแจ้งสถานะให้ผู้ยื่นเห็น</li>
+<li><b>ขอยกเลิกวันลา</b> — ผู้ยื่นกดขอยกเลิกใบลาที่อนุมัติแล้วได้ รายการจะขึ้นในหน้ารออนุมัติให้ผู้ดูแลระบบยืนยันหรือปฏิเสธ</li></ul>`],
+['leaves','ใบลา: เพิ่ม แก้ไข พิมพ์',`<ul><li><b>ใบลาทั้งหมด</b> — ค้นหา กรอง แก้ไข (✏️) ลบ (🗑) พิมพ์ใบลา PDF (🖨) · ชี้ที่ตำแหน่ง/หมายเหตุที่ถูกตัดเพื่อดูข้อความเต็ม</li>
+<li><b>เพิ่มใบลา 1 ใบ</b> — บันทึกใบลาแทนเจ้าหน้าที่ แล้วพิมพ์ PDF</li>
+<li><b>เพิ่มใบลาหลายใบ / ย้อนหลัง</b> — กรอกหลายรายการพร้อมกัน สำหรับข้อมูลย้อนหลัง</li>
+<li><b>แก้ไขชุดใหญ่ด้วย Excel</b> — ดาวน์โหลดแม่แบบ (มีข้อมูลเดิม 2 ปีงบให้แล้ว) แก้ในไฟล์ แล้วนำเข้า ระบบอัปเดตตาม “รหัสอ้างอิง” ห้ามแก้คอลัมน์นั้น</li>
+<li>หน้าตาใบลา (ข้อความ/ผู้ลงนาม) ปรับได้ที่ <b>ตั้งค่า / ข้อมูล → หน้าตาใบลา</b> — ใบลาที่พิมพ์ใช้เลขไทยตามแบบราชการ</li></ul>`],
+['sig','ลายเซ็น',`<ul><li>ทุกคน (ยกเว้นผู้ดูแลระบบ) มีปุ่ม <b>✍️ ลายเซ็นของฉัน</b> ที่แถบด้านบน</li>
+<li>ตั้งได้ 3 แบบ: เซ็นสดด้วยนิ้ว/เมาส์, <b>อัปโหลดรูป</b> (เซ็นบนกระดาษขาวแล้วถ่ายรูป ระบบลบพื้นหลังให้), หรือใช้ลายเซ็นที่บันทึกไว้</li>
+<li>หัวหน้าที่มีลายเซ็นในระบบ กด “ลงนามทั้งหมด” ได้ในครั้งเดียว และผู้ดูแลระบบบันทึกแทนตามกระดาษได้โดยใบลามีลายเซ็นครบ — <b>ควรให้หัวหน้าทุกคนตั้งลายเซ็นไว้</b></li>
+<li>ลายเซ็นเก็บแยกในชีตซ่อน _sig ของ Google Sheet</li></ul>`],
+['report','รายงาน',`<ul><li><b>การมาปฏิบัติราชการ (รายวัน/รายเดือน)</b> — หน้าตัวอย่างพร้อมพิมพ์ (เลขไทย)</li>
+<li><b>สรุปวันลารายคน (รอบครึ่งปี)</b> — ตรวจผู้ที่ลาเกินเกณฑ์</li>
+<li><b>กราฟ / รายเดือน / รายบุคคล</b></li>
+<li><b>บุคลากร → ประวัติรายคน</b> — สถิติการลาและประวัติของแต่ละคน รีเซ็ตรหัสผ่านกลับเป็นเลขบัตรได้ที่นี่</li>
+<li>ข้อมูลใบลาถูกส่งออกไปที่ชีต “ใบลา” ใน Google Sheet อัตโนมัติ (เปิดด้วย Excel ได้)</li></ul>`],
+['staff','บุคลากร',`<ul><li>แก้ข้อมูลในตารางได้ทันที ระบบบันทึกอัตโนมัติ (ID ซ้ำ/เลขบัตรผิดจะขึ้นเตือน)</li>
+<li><b>ย้ายออก/พ้นสภาพ</b> — ระงับการเข้าระบบ แต่ประวัติการลายังอยู่</li>
+<li><b>วันลาพักผ่อนสะสม</b> — ระบบยกยอดให้เมื่อปิดปีงบ (ข้าราชการสะสมสูงสุด 20/30 วันตามอายุราชการ ประเภทอื่นไม่สะสม)</li>
+<li>เปลี่ยนผู้บังคับบัญชาของกลุ่มงาน = เปลี่ยนผู้ลงนามความเห็นในใบลาของกลุ่มนั้นทันที</li></ul>`],
+['year','ขึ้นปีงบประมาณใหม่ / รอบใหม่',`<ul><li>เมื่อถึงปีงบใหม่ หน้าหลักจะเตือน “เข้าสู่ปีงบประมาณ … แล้ว” — กด <b>ปิดปีงบและยกวันลาสะสม</b></li>
+<li>เพิ่มวันหยุดราชการของปีใหม่</li>
+<li>ข้อมูลปีเก่าเกิน 1 ปีงบไม่โหลดตอนเปิดระบบ (ให้เร็ว) แต่ดูได้เมื่อเลือกปีงบนั้นในรายงาน</li></ul>`],
+['backup','สำรองข้อมูลและความปลอดภัย',`<ul><li>ระบบสำรองข้อมูลอัตโนมัติวันละครั้ง เก็บ 14 วันล่าสุด (ชีต _bk_ปี-เดือน-วัน)</li>
+<li>กู้คืน: เปิด Apps Script ของระบบ → เลือกฟังก์ชัน <b>restoreBackup</b> → เรียกใช้ (ควรทำร่วมกับผู้ดูแลที่เข้าใจระบบ)</li>
+<li>ดาวน์โหลดสำรองเองได้ที่ <b>ตั้งค่า / ข้อมูล → ดาวน์โหลด / สำรองข้อมูล</b></li>
+<li>ทุกการแก้ไขถูกบันทึกในชีต “ประวัติการแก้ไข” (ใคร แก้อะไร เมื่อไร)</li>
+<li>อย่าแชร์ลิงก์ Google Sheet / Apps Script ให้บุคคลอื่น และอย่าส่งรหัสผ่านทางแชต</li></ul>`],
+['faq','ปัญหาที่พบบ่อย',`<table><tr><th>อาการ</th><th>วิธีแก้</th></tr>
+<tr><td>เจ้าหน้าที่เข้าระบบไม่ได้</td><td>ตรวจว่ามีเลขบัตรประชาชนในรายชื่อ · ถ้าลืมรหัส รีเซ็ตที่ ประวัติรายคน · ถ้าโดนระงับ รอ 15 นาที</td></tr>
+<tr><td>ใบลาไม่ไปถึงหัวหน้ากลุ่ม</td><td>ตรวจช่อง “ผู้บังคับบัญชา” ของกลุ่มงาน และกลุ่มงานของเจ้าหน้าที่คนนั้น</td></tr>
+<tr><td>ใบลา PDF ไม่มีลายเซ็นหัวหน้า</td><td>หัวหน้ายังไม่ได้ตั้ง “ลายเซ็นของฉัน” หรือขั้นนั้นบันทึกแทนตามกระดาษ</td></tr>
+<tr><td>หน้าเว็บไม่อัปเดต / ไอคอนแสดงเป็นตัวหนังสือ</td><td>กด Ctrl+F5 (มือถือ: ปิดแท็บแล้วเปิดใหม่) และตรวจอินเทอร์เน็ต</td></tr>
+<tr><td>ข้อมูลไม่ตรงกับเครื่องอื่น</td><td>รอสักครู่ ระบบซิงก์อัตโนมัติ หรือรีเฟรชหน้า</td></tr></table>`]];
+function openManual(){const m=document.createElement('div');m.className='manM';
+  m.innerHTML=`<div class="manBox"><div class="manHd"><b>📖 คู่มือการใช้งาน — ผู้ดูแลระบบ</b><span><button class="btn sec sm" id="manPr">🖨 พิมพ์</button> <button class="btn sm" id="manX">ปิด</button></span></div>
+   <div class="manBd"><div class="manToc">${MAN_ADMIN.map(([k,t],i)=>`<a data-mk="${k}">${i+1}. ${t}</a>`).join('')}</div>
+   <div class="manTx">${MAN_ADMIN.map(([k,t,h],i)=>`<div class="manSec" id="man_${k}"><h3>${i+1}. ${t}</h3>${h}</div>`).join('')}<p class="muted" style="margin-top:20px">ระบบบันทึกเวลาปฏิบัติราชการและการลา · สำนักงานจังหวัดยะลา</p></div></div></div>`;
+  document.body.appendChild(m);const x=()=>m.remove();m.querySelector('#manX').onclick=x;m.onclick=e=>{if(e.target===m)x()};
+  m.querySelector('#manPr').onclick=()=>{const w=window.open('','_blank');if(!w)return toast('เบราว์เซอร์บล็อกหน้าต่างใหม่',true);w.document.write(`<html><head><meta charset="utf-8"><title>คู่มือผู้ดูแลระบบ</title><style>body{font-family:Sarabun,Tahoma,sans-serif;font-size:15px;line-height:1.6;max-width:800px;margin:20px auto;padding:0 16px}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}h3{margin-top:22px;border-bottom:2px solid #4f46e5;padding-bottom:4px}</style></head><body><h2>คู่มือการใช้งาน — ผู้ดูแลระบบ</h2>${m.querySelector('.manTx').innerHTML}</body></html>`);w.document.close();setTimeout(()=>w.print(),400)};
+  m.querySelectorAll('[data-mk]').forEach(a=>a.onclick=()=>{const s=m.querySelector('#man_'+a.dataset.mk);if(s)s.scrollIntoView({behavior:'smooth',block:'start'})})}
+try{document.getElementById('manBtn').onclick=openManual}catch(e){}
 
 /* ---- ไอคอนแบบ Android (Material Symbols Rounded) แทนอีโมจิ ---- */
 (function(){const M={'🏠':'home','🕘':'schedule','📋':'assignment','📊':'bar_chart','📈':'trending_up','👥':'group','👤':'person','⚙':'settings','🔧':'settings','✅':'check_circle','✔':'check_circle','⚠':'warning','🔍':'search','⬇':'download','📥':'download','⬆':'upload','📤':'upload','🖨':'print','🏢':'apartment','✏':'edit','✍':'edit','📝':'description','📄':'description','🧾':'description','☁':'cloud','💾':'save','🔐':'lock','🔒':'lock','🗓':'calendar_month','📅':'calendar_month','🛡':'shield_person','➕':'add','↩':'undo','👁':'visibility','❔':'help','❓':'help','⏰':'alarm','🗑':'delete','🎯':'track_changes','📦':'inventory_2','🐞':'bug_report','💡':'lightbulb','💬':'chat','📨':'mail','📮':'mail','👑':'workspace_premium','🪪':'badge','🔗':'link','📁':'folder','🚗':'work','❌':'cancel','🆕':'auto_awesome','📱':'smartphone','📲':'smartphone','💻':'computer','🔑':'key','🍩':'donut_large','🙋':'person_off','📡':'wifi','📚':'menu_book','♻':'sync'},
