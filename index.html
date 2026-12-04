@@ -995,6 +995,11 @@ html[data-device=desktop] #home.on.hdm{display:block!important;height:auto!impor
 .hdBar{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;align-items:center;gap:8px;font-size:13.5px;margin:5px 0}.hdBar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdBar i{height:10px;border-radius:99px;background:linear-gradient(90deg,#818cf8,#4f46e5);display:block}.hdBar b{font-size:13px}
 @media (max-width:900px){.hdGrid{grid-template-columns:1fr}.hdKpi{grid-template-columns:repeat(3,1fr)}.hdHero{padding:14px}.hdBig{min-width:0;flex:1}}
+
+/* ---- หัวหน้า: โหมดดูอย่างเดียว ---- */
+html.ro #atList [data-s],html.ro #atList [data-secall],html.ro #atAllIn,html.ro #atClear,html.ro [data-edit],html.ro [data-del],html.ro [data-ok],html.ro [data-no],html.ro #okAll,html.ro [data-cxok],html.ro [data-cxno],html.ro [data-cxreq],html.ro [data-rm],html.ro [data-drm],html.ro [data-bdel],html.ro [data-pwreset],html.ro [data-dreset],html.ro [data-qapply],html.ro [data-soff],html.ro #bAdd,html.ro #grpBtns button,html.ro #topPanel button,html.ro [data-t="rec"],html.ro #tabs [data-g="add"]{display:none!important}
+html.ro #roleSeg,html.ro .noro{display:none!important}.onlyro{display:none}html.ro .onlyro{display:inline}
+html.ro #atList input,html.ro #staff [data-f],html.ro #staff textarea,html.ro #topPanel input,html.ro #dTable input,html.ro #dTable select{pointer-events:none;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 @media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&icon_names=add,alarm,apartment,assignment,auto_awesome,badge,bar_chart,bug_report,calendar_month,cancel,chat,check_circle,cloud,computer,delete,description,donut_large,download,edit,folder,group,help,home,inventory_2,key,lightbulb,link,lock,mail,menu_book,person,person_off,print,save,schedule,search,settings,shield_person,smartphone,sync,track_changes,trending_up,undo,upload,visibility,warning,wifi,work,workspace_premium&display=block">
@@ -1241,7 +1246,7 @@ html[data-device=desktop] #home.on.hdm{display:block!important;height:auto!impor
  <details class="panel adminonly fold" id="foldTop"><summary>👑 ผู้บังคับบัญชาสูงสุด และ 🏢 กลุ่มงาน <span class="muted" style="font-weight:400">(กดเพื่อเปิด/ปิด)</span></summary><div class="panel adminonly" id="topPanel" style="box-shadow:none;border:0;margin:0"><div class="bd" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 14px"><b style="white-space:nowrap">👑 ผู้บังคับบัญชาสูงสุด</b><span class="muted" style="white-space:nowrap">(ผู้อนุญาต · ทุกกลุ่ม)</span>
   <input id="topName" list="topList" placeholder="ชื่อ-สกุล" style="flex:1 1 200px"><input id="topPos" placeholder="ตำแหน่ง" style="flex:1 1 200px"><datalist id="topList"></datalist><span class="muted" id="topNote"></span></div></div>
  <div class="panel adminonly" id="grpPanel" style="box-shadow:none;border:0;margin:0"><h3><span id="grpTitle">กลุ่มงาน</span><span id="grpBtns"></span></h3><div id="dTable"></div></div></details>
- <div class="panel"><h3><span id="stTitle">เจ้าหน้าที่</span><span class="muted" style="font-weight:400">แก้ไขในตารางได้ ระบบบันทึกโดยอัตโนมัติ</span></h3><div class="tw" id="bStaff" data-cardify></div></div>
+ <div class="panel"><h3><span id="stTitle">เจ้าหน้าที่</span><span class="muted noro" style="font-weight:400">แก้ไขในตารางได้ ระบบบันทึกโดยอัตโนมัติ</span><span class="muted onlyro" style="font-weight:400">ดูได้อย่างเดียว</span></h3><div class="tw" id="bStaff" data-cardify></div></div>
  <details class="panel adminonly" id="qDefPanel"><summary style="padding:10px 12px;cursor:pointer;font-weight:600">⚙️ โควต้าวันลาเริ่มต้นตามประเภทเจ้าหน้าที่</summary><div class="tw" id="qDef" data-cardify></div></details>
 </section>
 <!-- วันหยุด -->
@@ -1395,7 +1400,7 @@ async function flush(key){
     else toast('บันทึกข้อมูลไม่สำเร็จ'+(e&&e.code==='quota_exceeded'?' (พื้นที่เต็ม)':e&&e.code==='invalid_argument'?' (ไม่มีสิทธิ์เขียน)':''),true);
   }finally{inflight[key]=false;if(key in pending)flush(key)}
 }
-function cfgSet(k,obj){const v=JSON.parse(JSON.stringify(obj));qWrite('cfg:'+k,async()=>{if(store.cloud)await store.db.doc('cfg/'+k).set(v);else lsSet('cfg:'+k,v)})}
+function cfgSet(k,obj){if(RO()&&k!=='depts')return roBlock();const v=JSON.parse(JSON.stringify(obj));qWrite('cfg:'+k,async()=>{if(store.cloud)await store.db.doc('cfg/'+k).set(v);else lsSet('cfg:'+k,v)})}
 const saveSet=()=>cfgSet('settings',S.settings);
 const saveStaff=()=>cfgSet('staff',{items:S.staff});
 const saveHol=()=>cfgSet('holidays',{items:S.holidays});
@@ -1437,13 +1442,14 @@ async function resetToDirectory(){
 }
 const topOf=st=>{const d=deptOf(st);return d&&(d.headName||d.headPos)?{name:d.headName||'',pos:d.headPos||''}:null};
 const supOf=st=>{const d=deptOf(st);if(d)return{name:d.supName||'',pos:d.supPos||''};return st&&st.supName?{name:st.supName,pos:st.supPos||''}:{name:'',pos:''}};
-function putLeave(rec){
+const RO=()=>role==='head',roBlock=()=>toast('หัวหน้าดูข้อมูลได้อย่างเดียว — แก้ไขได้เฉพาะข้อมูลส่วนตัว (รหัสผ่าน/ลายเซ็น)',true);
+function putLeave(rec){if(RO())return roBlock();
   rec=JSON.parse(JSON.stringify(rec));
   delete histCache[rec.fy];
   const i=LV.findIndex(l=>l.id===rec.id);if(i>=0)LV[i]=rec;else LV.push(rec);sortLV();
   if(store.cloud)qWrite('L:'+rec.id,()=>store.db.doc('leaves/'+rec.id).set(rec));else lsSet('leaves',LV);
 }
-function removeLeave(id){
+function removeLeave(id){if(RO())return roBlock();
   const o=findLeave(id);if(o)delete histCache[o.fy];
   LV=LV.filter(l=>l.id!==id);
   if(store.cloud)qWrite('L:'+id,()=>store.db.doc('leaves/'+id).delete());else lsSet('leaves',LV);
@@ -1707,7 +1713,7 @@ function setPbar(t){const P=PAGES[t]||['','',0],b=$('#pbar');$('#pTitle').textCo
 const canTab=t=>{const a=ACC[t]||'mgr';return a==='all'||(a==='mgr'&&isMgr())||(a==='admin'&&role==='admin')};
 const grpOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===t));
 let curT='rec';const lastInG={};
-function showTab(t){if(t==='pend'&&!isMgr())t='all';if(!canTab(t))t=isMgr()?(canTab('home')?'home':'all'):'rec';curT=t;
+function showTab(t){if(t==='pend'&&!isMgr())t='all';if(RO()&&t==='rec')t='home';document.documentElement.classList.toggle('ro',RO());if(!canTab(t))t=isMgr()?(canTab('home')?'home':'all'):'rec';curT=t;
   const g=grpOf(t);if(g&&isMgr())lastInG[g]=t;
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t||(!!g&&x.dataset.g===g)));
   const sub=g?GROUPS[g].filter(x=>canTab(x[0])):[];const sn=$('#subnav');sn.className=sub.length>1?'show':'';sn.innerHTML=sub.length>1?sub.map(([k,l])=>`<button data-t="${k}" class="${k===t?'on':''}">${l}${k==='pend'?`<span class="pcnt">${pendCount()||''}</span>`:''}</button>`).join(''):'';
@@ -2770,7 +2776,7 @@ function attReady(fn){if(!atLoaded||(store.cloud&&Date.now()-atLoaded>60000)){lo
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 /* ----- บันทึกรายวัน ----- */
-function setAtt(st,patch,later){const k=ATD+'_'+dkOf(st),doc=AT[k]||{key:k,date:ATD,dept:dkOf(st),rows:{}};
+function setAtt(st,patch,later){if(RO())return roBlock();const k=ATD+'_'+dkOf(st),doc=AT[k]||{key:k,date:ATD,dept:dkOf(st),rows:{}};
   const cur=doc.rows[st.id]||{},row={...cur,...patch};Object.keys(row).forEach(x=>{if(!row[x])delete row[x]});
   if(row.s)doc.rows[st.id]=row;else delete doc.rows[st.id];
   doc.by=role==='admin'?'ผู้ดูแลระบบ':(myDept()||{}).name||'';doc.ts=Date.now();
@@ -3350,6 +3356,11 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',sta
 try{document.getElementById('mySigBtn').onclick=()=>manageSig()}catch(e){}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lgpick]');if(!b)return;lgPick=b.dataset.lgpick;doLogin()});
+
+/* หัวหน้า: ดูได้อย่างเดียว */
+(function(){const SEL='#atList [data-s],#atList [data-secall],#atAllIn,#atClear,[data-edit],[data-del],[data-ok],[data-no],#okAll,[data-cxok],[data-cxno],[data-cxreq],[data-rm],[data-drm],[data-bdel],[data-pwreset],[data-dreset],[data-qapply],[data-soff],[data-rcar],#bAdd,#grpBtns button,#topPanel button';
+document.addEventListener('click',e=>{if(!RO())return;const t=e.target.closest(SEL);if(t){e.stopPropagation();e.preventDefault();roBlock()}},true);
+document.addEventListener('focusin',e=>{if(!RO())return;const t=e.target.closest('#atList input,#atList textarea,#staff [data-f],#staff textarea,#topPanel input,#dTable input,#dTable select');if(t){t.blur();roBlock()}},true)})();
 </script>
 </body>
 </html>
