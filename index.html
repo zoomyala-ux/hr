@@ -2453,7 +2453,7 @@ function formHTML(l,F){
   <div style="margin-top:4px">เรียน&nbsp;&nbsp;&nbsp;${esc(F.to||(TP&&TP.pos)||'')}</div>
   <div style="margin-top:6px">${body}</div>
   <div class="sig" style="margin:16px 0 0 50%">(ลงชื่อ) ${sgSpot(W.req,46)}<br>( ${esc(V.ชื่อ)} )<br>ตำแหน่ง ${pz(V.ตำแหน่ง,44)}</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:14px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:32px">
    <div><div class="c" style="text-decoration:underline;font-weight:700">สถิติการลาในปีงบประมาณนี้</div>
     <table style="margin-top:6px"><tr><th>ลามาแล้ว</th><th>ลาครั้งนี้</th><th>รวมเป็น</th></tr><tr><td>${F.showStats?fmt(b):''}</td><td>${F.showStats?fmt(n):''}</td><td>${F.showStats?fmt(b+n):''}</td></tr></table>
     ${F.showChecker?`<div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้ตรวจสอบ</div><div style="padding-left:1.2em">( ${F.checkerName?esc(F.checkerName):dots(44)} )</div><div>ตำแหน่ง ${F.checkerPos?esc(F.checkerPos):dots(46)}</div><div style="padding-left:2.6em">${dd3()}</div>`:''}</div>
