@@ -3254,7 +3254,7 @@ function myStep(l){if(!l||l.status!=='pending'||!store.sheet)return'';const w=l.
   if(role==='head'){const md=myDept();if(!md||norm(md.supName)===n.nm)return'';if(!deptAll(md))return n.grp===md.id&&!w.grp?'grp':'';return(!n.grp||w.grp)&&!w.ofc?'ofc':''}
   if(role==='admin')return n.grp&&!w.grp?'grp':!w.ofc?'ofc':'';return''}
 function wfChips(l){if(!store.sheet||!l||(l.status!=='pending'&&!l.wf))return'';const w=l.wf||{},n=wfNeedC(l),S2=['req',...(n.grp||w.grp?['grp']:[]),'ofc'];
-  return`<div class="wfc">${S2.map(k=>{const r=w[k],c=!r?(l.status==='pending'?'wait':'skip'):r.ok?'ok':'no';return`<span class="wf ${c}" title="${r?esc((r.paper?'อนุมัติตามกระดาษที่ลงนามแล้ว · บันทึกโดย ':'ลงนามเองในระบบ · ')+(r.by||'')+' · '+new Date(r.at).toLocaleString('th-TH')+(r.note?' · '+r.note:'')):'ยังไม่ลงนาม'}">${r?(r.ok?'✓':'✕'):'○'} ${WFN[k]}${r&&r.paper?' · แอดมินบันทึกแทน':''}</span>`}).join('<span class="wfa">›</span>')}</div>`}
+  return`<div class="wfc">${S2.map(k=>{const r=w[k],c=!r?(l.status==='pending'?'wait':'skip'):r.ok?'ok':'no';return`<span class="wf ${c}" title="${r?esc((r.paper?'อนุมัติตามกระดาษที่ลงนามแล้ว · บันทึกโดย ':r.blank?'เว้นช่องลายเซ็นไว้ เซ็นเองบนกระดาษ · ':'ลงนามเองในระบบ · ')+(r.by||'')+' · '+new Date(r.at).toLocaleString('th-TH')+(r.note?' · '+r.note:'')):'ยังไม่ลงนาม'}">${r?(r.ok?'✓':'✕'):'○'} ${WFN[k]}${r&&r.paper?' · แอดมินบันทึกแทน':r&&r.blank?' · เซ็นบนกระดาษ':''}</span>`}).join('<span class="wfa">›</span>')}</div>`}
 const sgBtn=l=>{const s=myStep(l);if(!s)return'';const t=role==='admin'?'บันทึกแทน':s==='req'?'ลงนามใบลา':s==='grp'?'ลงนามความเห็น':'ลงนามอนุญาต';return`<button class="btn sm${role==='admin'?' sec':''}" data-sg="${l.id}" data-st="${s}">✍️ ${t}</button> `};
 async function sigFetch(keys){keys=[...new Set(keys.filter(k=>k&&!(k in SIGC)))];if(!keys.length||!store.sheet)return;try{const R=await store.db.call({sigs:keys});Object.assign(SIGC,R.sigs||{});keys.forEach(k=>{if(!(k in SIGC))SIGC[k]=''})}catch(e){}}
 async function loadSigs(l){const w=(l&&l.wf)||{};await sigFetch(['req','grp','ofc'].map(k=>w[k]&&w[k].s))}
@@ -3264,7 +3264,7 @@ const sgDate=w=>{if(!w)return null;const d=iso(new Date(w.at+7*36e5)).split('-')
 function sigPad(o){return new Promise(res=>{const m=document.createElement('div');m.className='sgm';
   m.innerHTML=`<div class="sgBox"><h3>${o.title}</h3>${o.info?`<div class="sgInfo">${o.info}</div>`:''}
    ${o.acts?`<div class="sgActs"><label><input type="radio" name="sgA" value="ok" checked> ${o.acts[0]}</label><label><input type="radio" name="sgA" value="no"> ${o.acts[1]}</label></div><input id="sgNote" placeholder="${o.notePh||'ความเห็นเพิ่มเติม (ถ้ามี)'}" maxlength="300">`:''}
-   ${o.paper?'':`<div class="seg sgSeg"><button data-m="saved">ลายเซ็นที่บันทึกไว้</button><button data-m="draw">เซ็นใหม่</button>${o.upload?'<button data-m="up">อัปโหลดรูป</button>':''}</div>
+   ${o.paper?'':`<div class="seg sgSeg"><button data-m="saved">ลายเซ็นที่บันทึกไว้</button><button data-m="draw">เซ็นใหม่</button>${o.upload?'<button data-m="up">อัปโหลดรูป</button>':''}${o.blankOpt?'<button data-m="blank">ปล่อยว่าง เซ็นเอง</button>':''}</div>
    <div class="sgArea"><div class="sgSaved"></div><canvas></canvas><div class="sgHint">เซ็นชื่อในกรอบด้วยนิ้วหรือเมาส์ <button class="btn sec sm sgClr">ล้าง</button></div>
    <input type="file" accept="image/*" class="sgFile" style="display:none"></div>
    ${o.keepOpt?'<label class="sgKeep"><input type="checkbox" checked> บันทึกเป็นลายเซ็นประจำตัว (ใช้ครั้งต่อไปได้ทันที)</label>':''}`}
@@ -3279,11 +3279,12 @@ function sigPad(o){return new Promise(res=>{const m=document.createElement('div'
     const up=()=>{if(dn&&pts.length<3&&pts.length){const[a]=pts;c.beginPath();c.arc(a[0],a[1],1.6,0,7);c.fillStyle='#0b1f6b';c.fill()}dn=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
     q('.sgClr').onclick=()=>{c.clearRect(0,0,W,H);ink=false;upImg=''};
     q('.sgFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{upImg=await sigFromPhoto(f);setMode('up')}catch(er){toast('อ่านรูปไม่ได้',true)}};
-    const setMode=k=>{mode=k;m.querySelectorAll('.sgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===k));q('.sgSaved').style.display=k==='draw'?'none':'';if(q('.sgKeep'))q('.sgKeep').style.display=k==='saved'?'none':'';cv.style.display=k==='draw'?'':'none';q('.sgHint').style.display=k==='draw'?'':'none';
-      q('.sgSaved').innerHTML=k==='saved'?(o.saved?`<img src="${o.saved}">`:'<div class="muted">ยังไม่มีลายเซ็นที่บันทึกไว้ — เลือก “เซ็นใหม่”</div>'):k==='up'?(upImg?`<img src="${upImg}">`:'<div class="muted">เลือกรูปลายเซ็น (เซ็นบนกระดาษขาวแล้วถ่ายรูป) — ระบบจะลบพื้นหลังให้</div>'):'';if(k==='up'&&!upImg)q('.sgFile').click()};
+    const setMode=k=>{mode=k;m.querySelectorAll('.sgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===k));q('.sgSaved').style.display=k==='draw'?'none':'';if(q('.sgKeep'))q('.sgKeep').style.display=k==='saved'||k==='blank'?'none':'';cv.style.display=k==='draw'?'':'none';q('.sgHint').style.display=k==='draw'?'':'none';
+      q('.sgYes').textContent=k==='blank'?'ยืนยัน':(o.okText||'ลงนาม');q('.sgSaved').innerHTML=k==='blank'?'<div class="muted" style="padding:18px 8px;line-height:1.6">ระบบจะส่งใบลาโดย<b>เว้นช่องลายเซ็นผู้ยื่นใบลาว่างไว้</b><br>พิมพ์ใบลาแล้วเซ็นชื่อด้วยปากกาเอง</div>':k==='saved'?(o.saved?`<img src="${o.saved}">`:'<div class="muted">ยังไม่มีลายเซ็นที่บันทึกไว้ — เลือก “เซ็นใหม่”</div>'):k==='up'?(upImg?`<img src="${upImg}">`:'<div class="muted">เลือกรูปลายเซ็น (เซ็นบนกระดาษขาวแล้วถ่ายรูป) — ระบบจะลบพื้นหลังให้</div>'):'';if(k==='up'&&!upImg)q('.sgFile').click()};
     m.querySelectorAll('.sgSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));setMode(o.saved&&!o.forceDraw?'saved':'draw');}
   q('.sgYes').onclick=()=>{const r={act:(m.querySelector('input[name=sgA]:checked')||{}).value||'ok',note:q('#sgNote')?norm(q('#sgNote').value):''};
     if(o.paper)return done(r);
+    if(mode==='blank'){r.blank=1;return done(r)}
     if(mode==='saved'){if(!o.saved)return toast('ยังไม่มีลายเซ็นที่บันทึกไว้',true);r.saved=1}
     else if(mode==='up'){if(!upImg)return toast('ยังไม่ได้เลือกรูปลายเซ็น',true);r.img=upImg;r.keep=!!(q('.sgKeep input')||{}).checked}
     else{if(!ink)return toast('กรุณาเซ็นชื่อในกรอบก่อน',true);r.img=trimSig(cv);r.keep=!!(q('.sgKeep input')||{}).checked}
@@ -3307,12 +3308,12 @@ const ownKey=(l,step)=>step==='req'?'u:staff:'+l.staffId:step==='grp'?'u:head:'+
 async function signLeave(l,step){if(!store.sheet)return;l=findLeave(l.id)||l;const info=`<b>${esc(staffName(l))}</b> · ${esc(l.type)} ${thD(l.start)}${l.end&&l.end!==l.start?' – '+thD(l.end):''} (${fmt(l.days)} วัน)${l.note?`<br><span class="muted">${esc(l.note)}</span>`:''}${wfChips(l)}`;
   const paper=role==='admin',acts=step==='grp'?['เห็นควรอนุญาต','ไม่เห็นควรอนุญาต']:step==='ofc'?['อนุญาต','ไม่อนุญาต']:null;
   let own='';if(paper){const k=ownKey(l,step);await sigFetch([k]);own=SIGC[k]||''}
-  const r=await sigPad({title:paper?`แอดมินบันทึกแทน: ${WFN[step]}`:step==='req'?'ลงนามผู้ยื่นใบลา':`ลงนาม${step==='grp'?'ความเห็น':'อนุญาต'} — ${WFN[step]}`,info:paper?info+`<div class="sgOwn">${own?`<div class="muted">ใช้ลายเซ็นที่${WFN[step]}บันทึกไว้ในระบบ (แอดมินเซ็นแทนไม่ได้)</div><img src="${own}">`:`<div class="muted">⚠️ ${WFN[step]}ยังไม่ได้บันทึกลายเซ็นไว้ — ใบลาจะไม่มีภาพลายเซ็นในขั้นนี้ ระบบจะบันทึกว่า “แอดมินอนุมัติตามกระดาษ”</div>`}<div class="muted" style="margin-top:6px">ยืนยันเฉพาะกรณีที่ผู้มีอำนาจลงนามในกระดาษแล้วเท่านั้น</div></div>`:info,okText:paper?'บันทึก':undefined,acts,paper,saved:paper?'':await mySig(),keepOpt:!paper,upload:!paper,notePh:step==='grp'?'ความเห็น (ถ้ามี)':'หมายเหตุ (ถ้ามี)'});
+  const r=await sigPad({title:paper?`แอดมินบันทึกแทน: ${WFN[step]}`:step==='req'?'ลงนามผู้ยื่นใบลา':`ลงนาม${step==='grp'?'ความเห็น':'อนุญาต'} — ${WFN[step]}`,info:paper?info+`<div class="sgOwn">${own?`<div class="muted">ใช้ลายเซ็นที่${WFN[step]}บันทึกไว้ในระบบ (แอดมินเซ็นแทนไม่ได้)</div><img src="${own}">`:`<div class="muted">⚠️ ${WFN[step]}ยังไม่ได้บันทึกลายเซ็นไว้ — ใบลาจะไม่มีภาพลายเซ็นในขั้นนี้ ระบบจะบันทึกว่า “แอดมินอนุมัติตามกระดาษ”</div>`}<div class="muted" style="margin-top:6px">ยืนยันเฉพาะกรณีที่ผู้มีอำนาจลงนามในกระดาษแล้วเท่านั้น</div></div>`:info,okText:paper?'บันทึก':undefined,acts,paper,saved:paper?'':await mySig(),keepOpt:!paper,upload:!paper,blankOpt:step==='req'&&!paper,notePh:step==='grp'?'ความเห็น (ถ้ามี)':'หมายเหตุ (ถ้ามี)'});
   if(!r)return step==='req'?toast('ยังไม่ได้ลงนาม — ลงนามภายหลังได้ที่ปุ่ม “ลงนามใบลา”'):0;
   if(r.act==='no'&&!r.note&&step!=='req'){const x=await ask('เหตุผลที่ไม่อนุญาต:','text');if(x===false)return;r.note=x||''}
   toast('กำลังบันทึกการลงนาม…');await store.db.flush();
   const R=await store.db.call({sign:{id:l.id,step,...r}});if(R.err)return toast(SGERR[R.err]||('ลงนามไม่สำเร็จ: '+R.err),true);
-  if(r.img&&r.keep)SIGC.me=r.img;toast(step==='ofc'&&r.act!=='no'?'ลงนามอนุญาตแล้ว — ใบลาอนุมัติเรียบร้อย':r.act==='no'?'บันทึกว่าไม่อนุญาตแล้ว':'ลงนามแล้ว');renderAll()}
+  if(r.img&&r.keep)SIGC.me=r.img;toast(r.blank?'ส่งใบลาแล้ว — เว้นช่องลายเซ็นไว้ให้เซ็นเองบนกระดาษ':step==='ofc'&&r.act!=='no'?'ลงนามอนุญาตแล้ว — ใบลาอนุมัติเรียบร้อย':r.act==='no'?'บันทึกว่าไม่อนุญาตแล้ว':'ลงนามแล้ว');renderAll()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(!b)return;const l=findLeave(b.dataset.sg);if(l)signLeave(l,b.dataset.st)});
 
 /* ---------- หน้าหลักของผู้บังคับบัญชา (หัวหน้ากลุ่ม / หัวหน้าสำนักงาน) ---------- */
