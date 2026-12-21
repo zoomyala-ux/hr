@@ -1012,6 +1012,7 @@ html.ro #atList input,html.ro #staff [data-f],html.ro #staff textarea,html.ro #t
 .manTx ol,.manTx ul{padding-left:22px;margin:6px 0}
 @media (max-width:760px){.manBd{grid-template-columns:1fr;grid-template-rows:auto 1fr}.manToc{border-right:0;border-bottom:1px solid #f2f2f7;flex-direction:row;overflow-x:auto;white-space:nowrap}.manToc a{flex:none}.manBox{height:94vh}}
 @media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
+#fSgSeg{display:flex;gap:2px;background:#e5e5ea;border-radius:10px;padding:2px;width:100%}#fSgSeg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 6px;font:inherit;font-size:13.5px;cursor:pointer;color:#111;box-shadow:none}#fSgSeg button.on{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14);font-weight:600}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&icon_names=add,alarm,apartment,assignment,auto_awesome,badge,bar_chart,bug_report,calendar_month,cancel,chat,check_circle,cloud,computer,delete,description,donut_large,download,edit,folder,group,help,home,inventory_2,key,lightbulb,link,lock,mail,menu_book,person,person_off,print,save,schedule,search,settings,shield_person,smartphone,sync,track_changes,trending_up,undo,upload,visibility,warning,wifi,work,workspace_premium&display=block">
 </head>
@@ -1052,6 +1053,7 @@ html.ro #atList input,html.ro #staff [data-f],html.ro #staff textarea,html.ro #t
     <div class="row"><label>เหตุผลการลา</label><input id="fNote" placeholder="เช่น ป่วยเป็นไข้หวัด"></div>
     <div class="row" id="rSub" style="display:none"><label>ผู้ปฏิบัติหน้าที่แทน <span style="color:var(--red)">*</span></label><select id="fSub"><option value="">— เลือกผู้ปฏิบัติหน้าที่แทน —</option></select></div>
     <div class="row"><label>ติดต่อได้ที่ (ระหว่างลา)</label><input id="fContact" placeholder="ที่อยู่/เบอร์โทรระหว่างลา (ถ้าไม่กรอกใช้เบอร์โทร)"></div>
+    <div class="row"><label>ลายเซ็นหัวหน้า<br><span class="muted" style="font-weight:400">ชื่อ ตำแหน่ง ในใบลา</span></label><div id="fSgSeg"><button type="button" data-sm="" class="on">ป้อนอัตโนมัติ</button><button type="button" data-sm="blank">เว้นว่าง (ปั๊ม/เซ็นเอง)</button></div></div>
     <div class="row"><label>รวมการลาครั้งนี้</label><div><span class="big" id="fDays">0</span> <span id="fUnit">วัน</span> <span class="muted" id="fNo"></span></div></div>
     <div id="fMsg"></div>
     <div class="btns"><button class="btn" id="bSave">ตรวจสอบตัวอย่าง แล้วบันทึก →</button><button class="btn sec" id="bClear">ล้างฟอร์ม</button><button class="btn red" id="bDel" style="display:none">ลบรายการนี้</button></div>
@@ -1822,7 +1824,7 @@ function renderRec(){setMinDate();
 }
 function formVals(){
   const q=norm($('#fName').value),st=whoOf(q);
-  return{q,st,nm:st?st.name:'',key:st?st.id:'',pos:st?st.pos||'':'',dept:st?st.dept||'':'',tel:st?st.tel||'':'',type:$('#fType').value,start:$('#fStart').value,end:$('#fEnd').value,half:$('#fHalf').value,note:$('#fNote').value.trim(),sub:$('#fSub').value.trim(),contact:norm($('#fContact').value)};
+  return{q,st,nm:st?st.name:'',key:st?st.id:'',pos:st?st.pos||'':'',dept:st?st.dept||'':'',tel:st?st.tel||'':'',type:$('#fType').value,start:$('#fStart').value,end:$('#fEnd').value,half:$('#fHalf').value,note:$('#fNote').value.trim(),sub:$('#fSub').value.trim(),contact:norm($('#fContact').value),sgMode:($('#fSgSeg .on')||{dataset:{}}).dataset.sm||''};
 }
 function renderWho(v){
   const b=$('#fInfo');if(!v.q){b.innerHTML='';return}
@@ -1874,7 +1876,7 @@ function checkForm(){
   return{v,days,ok,msgs};
 }
 function draftRec(r){const v=r.v,t=T[v.type]||TYPES[0],old=editId&&findLeave(editId);
-  return{id:editId||uid(),staffId:v.st?v.st.id:'',nm:v.nm,pos:v.pos,dept:v.dept,tel:v.tel,type:v.type,start:v.start,end:t.late?v.start:(v.end&&v.end>=v.start?v.end:v.start),half:v.half,note:v.note,contact:v.contact,sub:v.type==='ลาพักผ่อน'?v.sub:'',days:r.days,fy:fyOf(v.start||todayISO()),
+  return{id:editId||uid(),staffId:v.st?v.st.id:'',nm:v.nm,pos:v.pos,dept:v.dept,tel:v.tel,type:v.type,start:v.start,end:t.late?v.start:(v.end&&v.end>=v.start?v.end:v.start),half:v.half,note:v.note,contact:v.contact,sgMode:v.sgMode,sub:v.type==='ลาพักผ่อน'?v.sub:'',days:r.days,fy:fyOf(v.start||todayISO()),
     status:role==='admin'?(old&&old.status==='rejected'?'pending':'approved'):'pending',by:role,ts:old&&old.ts||Date.now()}}
 
 /* ยืดเส้นประของค่าท้ายบรรทัดให้ชิดขอบขวา */
@@ -1937,9 +1939,10 @@ function updForm(){
 }
 let nameTimer;
 $('#fName').addEventListener('input',()=>{clearTimeout(nameTimer);nameTimer=setTimeout(()=>{const st=whoOf($('#fName').value);if(st)fillFromStaff(st);renderPerson();updForm()},250)});
-['fType','fEnd','fHalf','fSub'].forEach(id=>$('#'+id).addEventListener('change',updForm));let updT;['fNote','fContact'].forEach(id=>$('#'+id).addEventListener('input',()=>{clearTimeout(updT);updT=setTimeout(updForm,250)}));
+['fType','fEnd','fHalf','fSub'].forEach(id=>$('#'+id).addEventListener('change',updForm));$('#fSgSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-sm]');if(!b)return;setSgMode(b.dataset.sm);updForm()});let updT;['fNote','fContact'].forEach(id=>$('#'+id).addEventListener('input',()=>{clearTimeout(updT);updT=setTimeout(updForm,250)}));
 $('#fStart').addEventListener('change',()=>{if(!$('#fEnd').value||$('#fEnd').value<$('#fStart').value)$('#fEnd').value=$('#fStart').value;updForm()});
-function clearForm(keepPerson){editId=null;['fStart','fEnd','fNote','fContact'].forEach(i=>$('#'+i).value='');setSub('');$('#fHalf').value='';contactAuto=true;if(!keepPerson)$('#fName').value='';$('#bDel').style.display='none';$('#formPanel').classList.remove('editing');renderRec()}
+function setSgMode(m){document.querySelectorAll('#fSgSeg button').forEach(b=>b.classList.toggle('on',b.dataset.sm===(m||'')))}
+function clearForm(keepPerson){editId=null;setSgMode('');['fStart','fEnd','fNote','fContact'].forEach(i=>$('#'+i).value='');setSub('');$('#fHalf').value='';contactAuto=true;if(!keepPerson)$('#fName').value='';$('#bDel').style.display='none';$('#formPanel').classList.remove('editing');renderRec()}
 $('#bClear').onclick=()=>clearForm(isMgr()?false:true);
 $('#bSave').onclick=()=>{
   const r=checkForm();if(!r.ok){const m=r.msgs.find(x=>x[0]==='err')||r.msgs[0];if(m)toast(m[1],true);return}const v=r.v,t=T[v.type];
@@ -1966,7 +1969,7 @@ function editLeave(id){
   showTab('rec');editId=id;
   const st=staffById(l.staffId)||staffByName(l.nm);
   $('#fName').value=st?(isMgr()?st.name:st.code||st.name):l.nm||'';contactAuto=false;
-  $('#fType').value=l.type;$('#fStart').value=l.start;$('#fEnd').value=l.end||l.start;$('#fHalf').value=l.half||'';$('#fNote').value=l.note||'';$('#fContact').value=l.contact||'';setSub(l.sub||'');
+  $('#fType').value=l.type;$('#fStart').value=l.start;$('#fEnd').value=l.end||l.start;$('#fHalf').value=l.half||'';setSgMode(l.sgMode);$('#fNote').value=l.note||'';$('#fContact').value=l.contact||'';setSub(l.sub||'');
   $('#bDel').style.display='';$('#formPanel').classList.add('editing');renderRec();window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderPerson(){
@@ -2427,10 +2430,10 @@ function formHTML(l,F){
   const d=new Date(l.ts||Date.now()),ds=iso(new Date(d.getTime()+7*36e5)),[y,m,dd]=ds.split('-').map(Number);
   const body=tp.body.split('\n').filter(x=>x.trim()).map((x,i)=>`<p${i?' style="text-indent:0"':''}>${fillT(x,V)}</p>`).join('');
   const subSt=l.sub&&staffByName(l.sub);
-  const supName=SUP.name||F.sup1Name,supPos=SUP.name?SUP.pos:F.sup1Pos,topName=F.sup2Name||(TP&&TP.name)||'',topPos=F.sup2Pos||(TP&&TP.pos)||'';
-  const W=l.wf||{},wG=W.grp,wO=W.ofc,opTxt=wG?(wG.ok?'เห็นควรอนุญาต':'ไม่เห็นควรอนุญาต')+(wG.note?' '+wG.note:''):'';
-  const approve=`<div class="h" style="margin-top:12px">${esc(F.sup2Label)}</div><div>${cbx(!!(wO&&wO.ok))} อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cbx(!!(wO&&!wO.ok))} ไม่อนุญาต${wO&&wO.note?' '+esc(wO.note):''}</div>${sigFull(topName,topPos,'',wO)}`;
-  const opinion=`<div class="h">${esc(F.sup1Label)}</div><div class="ln">${esc(opTxt)}</div><div class="ln"></div>${sigFull(supName,supPos,'',wG)}`;
+  let supName=SUP.name||F.sup1Name,supPos=SUP.name?SUP.pos:F.sup1Pos,topName=F.sup2Name||(TP&&TP.name)||'',topPos=F.sup2Pos||(TP&&TP.pos)||'';if(l.sgMode==='blank')supName=supPos=topName=topPos='';
+  const BL=l.sgMode==='blank',W=l.wf||{},wG=W.grp,wO=W.ofc,sG=BL?null:wG,sO=BL?null:wO,opTxt=wG?(wG.ok?'เห็นควรอนุญาต':'ไม่เห็นควรอนุญาต')+(wG.note?' '+wG.note:''):'';
+  const approve=`<div class="h" style="margin-top:12px">${esc(F.sup2Label)}</div><div>${cbx(!!(wO&&wO.ok))} อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cbx(!!(wO&&!wO.ok))} ไม่อนุญาต${wO&&wO.note?' '+esc(wO.note):''}</div>${sigFull(topName,topPos,'',sO)}`;
+  const opinion=`<div class="h">${esc(F.sup1Label)}</div><div class="ln">${esc(opTxt)}</div><div class="ln"></div>${sigFull(supName,supPos,'',sG)}`;
   const me=`<div class="sig">ขอแสดงความนับถือ<br><br>(ลงชื่อ) ${sgSpot(W.req,46)}<br>( ${esc(V.ชื่อ)} )<br>ตำแหน่ง ${esc(V.ตำแหน่ง||dots(40))}${vacF?'':`<br>วันที่ <span class="dl">${dd}</span> เดือน <span class="dl">${ML[m-1]}</span> พ.ศ. <span class="dl">${y+543}</span>`}</div>`;
   const checker=F.showChecker?sigFull(F.checkerName,F.checkerPos,'ผู้ตรวจสอบ'):'';
   const head=`${F.logo?`<div class="c"><img src="${F.logo}" style="height:78px"></div>`:''}
@@ -2441,7 +2444,7 @@ function formHTML(l,F){
   <div>เรียน&nbsp;&nbsp;${esc(F.to||(TP&&TP.pos)||'')}</div>
   <div style="margin-top:6px">${body}</div>`;
   if(vacF){const b=V._used,n=+l.days||0,ci=`<span style="display:inline-block;width:.95em;height:.95em;border:1px solid #000;border-radius:50%;vertical-align:-2px;margin-right:6px"></span>`,
-    W=l.wf||{},wG=W.grp,wO=W.ofc,dd3=w=>{const d=sgDate(w);return d?`วันที่ <span class="dl">${d[2]}</span> / <span class="dl">${d[1]}</span> / <span class="dl">${d[0]+543}</span>`:`วันที่ ${dots(8)} / ${dots(8)} / ${dots(8)}`},sg=(nm,extra,w)=>`<div class="sig" style="margin-top:6px">(ลงชื่อ) ${sgSpot(w,40)}${extra?' '+extra:''}<br>( ${nm?esc(nm):dots(46)} )</div>`,cf=on=>on?`<span style="display:inline-block;width:.95em;height:.95em;border:1px solid #000;border-radius:50%;vertical-align:-2px;margin-right:6px;background:radial-gradient(#000 38%,transparent 42%)"></span>`:ci;
+    W=l.wf||{},wG=W.grp,wO=W.ofc,sG=l.sgMode==='blank'?null:wG,sO=l.sgMode==='blank'?null:wO,pz=(p,n)=>p?(p.length>28?`<span class="pos-s">${esc(p)}</span>`:esc(p)):dots(n),dd3=w=>{const d=sgDate(w);return d?`วันที่ <span class="dl">${d[2]}</span> / <span class="dl">${d[1]}</span> / <span class="dl">${d[0]+543}</span>`:`วันที่ ${dots(8)} / ${dots(8)} / ${dots(8)}`},sg=(nm,extra,w,ps)=>`<div class="sig" style="margin-top:6px">(ลงชื่อ) ${sgSpot(w,40)}${extra?' '+extra:''}<br>( ${nm?esc(nm):dots(46)} )<br>ตำแหน่ง ${pz(ps,44)}</div>`,cf=on=>on?`<span style="display:inline-block;width:.95em;height:.95em;border:1px solid #000;border-radius:50%;vertical-align:-2px;margin-right:6px;background:radial-gradient(#000 38%,transparent 42%)"></span>`:ci;
     return`<div class="lf" style="font-size:${((+F.fontSize||15)*1.4).toFixed(1)}px">${F.logo?`<div class="c"><img src="${F.logo}" style="height:78px"></div>`:''}
   <div class="c"><span style="display:inline-block;border:1px solid #000;padding:4px 34px;font-weight:700;font-size:1.3em">${esc(tp.title)}</span></div>
   <div class="r" style="margin-top:6px">(เขียนที่) <span class="dl">${esc(F.writtenAt)}</span></div>
@@ -2449,17 +2452,17 @@ function formHTML(l,F){
   <div style="margin-top:8px">เรื่อง&nbsp;&nbsp;&nbsp;ขอลาพักผ่อน</div>
   <div style="margin-top:4px">เรียน&nbsp;&nbsp;&nbsp;${esc(F.to||(TP&&TP.pos)||'')}</div>
   <div style="margin-top:6px">${body}</div>
-  <div style="margin:16px 0 0 50%;text-align:center">(ลงชื่อ) ${sgSpot(W.req,46)}<br>( ${esc(V.ชื่อ)} )</div>
+  <div class="sig" style="margin:16px 0 0 50%">(ลงชื่อ) ${sgSpot(W.req,46)}<br>( ${esc(V.ชื่อ)} )<br>ตำแหน่ง ${pz(V.ตำแหน่ง,44)}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:14px">
    <div><div class="c" style="text-decoration:underline;font-weight:700">สถิติการลาในปีงบประมาณนี้</div>
     <table style="margin-top:6px"><tr><th>ลามาแล้ว</th><th>ลาครั้งนี้</th><th>รวมเป็น</th></tr><tr><td>${F.showStats?fmt(b):''}</td><td>${F.showStats?fmt(n):''}</td><td>${F.showStats?fmt(b+n):''}</td></tr></table>
     ${F.showChecker?`<div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้ตรวจสอบ</div><div style="padding-left:1.2em">( ${F.checkerName?esc(F.checkerName):dots(44)} )</div><div>ตำแหน่ง ${F.checkerPos?esc(F.checkerPos):dots(46)}</div><div style="padding-left:2.6em">${dd3()}</div>`:''}</div>
-   <div><div class="c" style="text-decoration:underline;font-weight:700">${esc(F.sup1Label)}</div><div class="ln" style="margin-top:12px">${wG?esc((wG.ok?'เห็นควรอนุญาต':'ไม่เห็นควรอนุญาต')+(wG.note?' '+wG.note:'')):''}</div>${sg(supName,'',wG)}<div class="c">${dd3(wG)}</div></div>
+   <div><div class="c" style="text-decoration:underline;font-weight:700">${esc(F.sup1Label)}</div><div class="ln" style="margin-top:12px">${wG?esc((wG.ok?'เห็นควรอนุญาต':'ไม่เห็นควรอนุญาต')+(wG.note?' '+wG.note:'')):''}</div>${sg(supName,'',sG,supPos)}<div class="c">${dd3(sG)}</div></div>
    <div style="margin-top:18px"><div style="text-indent:2.4em">ในระหว่างที่ข้าพเจ้าลาพักผ่อน</div><div>ขอมอบหมายงานในหน้าที่ให้แก่</div>
     <div>${l.sub?`<span class="dl">${esc(l.sub)}</span>`:'<span class="de" style="min-width:240px"></span>'}</div>
     <div style="white-space:nowrap">ตำแหน่ง ${subSt&&subSt.pos?`<span class="dl"${subSt.pos.length>26?' style="font-size:.86em"':''}>${esc(subSt.pos)}</span>`:'<span class="de" style="min-width:130px"></span>'} ปฏิบัติหน้าที่แทน</div>
     <div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้มอบ</div><div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(38)} ผู้รับมอบ</div></div>
-   <div style="margin-top:18px"><div>${esc(F.sup2Label)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cf(wO&&wO.ok)}อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cf(wO&&!wO.ok)}ไม่อนุญาต</div><div class="ln" style="margin-top:14px">${wO&&wO.note?esc(wO.note):''}</div>${sg(topName,'',wO)}<div class="c">${dd3(wO)}</div></div>
+   <div style="margin-top:18px"><div>${esc(F.sup2Label)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cf(wO&&wO.ok)}อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cf(wO&&!wO.ok)}ไม่อนุญาต</div><div class="ln" style="margin-top:14px">${wO&&wO.note?esc(wO.note):''}</div>${sg(topName,'',sO,topPos)}<div class="c">${dd3(sO)}</div></div>
   </div></div>`}
   return`<div class="lf" style="font-size:${((+F.fontSize||15)*1.4).toFixed(1)}px">${head}
   <div style="margin-left:45%">${me}</div>
