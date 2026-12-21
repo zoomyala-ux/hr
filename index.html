@@ -2456,12 +2456,12 @@ function formHTML(l,F){
   <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:32px">
    <div><div class="c" style="text-decoration:underline;font-weight:700">สถิติการลาในปีงบประมาณนี้</div>
     <table style="margin-top:6px"><tr><th>ลามาแล้ว</th><th>ลาครั้งนี้</th><th>รวมเป็น</th></tr><tr><td>${F.showStats?fmt(b):''}</td><td>${F.showStats?fmt(n):''}</td><td>${F.showStats?fmt(b+n):''}</td></tr></table>
-    ${F.showChecker?`<div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้ตรวจสอบ</div><div style="padding-left:1.2em">( ${F.checkerName?esc(F.checkerName):dots(44)} )</div><div>ตำแหน่ง ${F.checkerPos?esc(F.checkerPos):dots(46)}</div><div style="padding-left:2.6em">${dd3()}</div>`:''}</div>
+    ${F.showChecker?`<div class="c" style="margin-top:12px"><div style="white-space:nowrap">(ลงชื่อ) ${dots(36)} ผู้ตรวจสอบ</div><div>( ${F.checkerName?esc(F.checkerName):dots(44)} )</div><div>ตำแหน่ง ${F.checkerPos?pz(F.checkerPos,44):dots(44)}</div><div>${dd3()}</div></div>`:''}</div>
    <div><div class="c" style="text-decoration:underline;font-weight:700">${esc(F.sup1Label)}</div><div class="ln" style="margin-top:12px">${wG?esc((wG.ok?'เห็นควรอนุญาต':'ไม่เห็นควรอนุญาต')+(wG.note?' '+wG.note:'')):''}</div>${sg(supName,'',sG,supPos)}<div class="c">${dd3(sG)}</div></div>
-   <div style="margin-top:18px"><div style="text-indent:2.4em">ในระหว่างที่ข้าพเจ้าลาพักผ่อน</div><div>ขอมอบหมายงานในหน้าที่ให้แก่</div>
+   <div style="margin-top:18px"><div class="c">ในระหว่างที่ข้าพเจ้าลาพักผ่อน</div><div class="c">ขอมอบหมายงานในหน้าที่ให้แก่</div>
     <div class="ln" style="text-align:center;height:auto;min-height:1.6em">${l.sub?esc(l.sub):''}</div>
-    <div style="white-space:nowrap">ตำแหน่ง ${subSt&&subSt.pos?`<span class="dl"${subSt.pos.length>26?' style="font-size:.86em"':''}>${esc(subSt.pos)}</span>`:'<span class="de" style="min-width:130px"></span>'} ปฏิบัติหน้าที่แทน</div>
-    <div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(40)} ผู้มอบ</div><div style="margin-top:10px;white-space:nowrap">(ลงชื่อ) ${dots(38)} ผู้รับมอบ</div></div>
+    <div class="c" style="white-space:nowrap">ตำแหน่ง ${subSt&&subSt.pos?`<span class="dl"${subSt.pos.length>26?' style="font-size:.86em"':''}>${esc(subSt.pos)}</span>`:'<span class="de" style="min-width:150px"></span>'} ปฏิบัติหน้าที่แทน</div>
+    <div class="c" style="margin-top:12px;white-space:nowrap">(ลงชื่อ) ${dots(36)} ผู้มอบ</div><div class="c" style="margin-top:12px;white-space:nowrap">(ลงชื่อ) ${dots(36)} ผู้รับมอบ</div></div>
    <div style="margin-top:18px"><div>${esc(F.sup2Label)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cf(wO&&wO.ok)}อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cf(wO&&!wO.ok)}ไม่อนุญาต</div><div class="ln" style="margin-top:14px">${wO&&wO.note?esc(wO.note):''}</div>${sg(topName,'',sO,topPos)}<div class="c">${dd3(sO)}</div></div>
   </div></div>`}
   return`<div class="lf" style="font-size:${((+F.fontSize||15)*1.4).toFixed(1)}px">${head}
