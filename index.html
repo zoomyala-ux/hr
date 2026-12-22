@@ -3537,6 +3537,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lgpick]');
 (function(){const SEL='#atList [data-s],#atList [data-secall],#atAllIn,#atClear,[data-edit],[data-del],[data-ok],[data-no],#okAll,[data-cxok],[data-cxno],[data-cxreq],[data-rm],[data-drm],[data-bdel],[data-pwreset],[data-dreset],[data-qapply],[data-soff],[data-rcar],#bAdd,#grpBtns button,#topPanel button';
 document.addEventListener('click',e=>{if(!RO())return;const t=e.target.closest(SEL);if(t){e.stopPropagation();e.preventDefault();roBlock()}},true);
 document.addEventListener('focusin',e=>{if(!RO())return;const t=e.target.closest('#atList input,#atList textarea,#staff [data-f],#staff textarea,#topPanel input,#dTable input,#dTable select');if(t){t.blur();roBlock()}},true)})();
+
+/* ช่องเลือกจากรายการ (datalist): เมื่อมีค่าอยู่แล้ว Chrome จะแสดงรายการว่าง — คลิกแล้วซ่อนค่าเดิมชั่วคราวให้เห็นรายการทั้งหมด ถ้าไม่เลือกอะไรจะคืนค่าเดิม */
+document.addEventListener('pointerdown',e=>{const i=e.target&&e.target.closest&&e.target.closest('input[list]');if(!i||!i.value||i.dataset.prev!==undefined||i.readOnly||i.disabled)return;i.dataset.prev=i.value;i.dataset.ph=i.placeholder;i.placeholder=i.value;i.value=''},true);
+document.addEventListener('focusout',e=>{const i=e.target;if(!i||!i.matches||!i.matches('input[list]')||i.dataset.prev===undefined)return;if(!i.value)i.value=i.dataset.prev;i.placeholder=i.dataset.ph||'';delete i.dataset.prev;delete i.dataset.ph},true);
+document.addEventListener('input',e=>{const i=e.target;if(i&&i.dataset&&i.dataset.prev!==undefined&&i.value){i.placeholder=i.dataset.ph||'';delete i.dataset.ph;delete i.dataset.prev}},true);
 </script>
 </body>
 </html>
