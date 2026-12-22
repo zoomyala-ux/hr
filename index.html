@@ -1024,7 +1024,7 @@ html.ro #atList input,html.ro #staff [data-f],html.ro #staff textarea,html.ro #t
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="badge" id="demoBadge" style="display:none;background:#f0b400;color:#000">ข้อมูลตัวอย่าง</span><button class="btn sm" id="fileBtn" style="display:none;background:#f0b400;color:#000"></button><span class="badge" id="devBadge" title="แตะเพื่อสลับรูปแบบหน้าจอ" style="cursor:pointer"></span><span class="badge" id="mode">กำลังเชื่อมต่อ…</span>
    <div class="seg" id="roleSeg" role="tablist" aria-label="เลือกส่วนที่ใช้งาน"><button data-r="staff" class="on">👤 ยื่นใบลา</button><button data-r="mgr" id="segMgr">🔐 เข้าสู่ระบบ</button></div></div>
 </header>
-<div id="adminBar"><span id="abText"></span><span><button class="btn sec sm adminonly" id="manBtn">📖 คู่มือ</button> <button class="btn sec sm" id="mySigBtn">✍️ ลายเซ็นของฉัน</button> <button class="btn sec sm" id="chgPw">🔑 เปลี่ยนรหัสผ่าน</button> <button class="btn sec sm" id="exitAdmin">ออกจากระบบ</button></span></div>
+<div id="adminBar"><span id="abText"></span><span><button class="btn sec sm" id="manBtn">📖 คู่มือ</button> <button class="btn sec sm" id="mySigBtn">✍️ ลายเซ็นของฉัน</button> <button class="btn sec sm" id="chgPw">🔑 เปลี่ยนรหัสผ่าน</button> <button class="btn sec sm" id="exitAdmin">ออกจากระบบ</button></span></div>
 <nav id="tabs">
   <button data-t="home" class="adm">🏠 หน้าหลัก</button>
   <button data-t="att" class="adm">🕘 บันทึกประจำวัน</button>
@@ -3370,6 +3370,49 @@ function renderHeadHome(){const el=$('#hdHome');if(!el)return;const md=myDept(),
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hdgo]');if(!b)return;if(b.dataset.hdgo==='sign'){const p=$('#hdSign');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}else showTab('pend')});
 
 /* ---------- คู่มือการใช้งาน (ผู้ดูแลระบบ) ---------- */
+const MAN_USER=[
+['u_login','เข้าสู่ระบบ',`<ol><li>เปิด <b>https://zoomyala-ux.github.io/hr/</b> จากคอมพิวเตอร์หรือมือถือ</li>
+<li>ช่องแรกพิมพ์ <b>เลข ID</b> (เช่น 0405) หรือ <b>เลขบัตรประชาชน 13 หลัก</b> · หัวหน้ากลุ่มใช้รหัสกลุ่มงาน (เช่น 0400) · ไม่ต้องเลือกบทบาท ระบบรู้เอง</li>
+<li>รหัสผ่านครั้งแรกคือ <b>เลขบัตรประชาชน</b> ระบบจะให้ตั้งรหัสใหม่ทันที (อย่างน้อย 6 ตัว)</li></ol>
+<ul><li>กรอกรหัสผิด 5 ครั้ง ระงับ 15 นาที · ไม่ได้ใช้งาน 30 นาที ออกจากระบบเอง</li>
+<li>ลืมรหัสผ่าน แจ้งผู้ดูแลระบบให้รีเซ็ต · เปลี่ยนรหัสเองได้ที่ปุ่ม <b>เปลี่ยนรหัสผ่าน</b> ด้านบน</li>
+<li>ใช้เครื่องส่วนกลาง กด <b>ออกจากระบบ</b> ทุกครั้ง</li></ul>`],
+['u_me','ข้อมูลของฉัน',`<ul><li>ด้านบนแสดงชื่อ ตำแหน่ง กลุ่มงาน และผู้บังคับบัญชาชั้นต้นของคุณ</li>
+<li>กด <b>แก้ไขข้อมูลของฉัน</b> เพื่อแก้เบอร์โทร ที่อยู่ติดต่อ และเลือกผู้ที่มอบหมายงานแทนได้ (ใช้ตอนลาพักผ่อน)</li>
+<li>ชื่อ ตำแหน่ง กลุ่มงาน เลขบัตร ไม่ถูกต้อง แจ้งผู้ดูแลระบบ</li>
+<li>ดูวันลาคงเหลือของรอบนี้ได้ในส่วนสรุปการลา</li></ul>`],
+['u_req','ยื่นใบลา',`<ol><li>เลือก <b>ประเภทการลา</b> วันเริ่ม–วันสิ้นสุด เต็มวัน/ครึ่งวัน และเหตุผล</li>
+<li><b>ลาพักผ่อน</b> ต้องเลือกผู้ปฏิบัติหน้าที่แทน</li>
+<li>ตรวจตัวอย่างใบลาที่จะพิมพ์ทางขวา แล้วกด <b>ส่งใบลา</b> (หรือ ส่งและพิมพ์)</li>
+<li>หน้าลงนามจะขึ้นทันที — ดูหัวข้อ “ลงนามใบลา”</li></ol>
+<ul><li>ลาย้อนหลังได้เฉพาะ <b>ลาป่วย</b> · ประเภทอื่นต้องยื่นก่อนวันลา ถ้าจำเป็นให้ผู้ดูแลระบบบันทึกให้</li>
+<li>ระบบนับวันทำการให้อัตโนมัติ (ไม่นับเสาร์–อาทิตย์และวันหยุดราชการ)</li></ul>`],
+['u_sign','ลงนามใบลา',`<p>หน้าลงนามมี 4 ทาง เลือกทางใดทางหนึ่ง แล้วกด ลงนาม/ยืนยัน</p>
+<ul><li><b>ลายเซ็นที่บันทึกไว้</b> — ใช้ลายเซ็นใน “ลายเซ็นของฉัน”</li>
+<li><b>เซ็นใหม่</b> — เซ็นด้วยนิ้วบนมือถือหรือเมาส์</li>
+<li><b>อัปโหลดรูป</b> — เซ็นบนกระดาษขาว ถ่ายรูปแล้วอัปโหลด ระบบลบพื้นหลังให้</li>
+<li><b>ปล่อยว่าง เซ็นเอง</b> — ช่องลงชื่อผู้ลาในใบลาจะเว้นว่าง ให้พิมพ์ใบลาแล้วเซ็นด้วยปากกา ใบลายังส่งต่อให้หัวหน้าตามปกติ</li></ul>
+<p>ถ้ายังไม่ลงนามตอนส่ง กดปุ่ม <b>ลงนามใบลา</b> ในประวัติการลาภายหลังได้</p>`],
+['u_track','ติดตามสถานะและพิมพ์ใบลา',`<ul><li>ใบลาผ่าน 3 ขั้น: ผู้ยื่นลงนาม › หัวหน้ากลุ่มให้ความเห็น › หัวหน้าสำนักงานอนุญาต</li>
+<li>ดูป้ายความคืบหน้าในประวัติการลา เช่น ✓ ผู้ยื่น › ○ หัวหน้ากลุ่ม › ○ หัวหน้าสำนักงาน</li>
+<li>🟠 <b>รออนุมัติ</b> → 🟢 <b>อนุมัติแล้ว</b> จึงนับเป็นวันลา · ถ้า “ไม่อนุมัติ” จะแสดงเหตุผล</li>
+<li>กดพิมพ์ (🖨) เพื่อพิมพ์ใบลาหรือบันทึกเป็น PDF — ใบลาที่พิมพ์ใช้เลขไทยตามแบบราชการ</li></ul>`],
+['u_edit','แก้ไข ลบ และขอยกเลิกวันลา',`<ul><li>ใบลาที่ <b>ยังรออนุมัติ</b> แก้ไขหรือลบเองได้ · ถ้าแก้วันลาหลังลงนาม ต้องลงนามใหม่</li>
+<li>ใบลาที่ <b>อนุมัติแล้ว</b> แก้เองไม่ได้ ถ้าไม่ได้ลาจริงหรือถูกเรียกกลับ กด <b>ขอยกเลิก</b> → เลือก ยกเลิกทั้งหมด หรือ ยกเลิกบางวัน → ใส่เหตุผล</li>
+<li>วันลาจะคืนเมื่อผู้ดูแลระบบอนุมัติคำขอ · ระหว่างรอ กด <b>ถอนคำขอ</b> ได้</li></ul>`],
+['u_mysig','ลายเซ็นของฉัน',`<ul><li>กดปุ่ม <b>ลายเซ็นของฉัน</b> ด้านบน แล้วเซ็นใหม่หรืออัปโหลดรูป → บันทึก</li>
+<li>ตั้งไว้ครั้งเดียว ใช้ลงนามใบลาได้เร็วขึ้นทุกครั้ง · เปลี่ยนหรือลบได้ทุกเมื่อ</li></ul>`],
+['u_head','สำหรับหัวหน้ากลุ่มงาน / หัวหน้าสำนักงาน',`<ul><li>หน้าหลักแสดงใบลาที่ <b>รอท่านลงนาม</b> — กดเพื่อเปิดหน้าลงนาม เลือก อนุญาต/ไม่อนุญาต (หัวหน้ากลุ่ม: เห็นควร/ไม่เห็นควร) ใส่ความเห็นได้</li>
+<li>ถ้าตั้ง “ลายเซ็นของฉัน” ไว้ กด <b>ลงนามทั้งหมด</b> เพื่อลงนามทุกใบในครั้งเดียว</li>
+<li>หัวหน้ากลุ่มเห็นข้อมูลเฉพาะกลุ่มของตน หัวหน้าสำนักงานเห็นทุกกลุ่ม · <b>ดูได้อย่างเดียว</b> แก้ไขได้เฉพาะรหัสผ่านและลายเซ็นของตนเอง</li>
+<li>ลงนามใบลาของตนเองไม่ได้ ใบลาของหัวหน้าจะไปที่ผู้บังคับบัญชาขั้นถัดไป</li>
+<li>ถ้าใช้ตรายางชื่อ–ตำแหน่ง แจ้งผู้ยื่นหรือผู้ดูแลระบบให้เลือก “เว้นว่าง ปั๊ม/เซ็น” ในใบลานั้น</li></ul>`],
+['u_faq','ปัญหาที่พบบ่อย',`<table><tr><th>อาการ</th><th>วิธีแก้</th></tr>
+<tr><td>เข้าระบบไม่ได้</td><td>ตรวจเลข ID/เลขบัตร · ลืมรหัส แจ้งผู้ดูแลระบบ · ถูกระงับ รอ 15 นาที</td></tr>
+<tr><td>เลือกวันย้อนหลังไม่ได้</td><td>ย้อนหลังได้เฉพาะลาป่วย ประเภทอื่นแจ้งผู้ดูแลระบบ</td></tr>
+<tr><td>ใบลาไม่มีลายเซ็นของฉัน</td><td>ยังไม่ได้ลงนาม หรือเลือก “ปล่อยว่าง เซ็นเอง” ไว้ — ลงนามด้วยปากกาบนกระดาษ</td></tr>
+<tr><td>ชื่อผู้บังคับบัญชาในใบลาไม่ถูก</td><td>แจ้งผู้ดูแลระบบให้ตรวจกลุ่มงานและผู้บังคับบัญชา</td></tr>
+<tr><td>หน้าเว็บไม่อัปเดต</td><td>กด Ctrl+F5 (มือถือ: ปิดแล้วเปิดเบราว์เซอร์ใหม่)</td></tr></table>`]];
 const MAN_ADMIN=[
 ['start','เริ่มต้นใช้งานครั้งแรก',`<p>ทำตามลำดับนี้ครั้งเดียวตอนเริ่มใช้ระบบ (ส่วนใหญ่ระบบจะเตือนที่หน้าหลักในกล่อง “รายการที่ควรดำเนินการ”)</p>
 <ol><li><b>ตั้งค่า / ข้อมูล → หน่วยงาน / ปีงบ / เกณฑ์</b> — ชื่อหน่วยงาน ปีงบประมาณ รอบครึ่งปี เวลาเข้างาน (ใช้ตัดสินว่า “สาย”) และเกณฑ์จำนวนครั้ง/วันลา</li>
@@ -3455,6 +3498,8 @@ const MAN_ADMIN=[
 <tr><td>ข้อมูลไม่ตรงกับเครื่องอื่น</td><td>รอสักครู่ ระบบซิงก์อัตโนมัติ หรือรีเฟรชหน้า</td></tr></table>`]];
 const MAN_MK={"login":[1280,720,[[53.9,40.0,29.1,6.7],[53.9,51.7,29.1,6.7],[53.9,65.6,29.1,6.9]]],"home":[1280,720,[[0.0,5.8,100.0,5.8],[65.5,6.7,5.2,4.0],[71.0,6.7,9.9,4.0],[0.9,29.7,13.3,7.6],[69.5,68.2,28.5,33.1]]],"att":[1280,720,[[12.4,24.2,14.8,4.4],[0.9,41.4,5.8,3.9],[69.8,24.0,16.5,4.4],[1.8,29.4,13.6,4.4],[0.9,54.6,98.1,4.6]]],"pend":[1280,720,[[15.4,43.8,12.4,6.3],[69.6,43.0,7.9,4.0],[77.8,43.0,4.3,4.0],[82.5,43.0,5.5,4.0],[92.9,43.0,5.6,4.0],[1.0,92.3,11.7,5.7]]],"paper":[616,477,[[4.2,23.4,91.6,4.4],[25.6,37.6,48.7,18.8],[5.0,69.5,2.1,2.7],[83.9,86.0,11.9,8.6]]],"all":[1280,720,[[14.4,30.0,18.4,4.4],[33.3,30.0,16.4,4.4],[73.0,30.0,13.2,4.4],[90.0,42.9,2.4,3.1],[92.5,42.9,2.4,3.1],[95.0,42.9,2.4,3.1]]],"rec":[432,672,[[34.3,2.7,61.1,4.9],[34.3,23.7,61.1,5.2],[34.3,29.8,61.1,5.2],[34.3,42.0,61.1,5.2],[34.3,70.5,61.1,5.9],[4.6,91.2,17.0,6.1]]],"mysig":[616,479,[[4.2,19.9,91.6,8.8],[4.2,29.9,91.6,53.2],[74.9,86.0,20.9,8.6]]],"arep":[1280,720,[[23.2,37.9,11.3,4.4],[35.0,37.9,10.2,4.4],[45.6,38.3,10.2,3.7]]],"sum":[1280,720,[[1.8,39.0,15.6,5.7],[54.5,39.0,5.0,5.7],[18.1,39.0,16.1,5.7]]],"staff":[1280,720,[[40.7,26.4,10.2,4.4],[21.8,26.4,18.4,4.4],[0.9,33.5,98.1,7.1],[2.0,43.2,15.9,3.5]]],"base":[1280,720,[[12.0,43.8,36.4,4.9],[12.0,49.4,36.4,4.6],[61.6,33.8,7.0,4.6]]],"exp":[1280,720,[[12.4,37.9,10.9,4.4],[2.0,52.9,20.7,5.7],[35.9,87.2,23.4,5.7]]],"headhome":[1280,720,[[0.9,47.4,59.8,51.0]]]};
 const MAN_FIG={
+u_mysig:[['mysig','end','หน้าต่าง “ลายเซ็นของฉัน”','@mysig',['เลือกวิธี: ลายเซ็นที่บันทึกไว้ / เซ็นใหม่ / อัปโหลดรูป','พื้นที่เซ็นด้วยนิ้วหรือเมาส์','บันทึกลายเซ็น']]],
+u_head:[['headhome','end','ตัวอย่างหน้าหลักของหัวหน้าสำนักงาน','',['ปุ่ม “รอท่านลงนาม” — กดเพื่อลงนามใบลาที่รอ']]],
 start:[['home','end','หน้าหลักของผู้ดูแลระบบ','home',['แถบเมนูหลัก','ปุ่ม 📖 คู่มือ (หน้านี้)','ลายเซ็นของฉัน','ตัวเลขสรุปของวัน — กดเพื่อดูรายชื่อ','รายการที่ควรดำเนินการ — กดปุ่มสีน้ำเงินท้ายรายการเพื่อไปแก้ทันที']],['base','end','ตั้งค่า / ข้อมูล → หน่วยงาน / ปีงบ / เกณฑ์','base',['รอบครึ่งปี','ปีงบประมาณ','เกณฑ์จำนวนครั้ง / วันลา / มาสาย']]],
 login:[['login','start','หน้าเข้าสู่ระบบ (ช่องเดียวทุกบทบาท)','',['ช่องแรก: เลข ID / เลขบัตรประชาชน / รหัสกลุ่มงาน / ชื่อผู้ใช้','รหัสผ่าน','เข้าสู่ระบบ — ระบบรู้บทบาทเอง']],['headhome','end','ตัวอย่างหน้าหลักของหัวหน้าสำนักงาน (ดูได้อย่างเดียว)','',['ปุ่ม “รอท่านลงนาม” — กดเพื่อลงนามใบลาที่รอ']]],
 att:[['att','end','บันทึกประจำวัน','att',['เลือกวันที่','ตัวเลขแต่ละสถานะ — กดเพื่อกรองรายชื่อ','บันทึก “มา” ให้ทุกคนที่ยังไม่บันทึก','นำเข้าจากเครื่องสแกน','แถวของแต่ละคน — กดวงกลมในช่องสถานะ']]],
@@ -3473,12 +3518,12 @@ function manFig([k,,cap,go,lab]){const d=MAN_MK[k];if(!d)return'';const [w,h,ms]
 function manSecHTML(k,h){let x=h;MAN_LK.forEach(([t,g])=>{x=x.split(`<b>${t}</b>`).join(`<a class="manGo" data-go="${g}"><b>${t}</b></a>`)});
   const f=MAN_FIG[k]||[];return f.filter(a=>a[1]==='start').map(manFig).join('')+x+f.filter(a=>a[1]!=='start').map(manFig).join('')}
 let manLast='';
-function openManual(at){document.querySelectorAll('.manM,#manBack').forEach(e=>e.remove());const m=document.createElement('div');m.className='manM';
-  const toc=MAN_ADMIN.map(([k,t],i)=>`<a data-mk="${k}">${i+1}. ${t}</a>`).join('');
+function openManual(at){const MAN=role==='admin'?MAN_ADMIN:MAN_USER,MT=role==='admin'?'คู่มือผู้ดูแลระบบ':'คู่มือการใช้งาน (ผู้ยื่นใบลา / หัวหน้า)';document.querySelectorAll('.manM,#manBack').forEach(e=>e.remove());const m=document.createElement('div');m.className='manM';
+  const toc=MAN.map(([k,t],i)=>`<a data-mk="${k}">${i+1}. ${t}</a>`).join('');
   const cover=`<div class="manSec" id="man_toc"><h3>สารบัญ</h3><p class="muted">กดหัวข้อเพื่ออ่าน · พิมพ์คำในช่องค้นหาด้านบนเพื่อหาเรื่องที่ต้องการ · ตัวเลขสีแดงในรูปตรงกับคำอธิบายใต้รูป · ลิงก์สีน้ำเงินพาไปหน้านั้นในระบบ</p>
-   <div class="manCards">${MAN_ADMIN.map(([k,t,h],i)=>{const n=(MAN_FIG[k]||[]).length,tx=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,70);return`<a class="manCard" data-mk="${k}"><b>${i+1}</b><span><span class="manCt">${t}</span><small>${esc(tx)}…</small>${n?`<small class="manPic">🖼 ${n} รูป</small>`:''}</span></a>`}).join('')}</div></div>`;
-  const body=()=>cover+MAN_ADMIN.map(([k,t,h],i)=>`<div class="manSec" id="man_${k}"><h3>${i+1}. ${t}</h3>${manSecHTML(k,h)}<a class="manUp" data-mk="toc">↑ กลับสารบัญ</a></div>`).join('')+'<p class="muted" style="margin-top:20px">ระบบบันทึกเวลาปฏิบัติราชการและการลา · สำนักงานจังหวัดยะลา</p>';
-  m.innerHTML=`<div class="manBox"><div class="manHd"><b>📖 คู่มือผู้ดูแลระบบ</b><input id="manQ" type="search" placeholder="🔍 ค้นหาในคู่มือ เช่น ลายเซ็น, สแกน, สำรอง"><span><button class="btn sec sm" id="manPr">🖨 พิมพ์</button> <button class="btn sm" id="manX">ปิด</button></span></div>
+   <div class="manCards">${MAN.map(([k,t,h],i)=>{const n=(MAN_FIG[k]||[]).length,tx=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,70);return`<a class="manCard" data-mk="${k}"><b>${i+1}</b><span><span class="manCt">${t}</span><small>${esc(tx)}…</small>${n?`<small class="manPic">🖼 ${n} รูป</small>`:''}</span></a>`}).join('')}</div></div>`;
+  const body=()=>cover+MAN.map(([k,t,h],i)=>`<div class="manSec" id="man_${k}"><h3>${i+1}. ${t}</h3>${manSecHTML(k,h)}<a class="manUp" data-mk="toc">↑ กลับสารบัญ</a></div>`).join('')+'<p class="muted" style="margin-top:20px">ระบบบันทึกเวลาปฏิบัติราชการและการลา · สำนักงานจังหวัดยะลา</p>';
+  m.innerHTML=`<div class="manBox"><div class="manHd"><b>📖 ${MT}</b><input id="manQ" type="search" placeholder="🔍 ค้นหาในคู่มือ เช่น ${role==='admin'?'ลายเซ็น, สแกน, สำรอง':'ลาพักผ่อน, ลงนาม, ยกเลิก'}"><span><button class="btn sec sm" id="manPr">🖨 พิมพ์</button> <button class="btn sm" id="manX">ปิด</button></span></div>
    <div class="manBd"><div class="manToc"><a data-mk="toc">☰ สารบัญ</a>${toc}</div><div class="manTx">${body()}</div></div></div>`;
   document.body.appendChild(m);const tx=m.querySelector('.manTx'),tc=m.querySelector('.manToc'),q=m.querySelector('#manQ');
   const go=k=>{const s=m.querySelector('#man_'+k);if(s)tx.scrollTop=s.offsetTop-tx.offsetTop-4};
@@ -3500,7 +3545,7 @@ function openManual(at){document.querySelectorAll('.manM,#manBack').forEach(e=>e
       if(n)res.push([s.id.slice(4),s.querySelector('h3').textContent,n,snip])});
     tc.innerHTML=`<div class="manRc">พบ ${res.length} หัวข้อ</div>`+(res.map(([k,t,n,sn])=>`<a data-mk="${k}" class="manR"><b>${esc(t)}</b> <small>(${n})</small><small>${esc(sn).split(esc(v)).join('<mark>'+esc(v)+'</mark>')}</small></a>`).join('')||'<div class="muted" style="padding:8px">ไม่พบคำนี้ ลองคำอื่น</div>')+`<a data-mk="toc" class="manR" id="manQc">✕ ล้างการค้นหา</a>`;
     tc.querySelector('#manQc').onclick=()=>{q.value='';q.oninput()};if(res[0])go(res[0][0])},180)};
-  m.querySelector('#manPr').onclick=()=>{const w=window.open('','_blank');if(!w)return toast('เบราว์เซอร์บล็อกหน้าต่างใหม่',true);w.document.write(`<html><head><meta charset="utf-8"><title>คู่มือผู้ดูแลระบบ</title><style>body{font-family:Sarabun,Tahoma,sans-serif;font-size:15px;line-height:1.6;max-width:820px;margin:20px auto;padding:0 16px}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}h3{margin-top:22px;border-bottom:2px solid #4f46e5;padding-bottom:4px}a{color:inherit;text-decoration:none}.manUp,.manGo:not(:has(b)),.manPic{display:none}.manCards{display:grid;grid-template-columns:1fr 1fr;gap:4px}.manCard small{display:none}.manCard b{margin-right:6px}${MAN_CSS}</style></head><body><h2>คู่มือการใช้งาน — ผู้ดูแลระบบ</h2>${body()}</body></html>`);w.document.close();setTimeout(()=>w.print(),1200)};
+  m.querySelector('#manPr').onclick=()=>{const w=window.open('','_blank');if(!w)return toast('เบราว์เซอร์บล็อกหน้าต่างใหม่',true);w.document.write(`<html><head><meta charset="utf-8"><title>${MT}</title><style>body{font-family:Sarabun,Tahoma,sans-serif;font-size:15px;line-height:1.6;max-width:820px;margin:20px auto;padding:0 16px}table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}h3{margin-top:22px;border-bottom:2px solid #4f46e5;padding-bottom:4px}a{color:inherit;text-decoration:none}.manUp,.manGo:not(:has(b)),.manPic{display:none}.manCards{display:grid;grid-template-columns:1fr 1fr;gap:4px}.manCard small{display:none}.manCard b{margin-right:6px}${MAN_CSS}</style></head><body><h2>${MT}</h2>${body()}</body></html>`);w.document.close();setTimeout(()=>w.print(),1200)};
   if(at)setTimeout(()=>go(at),30);setTimeout(()=>q.focus&&window.innerWidth>760&&q.focus(),60)}
 const MAN_CSS=`.manFig{margin:12px 0 18px;break-inside:avoid}.manImg{position:relative;border:1px solid #d1d5db;border-radius:10px;overflow:hidden;background:#f5f5f7;cursor:zoom-in}.manImg img{display:block;width:100%;height:100%}
 .mk{position:absolute;border:2.5px solid #ef4444;border-radius:7px;background:rgba(239,68,68,.08);box-sizing:border-box;pointer-events:none}.mk b{position:absolute;left:-9px;top:-11px;min-width:20px;height:20px;border-radius:10px;background:#ef4444;color:#fff;font:700 12px/20px Sarabun,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
