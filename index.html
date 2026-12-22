@@ -1454,7 +1454,7 @@ async function resetToDirectory(){
   saveStaff();saveSet();subLeaves();
 }
 const topOf=st=>{const d=deptOf(st);return d&&(d.headName||d.headPos)?{name:d.headName||'',pos:d.headPos||''}:null};
-const supOf=st=>{const d=deptOf(st);if(d)return{name:d.supName||'',pos:d.supPos||''};return st&&st.supName?{name:st.supName,pos:st.supPos||''}:{name:'',pos:''}};
+const supOf=st=>{const d=deptOf(st);if(d)return{name:d.supName||'',pos:d.supPos||''};return{name:'',pos:''}};
 const RO=()=>role==='head',roBlock=()=>toast('หัวหน้าดูข้อมูลได้อย่างเดียว — แก้ไขได้เฉพาะข้อมูลส่วนตัว (รหัสผ่าน/ลายเซ็น)',true);
 function putLeave(rec){if(RO())return roBlock();
   rec=JSON.parse(JSON.stringify(rec));
@@ -2404,7 +2404,7 @@ function formVars(l){
     <span style="grid-row:1/4">ขอลา</span><span>${cbx(l.type==='ลาป่วย')}ป่วย</span><span>${cbx(l.type==='ลากิจส่วนตัว')}กิจส่วนตัว&nbsp;&nbsp;เนื่องจาก <span class="dl">${esc(l.note||'')||'&nbsp;'.repeat(40)}</span></span><span>${cbx(l.type==='ลาคลอดบุตร')}คลอดบุตร${GEN3.includes(l.type)?'':`&nbsp;&nbsp;&nbsp;${cbx(true)}${esc(l.type.replace(/^ลา/,''))}`}</span></span>`;
   const used=mine.filter(x=>x.type==='ลาพักผ่อน'&&x.fy===l.fy).reduce((a,x)=>a+(+x.days||0),0);
   const [pMain,pLvl]=splitLvl(posOf(l)),dP=x=>{const[a,b,c]=String(x||'').split('-').map(Number);return a?[String(c),ML[b-1],String(a+543)]:['','','']},[d1,m1,y1]=dP(l.start),[d2,m2,y2]=dP(l.end||l.start);
-  return{ตำแหน่งหลัก:pMain,ระดับ:pLvl,ตั้งแต่วัน:d1,ตั้งแต่เดือน:m1,ตั้งแต่ปี:y1,ถึงวัน:d2,ถึงเดือน:m2,ถึงปี:y2,ชื่อ:staffName(l),ตำแหน่ง:posOf(l),สังกัด:orgOf(l.dept||(st&&st.dept)||''),โทร:l.tel||(st&&st.tel)||'',ประเภท:l.type.replace(/^ลา/,''),เหตุผล:l.note||'',
+  return{ตำแหน่งหลัก:pMain,ระดับ:pLvl,ตั้งแต่วัน:d1,ตั้งแต่เดือน:m1,ตั้งแต่ปี:y1,ถึงวัน:d2,ถึงเดือน:m2,ถึงปี:y2,ชื่อ:staffName(l),ตำแหน่ง:posOf(l),สังกัด:orgOf((st&&st.dept)||l.dept||''),โทร:l.tel||(st&&st.tel)||'',ประเภท:l.type.replace(/^ลา/,''),เหตุผล:l.note||'',
     ตั้งแต่:thDL(l.start),ถึง:thDL(l.end||l.start),จำนวนวัน:l.half?'ครึ่ง':fmt(calDays(l.start,l.end)),วันทำการ:fmt(workDays(l))+(l.half?` (${l.half})`:''),
     ครั้งสุดท้ายตั้งแต่:prev?thDL(prev.start):'',ครั้งสุดท้ายถึง:prev?thDL(prev.end||prev.start):'',ครั้งสุดท้ายจำนวน:prev?(prev.half?'ครึ่ง':fmt(calDays(prev.start,prev.end))):'',ครั้งสุดท้ายวันทำการ:prev?fmt(workDays(prev)):'',
     ติดต่อ:l.contact||(st&&st.addr)||'',วันพักผ่อนสะสม:fmt(Q.carry),วันพักผ่อนปีนี้:fmt(Q.vac),สิทธิ์พักผ่อนรวม:fmt(vac),ปีงบประมาณ:String(l.fy||''),
@@ -2442,7 +2442,7 @@ function formHTML(l,F){
   const d=new Date(l.ts||Date.now()),ds=iso(new Date(d.getTime()+7*36e5)),[y,m,dd]=ds.split('-').map(Number);
   const body=tp.body.split('\n').filter(x=>x.trim()).map((x,i)=>`<p${i?' style="text-indent:0"':''}>${fillT(x,V)}</p>`).join('');
   const subSt=l.sub&&staffByName(l.sub);
-  let supName=SUP.name||F.sup1Name,supPos=SUP.name?SUP.pos:F.sup1Pos,topName=F.sup2Name||(TP&&TP.name)||'',topPos=F.sup2Pos||(TP&&TP.pos)||'';if(l.sgMode==='blank')supName=supPos=topName=topPos='';
+  let supName=SUP.name||(S.depts.some(d=>d.supName)?'':F.sup1Name),supPos=SUP.name?SUP.pos:(S.depts.some(d=>d.supName)?'':F.sup1Pos),topName=F.sup2Name||(TP&&TP.name)||'',topPos=F.sup2Pos||(TP&&TP.pos)||'';if(l.sgMode==='blank')supName=supPos=topName=topPos='';
   const BL=l.sgMode==='blank',W=l.wf||{},wG=W.grp,wO=W.ofc,sG=BL?null:wG,sO=BL?null:wO,opTxt=wG?(wG.ok?'เห็นควรอนุญาต':'ไม่เห็นควรอนุญาต')+(wG.note?' '+wG.note:''):'';
   const approve=`<div class="h" style="margin-top:12px">${esc(F.sup2Label)}</div><div>${cbx(!!(wO&&wO.ok))} อนุญาต&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${cbx(!!(wO&&!wO.ok))} ไม่อนุญาต${wO&&wO.note?' '+esc(wO.note):''}</div>${sigFull(topName,topPos,'',sO)}`;
   const opinion=`<div class="h">${esc(F.sup1Label)}</div><div class="ln">${esc(opTxt)}</div><div class="ln"></div>${sigFull(supName,supPos,'',sG)}`;
@@ -3199,6 +3199,8 @@ function sysItems(){if(role!=='admin')return[];const A=[],n=nowFR(),cy=+S.settin
   else if(n.fy===cy&&n.round!==cr)b(`📅 เข้าสู่<b>รอบ${n.round===1?'ครึ่งปีแรก':'ครึ่งปีหลัง'}</b>แล้ว แต่ระบบยังตั้งเป็นรอบ${cr===1?'ครึ่งปีแรก':'ครึ่งปีหลัง'}`,'round','เปลี่ยนเป็นรอบปัจจุบัน');
   const g=+todayISO().slice(0,4),need=[g].concat(+todayISO().slice(5,7)>=11?[g+1]:[]).filter(y=>!S.holidays.some(h=>String(h.date).slice(0,4)===String(y)));
   if(need.length)b(`🗓️ ยังไม่มีวันหยุดราชการของปี ${need.map(y=>y+543).join(', ')} — วันทำการและวันลาจะคำนวณผิด`,'hol','เพิ่มวันหยุดราชการ');
+  {const noSup=S.depts.filter(d=>!d.all&&!d.supName&&S.staff.some(x=>!x.off&&norm(x.dept)===norm(d.name)));if(noSup.length)b(`👤 กลุ่มงานยังไม่มีผู้บังคับบัญชาชั้นต้น: <b>${noSup.map(d=>esc(d.name)).join(', ')}</b> — ใบลาจะข้ามขั้นหัวหน้ากลุ่ม และช่องลงนามในใบลาเว้นว่าง`,'staff','ตั้งผู้บังคับบัญชา')}
+  {const lost=S.staff.filter(x=>!x.off&&!deptOf(x));if(lost.length)b(`⚠️ เจ้าหน้าที่ <b>${lost.length}</b> คนมีชื่อกลุ่มงานที่ไม่ตรงกับกลุ่มในระบบ (${lost.slice(0,4).map(x=>esc(x.name)).join(', ')}${lost.length>4?' …':''}) — ใบลาจะไม่มีผู้บังคับบัญชาชั้นต้นที่ถูกต้อง ให้กด “ย้ายกลุ่ม” เลือกกลุ่มที่ถูก`,'staff','ไปที่รายชื่อ')}
   if(!(S.settings.admins||[]).some(a=>!a.off))b('👥 มีผู้ดูแลระบบคนเดียว — หากไม่อยู่ ใบลาจะค้างรออนุมัติ ควรเพิ่มผู้ดูแลสำรองอย่างน้อย 1 คน','admins','เพิ่มผู้ดูแลระบบ');
   return A}
 function sysAlerts(){return''}
