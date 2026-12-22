@@ -2125,7 +2125,7 @@ function renderStaff(){
    <td>${inp(s,'tel','width:115px')}</td><td>${inp(s,'addr','min-width:150px')}</td>
    ${isA?`<td><input data-sid="${s.id}" data-f="cid" value="${esc(cidFmt(s.cid))}" inputmode="numeric" maxlength="17" style="width:145px" class="${s.cid&&!cidValid(s.cid)?'dup':''}"></td>`:''}
    ${[['qVac',Q.vac],['qCarry',Q.carry],['qSick',Q.sick],['qBiz',Q.biz]].map(([f,v])=>`<td><input type="number" min="0" max="365" step="0.5" data-sid="${s.id}" data-f="${f}" value="${v}" style="width:60px"></td>`).join('')}
-   <td class="c" style="white-space:nowrap">${isA?`<button class="btn sec sm" data-soff="${s.id}">${s.off?'กลับมาปฏิบัติงาน':'พ้นจากหน่วยงาน'}</button> `:''}<button class="btn red sm" data-rm="${s.id}">ลบ</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">ไม่พบเจ้าหน้าที่</div>';
+   <td class="c" style="white-space:nowrap">${isA?`<button class="btn sec sm" data-smv="${s.id}">ย้ายกลุ่ม</button> <button class="btn sec sm" data-soff="${s.id}">${s.off?'กลับมาปฏิบัติงาน':'พ้นจากหน่วยงาน'}</button> `:''}<button class="btn red sm" data-rm="${s.id}">ลบ</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">ไม่พบเจ้าหน้าที่</div>';
 }
 let deptTimer;
 $('#dTable').addEventListener('input',e=>{const i=e.target,d=S.depts.find(x=>x.id===i.dataset.did);if(!d)return;
@@ -2159,6 +2159,18 @@ let staffTimer;
 $('#bStaff').addEventListener('input',e=>{const i=e.target;if(!i.dataset.sid)return;const s=staffById(i.dataset.sid);if(!s)return;s[i.dataset.f]=/^(vac|q[A-Z])/.test(i.dataset.f)?(+i.value||0):i.dataset.f==='cid'?cidDigits(i.value):i.value.trim();if(i.dataset.f==='cid'){const bad=s.cid&&(!cidValid(s.cid)||S.staff.some(x=>x!==s&&cidDigits(x.cid)===s.cid));i.classList.toggle('dup',!!bad);if(s.cid.length===13&&bad)toast(cidValid(s.cid)?'เลขบัตรประชาชนนี้ซ้ำกับคนอื่น':'เลขบัตรประชาชนไม่ถูกต้อง (ตรวจหลักสุดท้ายไม่ผ่าน)',true)}if(i.dataset.f==='code'){const dup=s.code&&S.staff.some(x=>x!==s&&norm(x.code)===norm(s.code));i.classList.toggle('dup',!!dup);if(dup)toast('เลข ID นี้ซ้ำกับคนอื่น',true)}clearTimeout(staffTimer);staffTimer=setTimeout(saveStaff,600)});
 $('#bStaff').addEventListener('click',async e=>{
   const so=e.target.dataset.soff;if(so){const st=staffById(so);if(!st)return;if(!st.off){const d=await ask(`<b>${esc(st.name)}</b> พ้นจากหน่วยงาน (ย้าย/ลาออก/เกษียณ)<br>ประวัติการลายังเก็บไว้ครบ แต่จะไม่แสดงในรายชื่อและบันทึกประจำวัน และเข้าสู่ระบบไม่ได้<br>วันที่พ้นจากหน่วยงาน:`,'text');if(d===false)return;st.off=true;st.offAt=/^\d{4}-\d{2}-\d{2}$/.test(d)?d:todayISO()}else{if(!await ask(`ให้ <b>${esc(st.name)}</b> กลับมาปฏิบัติงาน?`))return;delete st.off;delete st.offAt}saveStaff();renderStaff();return}
+  const smv=e.target.dataset.smv;if(smv){const st=staffById(smv);if(!st)return;const cur=deptOf(st),others=S.depts.filter(d=>d!==cur);if(!others.length)return toast('ยังไม่มีกลุ่มงานอื่น',true);
+    const nextCode=D=>{const pool=grpStaff(D).map(x=>parseInt(x.code,10)).filter(x=>!isNaN(x));let c=pool.length?Math.max(...pool)+1:(parseInt(D.code,10)?parseInt(D.code,10)+1:1001);while(staffByCode(String(c).padStart(4,'0')))c++;return String(c).padStart(4,'0')};
+    const pr=ask(`ย้าย <b>${esc(st.name)}</b>${st.code?` (ID ${esc(st.code)})`:''}<br>จาก ${esc(cur?cur.name:'(ไม่มีกลุ่ม)')} ไปกลุ่มงาน:<br><select id="mvTo" style="width:100%;margin:6px 0">${others.map(d=>`<option value="${esc(d.id)}">${esc((d.code?d.code+' ':'')+d.name)}</option>`).join('')}</select>
+      <label style="display:flex;gap:8px;align-items:center;justify-content:flex-start;font-size:.92em;text-align:left;cursor:pointer"><input type="checkbox" id="mvCode" style="width:18px;height:18px;flex:none;margin:0"><span>เปลี่ยนเลข ID ตามกลุ่มใหม่ <span class="muted" id="mvCodeN"></span></span></label>
+      <div class="muted" style="font-size:.88em;margin-top:6px;text-align:left">ข้อมูลส่วนตัว โควตา วันลาสะสม ลายเซ็น ประวัติการลา และบันทึกประจำวันย้ายไปด้วยทั้งหมด · ใบลาที่ยังรอลงนาม จะไปที่หัวหน้ากลุ่มใหม่ · ถ้าเปลี่ยนเลข ID ผู้นั้นต้องใช้เลขใหม่เข้าระบบ</div>`);
+    const upN=()=>{const D=S.depts.find(d=>d.id===($('#mvTo')||{}).value);if($('#mvCodeN'))$('#mvCodeN').textContent=D?'(เลขใหม่ '+nextCode(D)+')':''};upN();$('#mvTo')&&$('#mvTo').addEventListener('change',upN);
+    if(!await pr)return;
+    const D=S.depts.find(d=>d.id===($('#mvTo')||{}).value);if(!D)return;const chCode=($('#mvCode')||{}).checked,oldId=cur?cur.id:'none',sid=st.id;
+    const nc=chCode?nextCode(D):'';st.dept=D.name;if(nc)st.code=nc;saveStaff();
+    let n=0;Object.keys(AT).forEach(k=>{const doc=AT[k];if(!doc||doc.dept!==oldId||!doc.rows||!doc.rows[sid])return;const row=doc.rows[sid];delete doc.rows[sid];if(!Object.keys(doc.rows).length)delete AT[k];putAtt(k,false,sid);
+      const nk=doc.date+'_'+D.id,nd=AT[nk]||{key:nk,date:doc.date,dept:D.id,rows:{}};nd.rows[sid]=row;nd.ts=Date.now();AT[nk]=nd;putAtt(nk,false,sid);n++});
+    renderStaff();toast(`ย้าย ${st.name} ไป ${D.name} แล้ว${chCode?' · เลข ID ใหม่ '+st.code:''}${n?` · บันทึกประจำวัน ${n} วัน`:''}`);return}
   const rm=e.target.dataset.rm,up=e.target.dataset.up;
   if(up){const i=S.staff.findIndex(s=>s.id===up);if(i>0){[S.staff[i-1],S.staff[i]]=[S.staff[i],S.staff[i-1]];saveStaff();renderStaff()}}
   if(rm){const s=staffById(rm),n=LV.filter(l=>keyOf(l)===rm).length;
@@ -3415,7 +3427,9 @@ const MAN_ADMIN=[
 <li><b>กราฟ / รายเดือน / รายบุคคล</b></li>
 <li><b>บุคลากร → ประวัติรายคน</b> — สถิติการลาและประวัติของแต่ละคน รีเซ็ตรหัสผ่านกลับเป็นเลขบัตรได้ที่นี่</li>
 <li>ข้อมูลใบลาถูกส่งออกไปที่ชีต “ใบลา” ใน Google Sheet อัตโนมัติ (เปิดด้วย Excel ได้)</li></ul>`],
-['staff','บุคลากร',`<ul><li>แก้ข้อมูลในตารางได้ทันที ระบบบันทึกอัตโนมัติ (ID ซ้ำ/เลขบัตรผิดจะขึ้นเตือน)</li>
+['staff','บุคลากร',`<ul><li><b>ย้ายกลุ่ม</b> — ปุ่มท้ายแถวในรายชื่อ เลือกกลุ่มงานใหม่ ข้อมูลส่วนตัว โควตา วันลาสะสม ลายเซ็น ประวัติการลา และบันทึกประจำวันย้ายไปด้วยทั้งหมด ใบลาที่ยังรอลงนามจะไปที่หัวหน้ากลุ่มใหม่ · ติ๊ก “เปลี่ยนเลข ID ตามกลุ่มใหม่” ถ้าต้องการเลข ID ชุดของกลุ่มใหม่ (ผู้นั้นต้องใช้เลขใหม่เข้าระบบ)</li>
+<li><b>พ้นจากหน่วยงาน</b> กับ <b>ลบ</b> ต่างกัน — พ้นจากหน่วยงาน: ใช้กับคนย้ายออก/ลาออก/เกษียณ ประวัติยังผูกกับคนนั้น กลับมาได้ · ลบ: ใช้กับรายชื่อที่สร้างผิดหรือซ้ำเท่านั้น ใบลาเก่าจะไม่ผูกกับใครและไม่ขึ้นในสรุป กู้คืนไม่ได้</li>
+<li>แก้ข้อมูลในตารางได้ทันที ระบบบันทึกอัตโนมัติ (ID ซ้ำ/เลขบัตรผิดจะขึ้นเตือน)</li>
 <li><b>ย้ายออก/พ้นสภาพ</b> — ระงับการเข้าระบบ แต่ประวัติการลายังอยู่</li>
 <li><b>วันลาพักผ่อนสะสม</b> — ระบบยกยอดให้เมื่อปิดปีงบ (ข้าราชการสะสมสูงสุด 20/30 วันตามอายุราชการ ประเภทอื่นไม่สะสม)</li>
 <li>เปลี่ยนผู้บังคับบัญชาของกลุ่มงาน = เปลี่ยนผู้ลงนามความเห็นในใบลาของกลุ่มนั้นทันที</li></ul>`],
