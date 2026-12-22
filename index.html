@@ -1013,6 +1013,7 @@ html.ro #atList input,html.ro #staff [data-f],html.ro #staff textarea,html.ro #t
 @media (max-width:760px){.manBd{grid-template-columns:1fr;grid-template-rows:auto 1fr}.manToc{border-right:0;border-bottom:1px solid #f2f2f7;flex-direction:row;overflow-x:auto;white-space:nowrap}.manToc a{flex:none}.manBox{height:94vh}}
 @media (max-width:700px){header .sub{display:none}#subnav{flex-wrap:nowrap!important;overflow-x:auto}#subnav button{flex:none}#pbar h2{font-size:17px!important}td.ell{max-width:140px}}
 #fSgSeg{display:flex;gap:2px;background:#e5e5ea;border-radius:10px;padding:2px;width:100%}#fSgSeg button{flex:1;white-space:nowrap;border:0;background:transparent;border-radius:8px;padding:7px 6px;font:inherit;font-size:13.5px;cursor:pointer;color:#111;box-shadow:none}#fSgSeg button.on{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14);font-weight:600}
+.lf th,.lf td{border-width:var(--bw,1px)!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&icon_names=add,alarm,apartment,assignment,auto_awesome,badge,bar_chart,bug_report,calendar_month,cancel,chat,check_circle,cloud,computer,delete,description,donut_large,download,edit,folder,group,help,home,inventory_2,key,lightbulb,link,lock,mail,menu_book,person,person_off,print,save,schedule,search,settings,shield_person,smartphone,sync,track_changes,trending_up,undo,upload,visibility,warning,wifi,work,workspace_premium&display=block">
 </head>
@@ -1887,15 +1888,15 @@ function nextPosAfter(el,p){const w=document.createTreeWalker(p,NodeFilter.SHOW_
     else if(cur!==p&&(/^(svg|img|input)$/i.test(cur.tagName)||cur.classList.contains('dl')||cur.classList.contains('de')||cur.classList.contains('cb'))){const rr=cur.getBoundingClientRect();if(rr.width||rr.height)return rr}
     cur=W.nextNode()}return null}
 function justifyLF(root){(root||document).querySelectorAll('.lf p').forEach(p=>{
-  const els=[...p.querySelectorAll('.dl,.de')];els.forEach(el=>{el.style.paddingRight='';el.style.minWidth=''});if(!els.length)return;
+  const els=[...p.querySelectorAll('.dl,.de')];els.forEach(el=>{el.style.paddingRight='';el.style.paddingLeft='';el.style.minWidth='';el.style.textAlign=''});if(!els.length)return;
   const pr=p.getBoundingClientRect();if(!pr.width||!p.offsetWidth)return;const sc=pr.width/p.offsetWidth;
   const rg=document.createRange();rg.selectNodeContents(p);const lines=[];
   [...rg.getClientRects()].filter(r=>r.width>0&&r.height>2).forEach(r=>{const c=(r.top+r.bottom)/2;let L=lines.find(l=>c>l.top&&c<l.bottom);if(L){L.right=Math.max(L.right,r.right);L.top=Math.min(L.top,r.top);L.bottom=Math.max(L.bottom,r.bottom)}else lines.push({top:r.top,bottom:r.bottom,right:r.right,f:[]})});
   els.forEach(el=>{const rs=el.getClientRects();if(!rs.length)return;const r=rs[rs.length-1],y=r.bottom-1;const L=lines.find(l=>y>=l.top&&y<=l.bottom+2);if(L)L.f.push({el,w:r.width})});
   lines.forEach(L=>{if(!L.f.length)return;const gap=(pr.right-L.right)/sc-2;if(gap<3)return;const per=gap/L.f.length;
-    L.f.forEach(({el,w})=>{if(el.classList.contains('de'))el.style.minWidth=(w/sc+per)+'px';else el.style.paddingRight=(parseFloat(getComputedStyle(el).paddingRight)||0)+per+'px'})})})}
+    L.f.forEach(({el,w})=>{if(el.classList.contains('de'))el.style.minWidth=(w/sc+per)+'px';else{const cs=getComputedStyle(el);el.style.paddingLeft=(parseFloat(cs.paddingLeft)||0)+per/2+'px';el.style.paddingRight=(parseFloat(cs.paddingRight)||0)+per/2+'px'}})})})}
 function justifyLFsoon(root){justifyLF(root);try{document.fonts.ready.then(()=>justifyLF(root))}catch(e){}}
-function fitPv(box,html){const pe=box.parentElement,cs=getComputedStyle(pe),W=pe.classList.contains('zoom')?794:Math.min(pe.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,794),sc=W/794;box.style.width=W+'px';box.innerHTML=`<div style="transform:scale(${sc});transform-origin:0 0;width:794px">${html}</div>`;justifyLFsoon(box);box.style.height=(box.firstElementChild.firstElementChild.offsetHeight*sc)+'px'}
+function fitPv(box,html){const pe=box.parentElement,cs=getComputedStyle(pe),W=pe.classList.contains('zoom')?794:Math.min(pe.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,794),sc=W/794;box.style.width=W+'px';box.innerHTML=`<div style="transform:scale(${sc});transform-origin:0 0;width:794px;--bw:${Math.max(1,1/sc).toFixed(2)}px">${html}</div>`;justifyLFsoon(box);box.style.height=(box.firstElementChild.firstElementChild.offsetHeight*sc)+'px'}
 let pvOk=false,pvPrint=false,pvBtn=false,pvRec=null,pvT;
 function pvHist(r){const v=r.v,l=draftRec(r);l.start=v.start||todayISO();l.end=l.end||l.start;l.fy=fyOf(l.start);l.days=v.start?r.days:0;if(!v.start)l.type='__none';
   let V;try{V=formVars(l)}catch(e){return''}
